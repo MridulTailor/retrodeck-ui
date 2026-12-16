@@ -1,0 +1,849 @@
+/* ==========================================================================
+   RetroDeck UI — Studio Hi-Fi Theme
+   Anodized brushed silver aluminum rackmount chassis, jet-black VFD OLED
+   windows, electric violet-indigo (#7c8eff) telemetry, & rotary jog dials.
+   ========================================================================== */
+
+[data-retrodeck-theme='studio-hifi'],
+.wc-theme--studio-hifi {
+  /* Anodized Matte Brushed Aluminum Tokens */
+  --wc-chrome-highlight: #ffffff;
+  --wc-chrome-top: #eceff2;
+  --wc-chrome-mid: #d0d5db;
+  --wc-chrome-low: #9fa6af;
+  --wc-chrome-shadow: #5e656f;
+  --wc-chrome-dark: #1d2128;
+  --wc-chrome-border: #171b21;
+  --wc-chrome-inset-light: rgba(255, 255, 255, 0.94);
+  --wc-chrome-inset-dark: rgba(22, 26, 32, 0.58);
+
+  /* Machined Recesses & Rack Grooves */
+  --wc-recess-top: #8f96a0;
+  --wc-recess-mid: #bfc5cd;
+  --wc-recess-bottom: #f3f5f7;
+  --wc-groove-dark: #14181e;
+  --wc-groove-mid: #7d848e;
+  --wc-groove-light: #ffffff;
+
+  /* Matte Brushed Aluminum Titlebars */
+  --wc-title-navy-top: #f2f4f6;
+  --wc-title-navy-mid: #d5dae0;
+  --wc-title-navy-bot: #b5bcc4;
+  --wc-title-navy-edge: #353b44;
+  --wc-title-text: #181c22;
+  --wc-title-text-dim: #4c5563;
+
+  /* Jet-Black VFD OLED & Electric Indigo-White Telemetry */
+  --wc-lcd-bg-top: #020305;
+  --wc-lcd-bg-mid: #07090f;
+  --wc-lcd-bg-bot: #020305;
+  --wc-lcd-grid-dot: rgba(4, 6, 12, 0.72);
+  --wc-lcd-grid-glow: rgba(124, 142, 255, 0.14);
+  --wc-lcd-text: #c2cbff;
+  --wc-lcd-digit-color: #ffffff;
+  --wc-lcd-text-ice: #8a9bff;
+  --wc-lcd-text-muted: #2d3560;
+  --wc-lcd-accent: #7c8eff;
+
+  /* Electric Violet-Indigo Accent */
+  --wc-cobalt-top: #9aa7ff;
+  --wc-cobalt-mid: #6174f5;
+  --wc-cobalt-bot: #3545b5;
+  --wc-cobalt-border: #1d266b;
+  --wc-cobalt-glow: rgba(124, 142, 255, 0.65);
+
+  /* Ink & Studio Indigo LED */
+  --wc-ink-dark: #161a20;
+  --wc-ink-muted: #58606d;
+  --wc-led-off: #3a404a;
+  --wc-led-on: #7c8eff;
+  --wc-led-on-glow: rgba(124, 142, 255, 0.9);
+
+  /* EQ Curve */
+  --wc-eq-curve-stroke: #ffffff;
+  --wc-eq-curve-grid: rgba(124, 142, 255, 0.24);
+  --wc-eq-curve-muted: #394270;
+
+  /* Sharp Hardware Rack Corners */
+  --wc-radius-window: 2px;
+  --wc-radius-bezel: 2px;
+  --wc-radius-pill: 3px;
+  --wc-shadow-window:
+    2px 3px 0 rgba(10, 13, 18, 0.55),
+    0 10px 26px rgba(2, 4, 8, 0.68);
+  --wc-shadow-button:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.94),
+    inset -1px -1px 0 rgba(68, 74, 84, 0.65),
+    0 1px 2px rgba(10, 14, 20, 0.35);
+  --wc-shadow-button-active:
+    inset 1.5px 1.5px 3px rgba(12, 16, 22, 0.88),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- Rackmount Brushed Aluminum Chassis & Corner Screws ---------- */
+[data-retrodeck-theme='studio-hifi'] .wc-window,
+.wc-theme--studio-hifi .wc-window {
+  background-color: #d6dbe0;
+  background-image:
+    /* Subtle 4-corner rackmount screw heads */
+    radial-gradient(circle at 6px 6px, #4c525c 1.2px, #e9ecf0 2.5px, #585f6a 3.4px, transparent 4px),
+    radial-gradient(circle at calc(100% - 6px) 6px, #4c525c 1.2px, #e9ecf0 2.5px, #585f6a 3.4px, transparent 4px),
+    radial-gradient(circle at 6px calc(100% - 6px), #4c525c 1.2px, #e9ecf0 2.5px, #585f6a 3.4px, transparent 4px),
+    radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), #4c525c 1.2px, #e9ecf0 2.5px, #585f6a 3.4px, transparent 4px),
+    /* Horizontal hairline brushed aluminum grain */
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08) 0 1px,
+      rgba(0, 0, 0, 0.025) 1px 2px
+    ),
+    linear-gradient(
+      172deg,
+      #f2f4f6 0%,
+      #dcdfe4 28%,
+      #c6cbd2 58%,
+      #e2e5e9 84%,
+      #c9ced5 100%
+    );
+  border: 1px solid #181c22;
+  border-radius: 2px;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.94),
+    inset -1px -1px 0 rgba(70, 76, 86, 0.65),
+    var(--wc-shadow-window);
+  color: #161a20;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-titlebar,
+.wc-theme--studio-hifi .wc-titlebar {
+  height: 19px;
+  padding: 0 14px;
+  background: linear-gradient(180deg, #f3f5f7 0%, #d8dce2 54%, #babfc7 100%);
+  border-bottom: 1px solid #59606b;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 0 rgba(255, 255, 255, 0.72);
+  border-radius: 1px 1px 0 0;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-titlebar__rails,
+.wc-theme--studio-hifi .wc-titlebar__rails {
+  border-top: 1px solid rgba(55, 62, 72, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+  background: transparent;
+  height: 2px;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-titlebar__title,
+.wc-theme--studio-hifi .wc-titlebar__title {
+  color: #1a1e24;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.14em;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-titlebar__btn,
+.wc-theme--studio-hifi .wc-titlebar__btn {
+  width: 11px;
+  height: 11px;
+  border-radius: 1px;
+  border: 1px solid #3c424c;
+  background: linear-gradient(180deg, #f5f7f9 0%, #c6ccd4 65%, #9ca3ad 100%);
+  color: #1c2028;
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 rgba(64, 70, 80, 0.55);
+}
+
+/* ---------- Jet-Black VFD OLED Displays ---------- */
+[data-retrodeck-theme='studio-hifi'] .wc-lcd,
+[data-retrodeck-theme='studio-hifi'] .wc-pl__viewport,
+[data-retrodeck-theme='studio-hifi'] .wc-eq-curve,
+[data-retrodeck-theme='studio-hifi'] .wc-input-wrap,
+[data-retrodeck-theme='studio-hifi'] .wc-otp__slot,
+[data-retrodeck-theme='studio-hifi'] .wc-scrollarea,
+[data-retrodeck-theme='studio-hifi'] .wc-listbox-shell,
+[data-retrodeck-theme='studio-hifi'] .wc-aspect-ratio--framed,
+[data-retrodeck-theme='studio-hifi'] .wc-avatar,
+.wc-theme--studio-hifi .wc-lcd,
+.wc-theme--studio-hifi .wc-pl__viewport,
+.wc-theme--studio-hifi .wc-eq-curve,
+.wc-theme--studio-hifi .wc-input-wrap,
+.wc-theme--studio-hifi .wc-otp__slot,
+.wc-theme--studio-hifi .wc-scrollarea,
+.wc-theme--studio-hifi .wc-listbox-shell,
+.wc-theme--studio-hifi .wc-aspect-ratio--framed,
+.wc-theme--studio-hifi .wc-avatar {
+  background-color: #030407;
+  background-image:
+    linear-gradient(to right, rgba(124, 142, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 142, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(180deg, #020305 0%, #070910 52%, #020305 100%);
+  background-size: 3px 3px, 3px 3px, 100% 100%;
+  border: 1.5px solid #151920;
+  border-radius: 2px;
+  box-shadow:
+    inset 1.5px 1.5px 3px #000000,
+    inset -1px -1px 2px rgba(124, 142, 255, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.88);
+  color: #cdd5ff;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-marquee,
+.wc-theme--studio-hifi .wc-marquee {
+  color: #e6ebff;
+  text-shadow: 0 0 6px rgba(124, 142, 255, 0.55);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-input-field,
+[data-retrodeck-theme='studio-hifi'] .wc-otp__slot,
+[data-retrodeck-theme='studio-hifi'] .wc-scrollarea__viewport,
+.wc-theme--studio-hifi .wc-input-field,
+.wc-theme--studio-hifi .wc-otp__slot,
+.wc-theme--studio-hifi .wc-scrollarea__viewport {
+  color: #eef1ff;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-input-field::placeholder,
+.wc-theme--studio-hifi .wc-input-field::placeholder {
+  color: #6b76b8;
+}
+
+/* ---------- Brushed Aluminum Buttons, Conical-Well Rounds & Indigo LEDs ---------- */
+[data-retrodeck-theme='studio-hifi'] .wc-btn,
+[data-retrodeck-theme='studio-hifi'] .wc-select-trigger,
+.wc-theme--studio-hifi .wc-btn,
+.wc-theme--studio-hifi .wc-select-trigger {
+  background: linear-gradient(180deg, #f4f6f8 0%, #d4d8de 56%, #adb4be 100%);
+  border: 1px solid #303640;
+  color: #161a20;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Conical Machined Shadow Well + Spun Aluminum Dome (Round / Playlist Actions) */
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round,
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round-sm,
+.wc-theme--studio-hifi .wc-btn--round,
+.wc-theme--studio-hifi .wc-btn--round-sm {
+  position: relative;
+  padding: 2.5px;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #1d2128 52%, #4a505b 76%, #c8cdd4 100%);
+  box-shadow:
+    inset 0 1.5px 2px rgba(0, 0, 0, 0.88),
+    0 1px 0 rgba(255, 255, 255, 0.88);
+  transform: none;
+  filter: none;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round,
+.wc-theme--studio-hifi .wc-btn--round {
+  width: 22px;
+  height: 22px;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round-sm,
+.wc-theme--studio-hifi .wc-btn--round-sm {
+  width: 19px;
+  height: 19px;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round:hover:not(:disabled),
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round-sm:hover:not(:disabled),
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round:active:not(:disabled),
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round-sm:active:not(:disabled),
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round.wc-btn--pressed:not(:disabled),
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round-sm.wc-btn--pressed:not(:disabled),
+.wc-theme--studio-hifi .wc-btn--round:hover:not(:disabled),
+.wc-theme--studio-hifi .wc-btn--round-sm:hover:not(:disabled),
+.wc-theme--studio-hifi .wc-btn--round:active:not(:disabled),
+.wc-theme--studio-hifi .wc-btn--round-sm:active:not(:disabled),
+.wc-theme--studio-hifi .wc-btn--round.wc-btn--pressed:not(:disabled),
+.wc-theme--studio-hifi .wc-btn--round-sm.wc-btn--pressed:not(:disabled) {
+  background: radial-gradient(circle at 50% 50%, #1d2128 52%, #4a505b 76%, #c8cdd4 100%);
+  box-shadow:
+    inset 0 1.5px 2px rgba(0, 0, 0, 0.88),
+    0 1px 0 rgba(255, 255, 255, 0.88);
+  transform: none;
+  filter: none;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round .wc-btn__cap,
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round-sm .wc-btn__cap,
+.wc-theme--studio-hifi .wc-btn--round .wc-btn__cap,
+.wc-theme--studio-hifi .wc-btn--round-sm .wc-btn__cap {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 38% 30%, #ffffff 0%, #e1e5ea 42%, #9da4af 88%, #707782 100%);
+  border: 0.75px solid #424852;
+  box-shadow:
+    0 1.5px 2px rgba(0, 0, 0, 0.78),
+    inset 0 1px 1px #ffffff;
+  color: #161a20;
+  transition: transform 60ms ease, box-shadow 60ms ease;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round:active:not(:disabled) .wc-btn__cap,
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round-sm:active:not(:disabled) .wc-btn__cap,
+.wc-theme--studio-hifi .wc-btn--round:active:not(:disabled) .wc-btn__cap,
+.wc-theme--studio-hifi .wc-btn--round-sm:active:not(:disabled) .wc-btn__cap {
+  transform: translateY(1px) scale(0.9);
+  box-shadow:
+    inset 0 1.5px 2.5px rgba(10, 14, 20, 0.78),
+    0 0 1px rgba(0, 0, 0, 0.75);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round.wc-btn--pressed:not(:disabled) .wc-btn__cap,
+[data-retrodeck-theme='studio-hifi'] .wc-btn--round-sm.wc-btn--pressed:not(:disabled) .wc-btn__cap,
+.wc-theme--studio-hifi .wc-btn--round.wc-btn--pressed:not(:disabled) .wc-btn__cap,
+.wc-theme--studio-hifi .wc-btn--round-sm.wc-btn--pressed:not(:disabled) .wc-btn__cap {
+  color: #3f52d6;
+  box-shadow:
+    inset 0 1.5px 2px rgba(16, 20, 28, 0.65),
+    0 0 5px rgba(124, 142, 255, 0.45);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-pill,
+.wc-theme--studio-hifi .wc-pill {
+  border-radius: 2px;
+  border: 1px solid #353b45;
+  background: linear-gradient(180deg, #f4f6f8 0%, #d4d9df 58%, #adb4be 100%);
+  color: #1a1e25;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-pill--active,
+.wc-theme--studio-hifi .wc-pill--active {
+  border-color: #1d266b;
+  background: linear-gradient(180deg, #8f9eff 0%, #5e70ef 54%, #3647bd 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 1px #101748;
+  box-shadow:
+    inset 1px 1px 0 rgba(220, 228, 255, 0.75),
+    0 0 6px rgba(124, 142, 255, 0.55);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-led--on,
+[data-retrodeck-theme='studio-hifi'] .wc-radio--checked,
+.wc-theme--studio-hifi .wc-led--on,
+.wc-theme--studio-hifi .wc-radio--checked {
+  border-color: #202b7d;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ffffff 0%,
+    #cfd6ff 24%,
+    #6b7eff 58%,
+    #2e3ec2 88%,
+    #161f6e 100%
+  );
+  box-shadow:
+    0 0 6px 1.5px rgba(124, 142, 255, 0.9),
+    0 0 12px rgba(100, 120, 255, 0.5);
+}
+
+/* ---------- Hi-Fi Recess, Checkbox, Switch, Progress & Sliders ---------- */
+[data-retrodeck-theme='studio-hifi'] .wc-recess,
+[data-retrodeck-theme='studio-hifi'] .wc-togglegroup,
+.wc-theme--studio-hifi .wc-recess,
+.wc-theme--studio-hifi .wc-togglegroup {
+  border-radius: 2px;
+  background: linear-gradient(180deg, #a8aeb8 0%, #cfd4dc 55%, #e5e8ec 100%);
+  border: 1px solid #404650;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-checkbox--checked,
+.wc-theme--studio-hifi .wc-checkbox--checked {
+  border-color: #24308a;
+  background: linear-gradient(180deg, #8b9bff 0%, #5668eb 56%, #2f3eb8 100%);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-switch--checked,
+.wc-theme--studio-hifi .wc-switch--checked {
+  border-color: #1f2875;
+  background: linear-gradient(180deg, #1b2259 0%, #5466eb 58%, #9aa7ff 100%);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-progress,
+.wc-theme--studio-hifi .wc-progress {
+  background: #040508;
+  border-radius: 2px;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-progress__indicator,
+.wc-theme--studio-hifi .wc-progress__indicator {
+  background: linear-gradient(180deg, #dbe2ff 0%, #7c8eff 50%, #3a49bf 100%);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-progress--segmented .wc-progress__indicator,
+.wc-theme--studio-hifi .wc-progress--segmented .wc-progress__indicator {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 6px, #040508 6px 8px),
+    linear-gradient(180deg, #e0e6ff 0%, #7c8eff 50%, #3a49bf 100%);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-hslider__track,
+.wc-theme--studio-hifi .wc-hslider__track {
+  background: #14181f;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-hslider__fill,
+.wc-theme--studio-hifi .wc-hslider__fill {
+  background: linear-gradient(180deg, #bcc6ff 0%, #6578f6 55%, #3747bd 100%);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-vslider__body,
+.wc-theme--studio-hifi .wc-vslider__body {
+  background: linear-gradient(90deg, #c2c7cf 0%, #dee2e6 50%, #c8cdd4 100%);
+  border: 1px solid #6b727d;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-vslider__groove,
+.wc-theme--studio-hifi .wc-vslider__groove {
+  background: #12151b;
+  border-right: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-vslider__dotted,
+.wc-theme--studio-hifi .wc-vslider__dotted {
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(24, 28, 36, 0.55) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-vslider__fill,
+.wc-theme--studio-hifi .wc-vslider__fill {
+  background: linear-gradient(90deg, #4b5dd6 0%, #8e9dff 50%, #d4dcff 100%);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-vslider__thumb,
+.wc-theme--studio-hifi .wc-vslider__thumb {
+  background: linear-gradient(180deg, #ffffff 0%, #d6dbe1 44%, #828994 52%, #dfe3e8 100%);
+  border: 1px solid #252a32;
+}
+
+/* ---------- Spun Aluminum Studio Hi-Fi Jog Dial ---------- */
+[data-retrodeck-theme='studio-hifi'] .wc-jog__well,
+.wc-theme--studio-hifi .wc-jog__well {
+  padding: 5px;
+  background: radial-gradient(circle at 50% 50%, #1b1f26 54%, #4e545e 74%, #c2c7ce 92%, #f1f3f5 100%);
+  border: 1px solid #2e333c;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.92),
+    0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-jog__tick::after,
+.wc-theme--studio-hifi .wc-jog__tick::after {
+  background: rgba(24, 28, 36, 0.48);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-jog__tick--major::after,
+.wc-theme--studio-hifi .wc-jog__tick--major::after {
+  background: #181c22;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-jog__wheel,
+.wc-theme--studio-hifi .wc-jog__wheel {
+  background:
+    conic-gradient(
+      from 16deg,
+      #cbcfd5 0deg,
+      #ffffff 42deg,
+      #9ea4ad 96deg,
+      #e6e9ed 160deg,
+      #8e949d 222deg,
+      #ffffff 290deg,
+      #cbcfd5 360deg
+    );
+  border: 1px solid #353b44;
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 3px rgba(34, 38, 46, 0.65),
+    0 2px 4px rgba(0, 0, 0, 0.78);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-jog__knurl,
+.wc-theme--studio-hifi .wc-jog__knurl {
+  border-color: rgba(34, 38, 46, 0.25);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-jog__dimple,
+.wc-theme--studio-hifi .wc-jog__dimple {
+  background: radial-gradient(circle at 38% 35%, #535963 0%, #c8cdd4 48%, #ffffff 100%);
+  border: 0.75px solid #383e48;
+  box-shadow:
+    inset 0 1.5px 2px rgba(18, 22, 28, 0.78),
+    0 0.5px 0 rgba(255, 255, 255, 0.9);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-jog__label,
+.wc-theme--studio-hifi .wc-jog__label {
+  font-family: var(--wc-font-sans);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #20252d;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Tabs, Menubar, Toolbar & Overlays ---------- */
+[data-retrodeck-theme='studio-hifi'] .wc-tabs__list,
+.wc-theme--studio-hifi .wc-tabs__list {
+  background: linear-gradient(180deg, #989fa9 0%, #c0c5cd 100%);
+  border-color: #363c46;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-tabs__shape::after,
+.wc-theme--studio-hifi .wc-tabs__shape::after {
+  background: linear-gradient(180deg, #b6bcc4 0%, #8f959f 100%);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-tabs__trigger--active .wc-tabs__shape::after,
+.wc-theme--studio-hifi .wc-tabs__trigger--active .wc-tabs__shape::after {
+  background: linear-gradient(180deg, #f5f7f9 0%, #dcdfe4 100%);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-tabs__content,
+[data-retrodeck-theme='studio-hifi'] .wc-menubar,
+[data-retrodeck-theme='studio-hifi'] .wc-toolbar,
+[data-retrodeck-theme='studio-hifi'] .wc-navmenu,
+.wc-theme--studio-hifi .wc-tabs__content,
+.wc-theme--studio-hifi .wc-menubar,
+.wc-theme--studio-hifi .wc-toolbar,
+.wc-theme--studio-hifi .wc-navmenu {
+  background: linear-gradient(180deg, #eceff2 0%, #cfd4db 68%, #dfe3e8 100%);
+  border-color: #383e48;
+  color: #161a20;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-menubar__trigger[aria-expanded='true'],
+[data-retrodeck-theme='studio-hifi'] .wc-navmenu__trigger[aria-expanded='true'],
+[data-retrodeck-theme='studio-hifi'] .wc-navmenu__link--active,
+[data-retrodeck-theme='studio-hifi'] .wc-menubar__trigger:hover,
+[data-retrodeck-theme='studio-hifi'] .wc-navmenu__trigger:hover,
+[data-retrodeck-theme='studio-hifi'] .wc-navmenu__link:hover,
+[data-retrodeck-theme='studio-hifi'] .wc-select-trigger[aria-expanded='true'],
+[data-retrodeck-theme='studio-hifi'] .wc-trigger--open .wc-btn,
+[data-retrodeck-theme='studio-hifi'] .wc-trigger--open .wc-pill,
+.wc-theme--studio-hifi .wc-menubar__trigger[aria-expanded='true'],
+.wc-theme--studio-hifi .wc-navmenu__trigger[aria-expanded='true'],
+.wc-theme--studio-hifi .wc-navmenu__link--active,
+.wc-theme--studio-hifi .wc-menubar__trigger:hover,
+.wc-theme--studio-hifi .wc-navmenu__trigger:hover,
+.wc-theme--studio-hifi .wc-navmenu__link:hover,
+.wc-theme--studio-hifi .wc-select-trigger[aria-expanded='true'],
+.wc-theme--studio-hifi .wc-trigger--open .wc-btn,
+.wc-theme--studio-hifi .wc-trigger--open .wc-pill {
+  background: linear-gradient(180deg, #7484f8 0%, #4859d1 100%);
+  border-color: #1d266b;
+  color: #ffffff;
+  text-shadow: 0 1px 0 #101748;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-menu-panel,
+[data-retrodeck-theme='studio-hifi'] .wc-tooltip,
+.wc-theme--studio-hifi .wc-menu-panel,
+.wc-theme--studio-hifi .wc-tooltip {
+  background: linear-gradient(180deg, #10131c 0%, #05070c 100%);
+  border-color: #465399;
+  color: #e4e9ff;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-menu-item:hover:not(:disabled),
+[data-retrodeck-theme='studio-hifi'] .wc-menu-item--selected,
+[data-retrodeck-theme='studio-hifi'] .wc-listbox__row--active,
+[data-retrodeck-theme='studio-hifi'] .wc-listbox__row:hover,
+.wc-theme--studio-hifi .wc-menu-item:hover:not(:disabled),
+.wc-theme--studio-hifi .wc-menu-item--selected,
+.wc-theme--studio-hifi .wc-listbox__row--active,
+.wc-theme--studio-hifi .wc-listbox__row:hover {
+  background: rgba(124, 142, 255, 0.25);
+  color: #ffffff;
+  box-shadow: inset 2px 0 0 #7c8eff;
+}
+
+/* ---------- Studio Hi-Fi Equalizer & Playlist Rack Units ---------- */
+[data-retrodeck-theme='studio-hifi'] .wc-eq-window .wc-tabbar,
+.wc-theme--studio-hifi .wc-eq-window .wc-tabbar {
+  background: linear-gradient(180deg, #f3f5f7 0%, #d8dce2 58%, #c0c5cd 100%);
+  border-bottom: 1px solid #59606b;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-eq-window .wc-tabbar__tab-shape::before,
+.wc-theme--studio-hifi .wc-eq-window .wc-tabbar__tab-shape::before {
+  background: #4d5460;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-eq-window .wc-tabbar__tab-shape::after,
+.wc-theme--studio-hifi .wc-eq-window .wc-tabbar__tab-shape::after {
+  background: linear-gradient(180deg, #f4f6f8 0%, #d8dce2 62%, #e3e6eb 100%);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-eq-window .wc-tabbar__tab-label,
+.wc-theme--studio-hifi .wc-eq-window .wc-tabbar__tab-label {
+  color: #181c22;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-pl-window .wc-pl__row,
+.wc-theme--studio-hifi .wc-pl-window .wc-pl__row {
+  color: #7c8eff;
+}
+
+[data-retrodeck-theme='studio-hifi'] .wc-pl-window .wc-pl__row--active,
+.wc-theme--studio-hifi .wc-pl-window .wc-pl__row--active {
+  color: #ffffff;
+  background: rgba(124, 142, 255, 0.14);
+}
+
+/* ==========================================================================
+   Studio Hi-Fi AudioPlayer Faceplate (Dual VFD Windows + Dual Jog Dials)
+   ========================================================================== */
+.rd-hifi-deck {
+  width: 275px;
+}
+
+.rd-hifi__top-screens {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.rd-hifi__clock-lcd {
+  padding: 5px 6px;
+  min-height: 44px;
+}
+
+.rd-hifi__clock-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.rd-hifi__clock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.rd-hifi__state-icon {
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+}
+
+.rd-hifi__mini-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+
+.rd-hifi__mini-eq-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1px;
+}
+
+.rd-hifi__mini-eq-seg {
+  height: 1.5px;
+  background: rgba(124, 142, 255, 0.18);
+}
+
+.rd-hifi__mini-eq-seg--on {
+  background: #ffffff;
+  box-shadow: 0 0 3px #8596ff;
+}
+
+.rd-hifi__right-top {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rd-hifi__marquee-lcd {
+  padding: 3px 6px;
+  min-height: 20px;
+}
+
+.rd-hifi__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.rd-hifi__bitbox {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.rd-hifi__bit-num {
+  padding: 1.5px 5px;
+  min-width: 26px;
+  text-align: center;
+  font-family: var(--wc-font-pixel);
+  font-size: 8px;
+  line-height: 1.1;
+  color: #ffffff;
+  background: #030407;
+  border: 1px solid #262b34;
+  box-shadow: inset 1px 1px 1px #000000, 0 1px 0 #ffffff;
+  -webkit-font-smoothing: none;
+}
+
+.rd-hifi__bit-lbl {
+  font-size: 5.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #2f3642;
+}
+
+.rd-hifi__channel-leds {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.rd-hifi__led-tag {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5px;
+  font-size: 5.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #464e5c;
+}
+
+.rd-hifi__pip {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 1px solid #242934;
+  background: #3a404c;
+}
+
+.rd-hifi__led-tag--on .rd-hifi__pip,
+.rd-hifi__micro-toggle--on .rd-hifi__pip {
+  border-color: #202b7d;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #8e9eff 45%, #3747bd 100%);
+  box-shadow: 0 0 6px #7c8eff;
+}
+
+.rd-hifi__dial-deck {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 6px;
+  margin-bottom: 5px;
+  border-top: 1px solid rgba(30, 36, 44, 0.25);
+  border-bottom: 1px solid rgba(30, 36, 44, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.rd-hifi__mode-btns,
+.rd-hifi__flags-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rd-hifi__micro-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 5px;
+  border-radius: 2px;
+  border: 1px solid #3c424d;
+  background: linear-gradient(180deg, #eff2f5 0%, #c6ccd4 100%);
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #1c2028;
+  cursor: pointer;
+}
+
+.rd-hifi__transport-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 2px 0;
+}
+
+.rd-hifi__transport-wells {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Machined Stationary Conical Shadow Well + Pressable Silver Dome */
+.rd-hifi__well-btn {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #1d2128 50%, #4e5460 76%, #c8cdd4 100%);
+  box-shadow:
+    inset 0 1.5px 2px rgba(0, 0, 0, 0.88),
+    0 1px 0 rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  outline: none;
+}
+
+.rd-hifi__well-btn--tiny {
+  width: 20px;
+  height: 20px;
+  padding: 2.5px;
+}
+
+.rd-hifi__well-cap {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6.5px;
+  font-weight: 800;
+  background: radial-gradient(circle at 38% 30%, #ffffff 0%, #e1e5ea 42%, #9da4af 88%, #707782 100%);
+  border: 0.75px solid #424852;
+  box-shadow:
+    0 1.5px 2px rgba(0, 0, 0, 0.78),
+    inset 0 1px 1px #ffffff;
+  color: #181c22;
+  transition: transform 60ms ease, box-shadow 60ms ease, color 90ms ease;
+}
+
+.rd-hifi__well-btn:active .rd-hifi__well-cap {
+  transform: translateY(1px) scale(0.9);
+  box-shadow:
+    inset 0 1.5px 2.5px rgba(10, 14, 20, 0.78),
+    0 0 1px rgba(0, 0, 0, 0.75);
+}
+
+.rd-hifi__well-btn--on .rd-hifi__well-cap {
+  color: #3f52d6;
+  box-shadow:
+    inset 0 1.5px 2px rgba(16, 20, 28, 0.65),
+    0 0 6px rgba(124, 142, 255, 0.52);
+}

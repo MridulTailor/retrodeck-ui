@@ -5,6 +5,7 @@ import {
   DEFAULT_EQ_PRESETS,
   EqualizerPanel,
   HorizontalSlider,
+  JogDial,
   ListBox,
   PillToggle,
   PixelDigits,
@@ -228,5 +229,44 @@ describe('Classified UI Composed Player Modules', () => {
     fireEvent.click(screen.getByRole('combobox', { name: 'Theme select' }));
     const listbox = screen.getByRole('listbox', { name: 'Theme select' });
     expect(listbox.closest('[data-retrodeck-theme="liquid-mint"]')).toBeInTheDocument();
+  });
+
+  it('renders Studio Hi-Fi rackmount deck and interactive JogDial primitive', () => {
+    const onScrub = vi.fn();
+    const onSeek = vi.fn();
+    const { container } = render(
+      <RetroDeckTheme theme="studio-hifi">
+        <PlayerStack
+          showEqualizer
+          showPlaylist
+          player={{
+            currentTime: 2,
+            duration: 20,
+            volume: 65,
+            onSeek,
+          }}
+          equalizer={{ activePresetName: 'Flat' }}
+          playlist={{ tracks: sampleTracks }}
+        />
+        <JogDial value={10} min={0} max={100} step={2} onChange={onScrub} aria-label="Timecode dial" />
+      </RetroDeckTheme>
+    );
+
+    expect(container.querySelector('[data-retrodeck-theme="studio-hifi"]')).toBeInTheDocument();
+    expect(container.querySelector('.rd-hifi-deck')).toBeInTheDocument();
+
+    const dial = screen.getByRole('slider', { name: 'Timecode dial' });
+    fireEvent.keyDown(dial, { key: 'ArrowRight' });
+    expect(onScrub).toHaveBeenCalledWith(12);
+
+    fireEvent.keyDown(dial, { key: 'PageUp' });
+    expect(onScrub).toHaveBeenCalledWith(30);
+
+    fireEvent.keyDown(dial, { key: 'Home' });
+    expect(onScrub).toHaveBeenCalledWith(0);
+
+    const deckScrub = screen.getByRole('slider', { name: 'Track seek position' });
+    fireEvent.keyDown(deckScrub, { key: 'ArrowUp' });
+    expect(onSeek).toHaveBeenCalledWith(2.5);
   });
 });

@@ -1915,3 +1915,40 @@
   background: radial-gradient(circle at 35% 30%, #ffffff 0%, #7effdf 45%, #16b892 100%);
   box-shadow: 0 0 7px #4ff5cb;
 }
+
+/* ---------- Liquid Mint Jog Dial ---------- */
+[data-retrodeck-theme='liquid-mint'] .wc-jog__well,
+.wc-theme--liquid-mint .wc-jog__well {
+  background: linear-gradient(144deg, #ffffff 0%, #d5e0eb 28%, #525d6b 58%, #eef6ff 100%);
+  border: 1px solid #161c24;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.94),
+    0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-jog__wheel,
+.wc-theme--liquid-mint .wc-jog__wheel {
+  background: radial-gradient(circle at 35% 24%, #4e5864 0%, #191f25 42%, #050709 80%, #1d2732 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-jog__tick--major::after,
+.wc-theme--liquid-mint .wc-jog__tick--major::after {
+  background: #6bfae0;
+  box-shadow: 0 0 4px rgba(79, 245, 203, 0.75);
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-jog__dimple,
+.wc-theme--liquid-mint .wc-jog__dimple {
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #7effdf 45%, #118f71 92%);
+  border-color: #16997a;
+  box-shadow: 0 0 7px #4ff5cb;
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-jog__label,
+.wc-theme--liquid-mint .wc-jog__label {
+  font-family: var(--wc-font-sans);
+  font-weight: 800;
+  color: #121820;
+  -webkit-font-smoothing: antialiased;
+}

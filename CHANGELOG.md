@@ -2,6 +2,12 @@
 
 All notable changes to `retrodeck-ui` will be documented in this file.
 
+## [1.2.0] - 2026-12-16
+
+### Added
+- **`Studio Hi-Fi` Theme (`studio-hifi`)**: Matte anodized brushed aluminum rackmount faceplates with 4-corner rack screw details, jet-black VFD OLED displays, ice-white & electric violet-indigo indicators (`#7c8eff`), conical shadow wells framing spun-aluminum buttons, engraved slider tick rulers, and `StudioHiFiDeck` player (`retrodeck-ui/themes/studio-hifi.css`).
+- **`JogDial` Primitive**: Rotary jog/scrub wheel supporting continuous angular drag, fine center vertical drag, mouse-wheel scrolling, and keyboard arrows/`PageUp`/`PageDown`/`Home`/`End`, themed across `classified`, `liquid-mint`, and `studio-hifi`.
+
 ## [1.1.0] - 2026-12-16
 
 ### Added

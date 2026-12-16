@@ -23,6 +23,7 @@ import {
   FormSubmit,
   HorizontalSlider,
   HoverCard,
+  JogDial,
   Label,
   LcdDisplay,
   LcdMarquee,
@@ -115,6 +116,7 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
   const [alertOpen, setAlertOpen] = useState(false);
   const [lastMenuAction, setLastMenuAction] = useState('Ready');
   const [otpCode, setOtpCode] = useState('5501');
+  const [scrubFrame, setScrubFrame] = useState(42);
 
   const activeTrackIndex = Math.max(
     0,
@@ -267,6 +269,8 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
         background:
           theme === 'liquid-mint'
             ? 'radial-gradient(circle at top, #132220 0%, #06090a 72%)'
+            : theme === 'studio-hifi'
+            ? 'radial-gradient(circle at top, #22252c 0%, #0c0e12 72%)'
             : 'radial-gradient(circle at top, #1f252e 0%, #111419 70%)',
         color: '#dde6f0',
         padding: '28px 20px 56px',
@@ -302,7 +306,10 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
                 type="single"
                 value={theme}
                 onValueChange={(next) => {
-                  if (typeof next === 'string' && (next === 'classified' || next === 'liquid-mint')) {
+                  if (
+                    typeof next === 'string' &&
+                    (next === 'classified' || next === 'liquid-mint' || next === 'studio-hifi')
+                  ) {
                     onThemeChange(next);
                   }
                 }}
@@ -559,23 +566,47 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
                       </div>
                     </div>
 
-                    <Toolbar aria-label="DSP quick actions">
-                      <ToolbarButton onClick={handlePlay}>Play</ToolbarButton>
-                      <ToolbarButton onClick={handleStop}>Stop</ToolbarButton>
-                      <ToolbarSeparator />
-                      <ToolbarButton
-                        onClick={() =>
-                          toast({
-                            title: 'TOAST ALERT',
-                            description: 'RetroDeck UI notification active.',
-                            actionLabel: 'Undo',
-                            onAction: () => setLastMenuAction('Toast Undone'),
-                          })
-                        }
-                      >
-                        Trigger Toast
-                      </ToolbarButton>
-                    </Toolbar>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                      <Toolbar aria-label="DSP quick actions">
+                        <ToolbarButton onClick={handlePlay}>Play</ToolbarButton>
+                        <ToolbarButton onClick={handleStop}>Stop</ToolbarButton>
+                        <ToolbarSeparator />
+                        <ToolbarButton
+                          onClick={() =>
+                            toast({
+                              title: 'TOAST ALERT',
+                              description: 'RetroDeck UI notification active.',
+                              actionLabel: 'Undo',
+                              onAction: () => setLastMenuAction('Toast Undone'),
+                            })
+                          }
+                        >
+                          Trigger Toast
+                        </ToolbarButton>
+                      </Toolbar>
+
+                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                        <JogDial
+                          value={scrubFrame}
+                          min={0}
+                          max={240}
+                          step={1}
+                          unitsPerRevolution={48}
+                          size={44}
+                          ticks={20}
+                          aria-label="Timeline scrub jog dial"
+                          title={`Scrub Counter: ${String(Math.floor(scrubFrame / 24)).padStart(2, '0')}:${String(scrubFrame % 24).padStart(2, '0')}`}
+                          onChange={setScrubFrame}
+                        />
+                        <LcdDisplay style={{ padding: '6px 9px' }}>
+                          <PixelDigits
+                            value={`${String(Math.floor(scrubFrame / 24)).padStart(2, '0')}:${String(scrubFrame % 24).padStart(2, '0')}`}
+                            pixelSize={2}
+                            aria-label="Scrub counter"
+                          />
+                        </LcdDisplay>
+                      </div>
+                    </div>
                   </div>
                 </TabsContent>
 

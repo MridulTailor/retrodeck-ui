@@ -5,7 +5,7 @@ A lightweight, zero-runtime-dependency, skinnable React UI library featuring ret
 *Clean-room implementation built from scratch in TypeScript and CSS. Not affiliated with or endorsed by any third-party media player brand.*
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/e466785/docs/assets/retrodeck-hero.png" alt="RetroDeck UI — Multi-Theme Skinnable Hardware React UI Library (Classified Chrome & Liquid Mint)" width="100%" />
+  <img src="https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/retrodeck-showcase.png" alt="RetroDeck UI — Classified Chrome, Liquid Mint & Studio Hi-Fi Themes with JogDial" width="100%" />
 </p>
 
 <p align="center">
@@ -19,17 +19,18 @@ A lightweight, zero-runtime-dependency, skinnable React UI library featuring ret
 ## Features
 
 - **Zero Runtime Dependencies**: Only `react` and `react-dom` peer dependencies. No CSS-in-JS runtime or external icon pack bloat.
-- **Two Built-In Hardware Themes**:
+- **Three Built-In Hardware Themes**:
   - **Classified Chrome (`classified`)**: Early-2000s brushed steel chrome, chamfered folder tabs, curved cobalt dot-matrix LCDs, and blue LEDs.
   - **Liquid Mint (`liquid-mint`)**: Glossy sculpted silver mercury chrome, cursor-reactive lighting (`--rd-lx`, `--rd-ly`), recessed stationary metal sockets with pressable piano-black obsidian caps, and glowing mint VFD optics (plus the sculpted pebble `LiquidMintPod` deck).
+  - **Studio Hi-Fi (`studio-hifi`)**: Anodized matte brushed aluminum rackmount panels with corner screw heads, jet-black VFD OLED displays, electric indigo-white numerals, engraved slider scales, conical-well aluminum buttons, and dual rotary knobs (`StudioHiFiDeck`).
 - **Skinnable Design Tokens**: Powered by CSS custom properties (`--wc-*`) in `tokens.css` so additional retro skins can be swapped cleanly.
 - **Two-Tier Modularity**:
   - **Primitives (`retrodeck-ui/primitives`)**:
-    - Theming & Chrome: `RetroDeckTheme`, `useRetroDeckTheme`, `RETRODECK_THEMES`, `Window`, `LcdDisplay`, `PixelDigits`, `LcdMarquee`, `ChromeButton`, `PillToggle`, `HorizontalSlider`, `RangeSlider`, `VerticalSlider`, `EqCurveDisplay`, `ChromeScrollbar`, `ListBox`, `TransportCluster`, and SVG pixel icons.
+    - Theming & Chrome: `RetroDeckTheme`, `useRetroDeckTheme`, `RETRODECK_THEMES`, `Window`, `LcdDisplay`, `PixelDigits`, `LcdMarquee`, `ChromeButton`, `PillToggle`, `HorizontalSlider`, `RangeSlider`, `VerticalSlider`, `JogDial`, `EqCurveDisplay`, `ChromeScrollbar`, `ListBox`, `TransportCluster`, and SVG pixel icons.
     - Core & Layout: `Accordion`, `AspectRatio`, `Avatar`, `Collapsible`, `ScrollArea`, `Separator`.
     - Overlays & Menus: `AlertDialog`, `ContextMenu`, `Dialog`, `DropdownMenu`, `HoverCard`, `Menubar`, `NavigationMenu`, `Popover`, `ToastProvider` / `useToast` / `Toast`, `Tooltip`.
     - Forms, Navigation & Status: `Checkbox`, `Form` / `FormField` / `FormMessage` / `FormSubmit`, `Input`, `Label`, `OneTimePasswordField`, `PasswordToggleField`, `Progress`, `RadioGroup` / `RadioGroupItem`, `Select`, `Switch`, `Tabs`, `ToggleGroup`, `Toolbar`.
-  - **Composed Player Modules (`retrodeck-ui/player`)**: `AudioPlayer`, `LiquidMintPod`, `EqualizerPanel`, `PlaylistPanel`, `PlayerStack`, and `DEFAULT_EQ_PRESETS`.
+  - **Composed Player Modules (`retrodeck-ui/player`)**: `AudioPlayer`, `LiquidMintPod`, `StudioHiFiDeck`, `EqualizerPanel`, `PlaylistPanel`, `PlayerStack`, and `DEFAULT_EQ_PRESETS`.
 - **Accessible**: Keyboard navigation (`Arrow` / `Home` / `End` / `Escape`) across sliders, lists, radio groups, toolbars, menubars, menus, and dialogs.
 
 ## Installation
@@ -100,9 +101,9 @@ export function RetroRack() {
 }
 ```
 
-### Theme Switching (`Classified Chrome` / `Liquid Mint`)
+### Theme Switching (`Classified Chrome` / `Liquid Mint` / `Studio Hi-Fi`)
 
-Wrap your app or deck in `RetroDeckTheme` (`retrodeck-ui/styles.css` bundles both themes):
+Wrap your app or deck in `RetroDeckTheme` (`retrodeck-ui/styles.css` bundles all three themes):
 
 ```tsx
 import 'retrodeck-ui/styles.css';
@@ -111,14 +112,14 @@ import { PlayerStack } from 'retrodeck-ui';
 
 export function MintDeck() {
   return (
-    <RetroDeckTheme theme="liquid-mint">
+    <RetroDeckTheme theme="studio-hifi">
       <PlayerStack />
     </RetroDeckTheme>
   );
 }
 ```
 
-Or import only the standalone theme CSS via `retrodeck-ui/themes/liquid-mint.css` or `retrodeck-ui/themes/classified.css`.
+Or import only a standalone theme stylesheet via `retrodeck-ui/themes/liquid-mint.css`, `retrodeck-ui/themes/studio-hifi.css`, or `retrodeck-ui/themes/classified.css`.
 
 ## Documentation
 

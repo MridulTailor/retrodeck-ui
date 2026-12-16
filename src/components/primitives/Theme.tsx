@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef } from 'react';
 
-export type RetroDeckThemeName = 'classified' | 'liquid-mint';
+export type RetroDeckThemeName = 'classified' | 'liquid-mint' | 'studio-hifi';
 
 export interface RetroDeckThemeMeta {
   id: RetroDeckThemeName;
@@ -18,6 +18,11 @@ export const RETRODECK_THEMES: readonly RetroDeckThemeMeta[] = [
     id: 'liquid-mint',
     name: 'Liquid Mint',
     tagline: 'Sculpted liquid silver chrome, piano obsidian & glowing mint VFD',
+  },
+  {
+    id: 'studio-hifi',
+    name: 'Studio Hi-Fi',
+    tagline: 'Anodized brushed aluminum rackmount, jet-black VFD OLED & rotary jog dials',
   },
 ] as const;
 
@@ -38,7 +43,7 @@ export function resolveElementTheme(
   if (!el) return fallback;
   const host = el.closest<HTMLElement>('[data-retrodeck-theme]');
   const attr = host?.getAttribute('data-retrodeck-theme');
-  if (attr === 'liquid-mint' || attr === 'classified') {
+  if (attr === 'liquid-mint' || attr === 'studio-hifi' || attr === 'classified') {
     return attr;
   }
   return fallback;

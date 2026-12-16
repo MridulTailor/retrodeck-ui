@@ -6,6 +6,7 @@ export * from './ChromeButton';
 export * from './PillToggle';
 export * from './HorizontalSlider';
 export * from './VerticalSlider';
+export * from './JogDial';
 export * from './EqCurveDisplay';
 export * from './ChromeScrollbar';
 export * from './ListBox';

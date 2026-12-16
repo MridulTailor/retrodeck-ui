@@ -19,6 +19,7 @@ import {
   type RetroDeckThemeName,
 } from '../primitives';
 import { LiquidMintPod } from './LiquidMintPod';
+import { StudioHiFiDeck } from './StudioHiFiDeck';
 import { formatShortTime, formatTime, type PlayerStatus } from './types';
 
 export interface AudioPlayerProps {
@@ -73,6 +74,13 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = (props) => {
     return (
       <div ref={hostRef} style={{ display: 'contents' }}>
         <LiquidMintPod {...props} />
+      </div>
+    );
+  }
+  if (activeTheme === 'studio-hifi') {
+    return (
+      <div ref={hostRef} style={{ display: 'contents' }}>
+        <StudioHiFiDeck {...props} />
       </div>
     );
   }

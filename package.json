@@ -35,7 +35,8 @@
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./src/styles/tokens.css",
     "./themes/classified.css": "./src/styles/tokens.css",
-    "./themes/liquid-mint.css": "./src/styles/themes/liquid-mint.css"
+    "./themes/liquid-mint.css": "./src/styles/themes/liquid-mint.css",
+    "./themes/studio-hifi.css": "./src/styles/themes/studio-hifi.css"
   },
   "scripts": {
     "dev": "vite",
