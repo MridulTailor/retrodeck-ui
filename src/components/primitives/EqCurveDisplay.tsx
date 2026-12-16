@@ -43,7 +43,7 @@ export const EqCurveDisplay: React.FC<EqCurveDisplayProps> = ({
           y1={midY}
           x2={width}
           y2={midY}
-          stroke="rgba(45, 78, 128, 0.35)"
+          stroke="var(--wc-eq-curve-grid, rgba(45, 78, 128, 0.35))"
           strokeWidth="0.8"
           strokeDasharray="2 2"
         />
@@ -51,7 +51,7 @@ export const EqCurveDisplay: React.FC<EqCurveDisplayProps> = ({
           <path
             d={pathData}
             fill="none"
-            stroke={enabled ? '#1f54ab' : '#6e8197'}
+            stroke={enabled ? 'var(--wc-eq-curve-stroke, #1f54ab)' : 'var(--wc-eq-curve-muted, #6e8197)'}
             strokeWidth="1.6"
             strokeLinecap="round"
             strokeLinejoin="round"

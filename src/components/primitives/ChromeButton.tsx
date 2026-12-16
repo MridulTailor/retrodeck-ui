@@ -20,7 +20,7 @@ export const ChromeButton: React.FC<ChromeButtonProps> = ({
       aria-pressed={pressed || undefined}
       {...rest}
     >
-      {children}
+      <span className="wc-btn__cap">{children}</span>
     </button>
   );
 };

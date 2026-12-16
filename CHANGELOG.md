@@ -2,6 +2,14 @@
 
 All notable changes to `retrodeck-ui` will be documented in this file.
 
+## [1.1.0] - 2026-12-16
+
+### Added
+- **Liquid Mint Theme (`liquid-mint`)**: Sculpted liquid mercury metallic surfaces with cursor-reactive dynamic specular highlights (`--rd-lx`, `--rd-ly`), piano-black obsidian faceplates, curve-mounted convex VFD optics, and `#4ff5cb` mint glow indicators.
+- **`RetroDeckTheme` & Theme Hooks**: Added `RetroDeckTheme`, `useRetroDeckTheme`, `resolveElementTheme`, and `RETRODECK_THEMES` to `retrodeck-ui/primitives` for declarative theme switching (`"classified"` | `"liquid-mint"`), plus `retrodeck-ui/themes/liquid-mint.css` and `retrodeck-ui/themes/classified.css` exports.
+- **`LiquidMintPod`**: New sculpted asymmetric pebble `AudioPlayer` hardware chassis with knurled rotary volume ring, 7-segment VFD clock, dot-matrix analyzer, VU meters, and stationary chrome sockets with pressable glossy obsidian domes.
+- **Stationary Chrome Sockets & Glossy Obsidian Caps**: Updated `ChromeButton` (`round` / `round-sm`), `PillToggle`, `Window` titlebar controls, and `RadioGroupItem` so outer machined metal collars remain anchored while inner obsidian domes depress on click in Liquid Mint.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added

@@ -34,7 +34,7 @@ export const PillToggle: React.FC<PillToggleProps> = ({
         disabled={disabled}
         onClick={() => onChange(!active)}
       >
-        {children}
+        <span className="wc-pill__cap">{children}</span>
       </button>
       {led && <span className={`wc-led ${active ? 'wc-led--on' : ''}`} aria-hidden="true" />}
     </span>

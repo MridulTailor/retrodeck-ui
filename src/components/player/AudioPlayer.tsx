@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import {
   ChromeButton,
   HorizontalSlider,
@@ -14,7 +14,11 @@ import {
   StopIcon,
   TransportCluster,
   Window,
+  resolveElementTheme,
+  useRetroDeckTheme,
+  type RetroDeckThemeName,
 } from '../primitives';
+import { LiquidMintPod } from './LiquidMintPod';
 import { formatShortTime, formatTime, type PlayerStatus } from './types';
 
 export interface AudioPlayerProps {
@@ -55,41 +59,59 @@ export interface AudioPlayerProps {
 
 const STATUS_TICKS = ['O', 'A', 'I', 'D', 'V'] as const;
 
-export const AudioPlayer: React.FC<AudioPlayerProps> = ({
-  title = 'AUDIO PLAYER',
-  trackTitle = '1. Classified Synth - Intro Loop (0:05)',
-  currentTime = 0,
-  duration = 5,
-  kbps = 128,
-  khz = 44,
-  channels = 'stereo',
-  status = 'stopped',
-  volume = 75,
-  balance = 0,
-  shuffle = false,
-  repeat = false,
-  eqOpen = true,
-  playlistOpen = true,
-  shaded = false,
-  onPlay,
-  onPause,
-  onStop,
-  onPrev,
-  onNext,
-  onEject,
-  onSeek,
-  onVolumeChange,
-  onBalanceChange,
-  onToggleShuffle,
-  onToggleRepeat,
-  onToggleEq,
-  onTogglePlaylist,
-  onToggleShade,
-  onMinimize,
-  onClose,
-  onBadgeClick,
-  className = '',
-}) => {
+export const AudioPlayer: React.FC<AudioPlayerProps> = (props) => {
+  const contextTheme = useRetroDeckTheme();
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const [domTheme, setDomTheme] = useState<RetroDeckThemeName | null>(null);
+
+  useLayoutEffect(() => {
+    setDomTheme(resolveElementTheme(hostRef.current, contextTheme));
+  }, [contextTheme]);
+
+  const activeTheme = domTheme ?? contextTheme;
+  if (activeTheme === 'liquid-mint') {
+    return (
+      <div ref={hostRef} style={{ display: 'contents' }}>
+        <LiquidMintPod {...props} />
+      </div>
+    );
+  }
+
+  const {
+    title = 'AUDIO PLAYER',
+    trackTitle = '1. Classified Synth - Intro Loop (0:05)',
+    currentTime = 0,
+    duration = 5,
+    kbps = 128,
+    khz = 44,
+    channels = 'stereo',
+    status = 'stopped',
+    volume = 75,
+    balance = 0,
+    shuffle = false,
+    repeat = false,
+    eqOpen = true,
+    playlistOpen = true,
+    shaded = false,
+    onPlay,
+    onPause,
+    onStop,
+    onPrev,
+    onNext,
+    onEject,
+    onSeek,
+    onVolumeChange,
+    onBalanceChange,
+    onToggleShuffle,
+    onToggleRepeat,
+    onToggleEq,
+    onTogglePlaylist,
+    onToggleShade,
+    onMinimize,
+    onClose,
+    onBadgeClick,
+    className = '',
+  } = props;
   const displayTime = formatTime(currentTime);
   const marqueeLabel = duration > 0 ? `${trackTitle} (${formatShortTime(duration)})` : trackTitle;
 
@@ -103,15 +125,16 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
     );
 
   return (
-    <Window
-      title={title}
-      variant="navy"
-      shaded={shaded}
-      onToggleShade={onToggleShade}
-      onMinimize={onMinimize}
-      onClose={onClose}
-      className={className}
-    >
+    <div ref={hostRef} style={{ display: 'contents' }}>
+      <Window
+        title={title}
+        variant="navy"
+        shaded={shaded}
+        onToggleShade={onToggleShade}
+        onMinimize={onMinimize}
+        onClose={onClose}
+        className={className}
+      >
       {/* Top Cobalt Dot-Matrix LCD + Stepped Silver Controls Peninsula */}
       <div className="wc-player__screen-wrap">
         <LcdDisplay className="wc-player__lcd">
@@ -275,6 +298,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({
           </ChromeButton>
         </div>
       </div>
-    </Window>
+      </Window>
+    </div>
   );
 };

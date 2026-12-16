@@ -40,6 +40,7 @@ export const DEFAULT_EQ_PRESETS: EqPreset[] = [
   { name: 'Classical', preamp: 0, bands: [0, 0, 0, 0, 0, 0, -4.5, -4.5, -4.5, -6] },
   { name: 'Bass Boost', preamp: 1, bands: [7.5, 6, 4.5, 2, 0, 0, 0, 0, 0, 0] },
   { name: 'Full Treble', preamp: 0, bands: [-5, -5, -5, -2.5, 1.5, 6.5, 9, 9, 9, 9.5] },
+  { name: 'Smile', preamp: 0, bands: [7, 5, 2.5, -2.5, -5, -3.5, 0, 3, 5.5, 7.5] },
 ];
 
 export type PlayerStatus = TransportStatus;

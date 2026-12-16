@@ -92,7 +92,9 @@ export const Window: React.FC<WindowProps> = ({
           aria-label={`Minimize ${title}`}
           onClick={onMinimize}
         >
-          <MinimizeIcon />
+          <span className="wc-titlebar__btn-cap">
+            <MinimizeIcon />
+          </span>
         </button>
       )}
       {showShade && onToggleShade && (
@@ -103,7 +105,9 @@ export const Window: React.FC<WindowProps> = ({
           aria-pressed={shaded}
           onClick={onToggleShade}
         >
-          <ShadeIcon />
+          <span className="wc-titlebar__btn-cap">
+            <ShadeIcon />
+          </span>
         </button>
       )}
       {showClose && onClose && (
@@ -113,7 +117,9 @@ export const Window: React.FC<WindowProps> = ({
           aria-label={`Close ${title}`}
           onClick={onClose}
         >
-          <CloseIcon />
+          <span className="wc-titlebar__btn-cap">
+            <CloseIcon />
+          </span>
         </button>
       )}
     </div>
@@ -152,7 +158,9 @@ export const Window: React.FC<WindowProps> = ({
               aria-label={`${title} system menu`}
               onClick={onMenuClick}
             >
-              <MenuDiamondIcon />
+              <span className="wc-titlebar__btn-cap">
+                <MenuDiamondIcon />
+              </span>
             </button>
           </div>
           <div className="wc-titlebar__center">

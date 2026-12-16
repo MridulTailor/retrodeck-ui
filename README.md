@@ -4,15 +4,21 @@ A lightweight, zero-runtime-dependency, skinnable React UI library featuring ret
 
 *Clean-room implementation built from scratch in TypeScript and CSS. Not affiliated with or endorsed by any third-party media player brand.*
 
-## Preview (Classified Chrome Theme)
+## Previews
 
-### Composed Audio Deck (`PlayerStack`)
+### Classified Chrome Theme — Composed Audio Deck (`PlayerStack`)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/player-stack.png" alt="RetroDeck UI Composed Player Stack — Audio Player, Equalizer, and Playlist" width="320" />
 </p>
 
-### Modular Primitives Gallery
+### Liquid Mint Theme — Sculpted Mercury Hardware & Primitives
+
+| Sculpted Hardware Pod (`AudioPlayer` / `LiquidMintPod`) | Liquid Mint Primitives (`Controls`, `Radio`, `PillToggle`) |
+| :---: | :---: |
+| ![Liquid Mint Pod](https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/liquid-mint-pod.png) | ![Liquid Mint Primitives](https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/liquid-mint-controls.png) |
+
+### Modular Primitives Gallery (Classified Chrome)
 
 | Selection, Sliders & Telemetry | Overlays, Menus & Navigation |
 | :---: | :---: |
@@ -25,14 +31,17 @@ A lightweight, zero-runtime-dependency, skinnable React UI library featuring ret
 ## Features
 
 - **Zero Runtime Dependencies**: Only `react` and `react-dom` peer dependencies. No CSS-in-JS runtime or external icon pack bloat.
-- **Skinnable Design Tokens**: Powered by CSS custom properties (`--wc-*`) in `tokens.css` so additional retro skins can be swapped cleanly. Ships with the **Classified Chrome** theme out of the box.
+- **Two Built-In Hardware Themes**:
+  - **Classified Chrome (`classified`)**: Early-2000s brushed steel chrome, chamfered folder tabs, curved cobalt dot-matrix LCDs, and blue LEDs.
+  - **Liquid Mint (`liquid-mint`)**: Glossy sculpted silver mercury chrome, cursor-reactive lighting (`--rd-lx`, `--rd-ly`), recessed stationary metal sockets with pressable piano-black obsidian caps, and glowing mint VFD optics (plus the sculpted pebble `LiquidMintPod` deck).
+- **Skinnable Design Tokens**: Powered by CSS custom properties (`--wc-*`) in `tokens.css` so additional retro skins can be swapped cleanly.
 - **Two-Tier Modularity**:
   - **Primitives (`retrodeck-ui/primitives`)**:
-    - Chrome & LCD: `Window`, `LcdDisplay`, `PixelDigits`, `LcdMarquee`, `ChromeButton`, `PillToggle`, `HorizontalSlider`, `RangeSlider`, `VerticalSlider`, `EqCurveDisplay`, `ChromeScrollbar`, `ListBox`, `TransportCluster`, and SVG pixel icons.
+    - Theming & Chrome: `RetroDeckTheme`, `useRetroDeckTheme`, `RETRODECK_THEMES`, `Window`, `LcdDisplay`, `PixelDigits`, `LcdMarquee`, `ChromeButton`, `PillToggle`, `HorizontalSlider`, `RangeSlider`, `VerticalSlider`, `EqCurveDisplay`, `ChromeScrollbar`, `ListBox`, `TransportCluster`, and SVG pixel icons.
     - Core & Layout: `Accordion`, `AspectRatio`, `Avatar`, `Collapsible`, `ScrollArea`, `Separator`.
     - Overlays & Menus: `AlertDialog`, `ContextMenu`, `Dialog`, `DropdownMenu`, `HoverCard`, `Menubar`, `NavigationMenu`, `Popover`, `ToastProvider` / `useToast` / `Toast`, `Tooltip`.
     - Forms, Navigation & Status: `Checkbox`, `Form` / `FormField` / `FormMessage` / `FormSubmit`, `Input`, `Label`, `OneTimePasswordField`, `PasswordToggleField`, `Progress`, `RadioGroup` / `RadioGroupItem`, `Select`, `Switch`, `Tabs`, `ToggleGroup`, `Toolbar`.
-  - **Composed Player Modules (`retrodeck-ui/player`)**: `AudioPlayer`, `EqualizerPanel`, `PlaylistPanel`, `PlayerStack`, and `DEFAULT_EQ_PRESETS`.
+  - **Composed Player Modules (`retrodeck-ui/player`)**: `AudioPlayer`, `LiquidMintPod`, `EqualizerPanel`, `PlaylistPanel`, `PlayerStack`, and `DEFAULT_EQ_PRESETS`.
 - **Accessible**: Keyboard navigation (`Arrow` / `Home` / `End` / `Escape`) across sliders, lists, radio groups, toolbars, menubars, menus, and dialogs.
 
 ## Installation
@@ -102,6 +111,26 @@ export function RetroRack() {
   );
 }
 ```
+
+### Theme Switching (`Classified Chrome` / `Liquid Mint`)
+
+Wrap your app or deck in `RetroDeckTheme` (`retrodeck-ui/styles.css` bundles both themes):
+
+```tsx
+import 'retrodeck-ui/styles.css';
+import { RetroDeckTheme } from 'retrodeck-ui/primitives';
+import { PlayerStack } from 'retrodeck-ui';
+
+export function MintDeck() {
+  return (
+    <RetroDeckTheme theme="liquid-mint">
+      <PlayerStack />
+    </RetroDeckTheme>
+  );
+}
+```
+
+Or import only the standalone theme CSS via `retrodeck-ui/themes/liquid-mint.css` or `retrodeck-ui/themes/classified.css`.
 
 ## Documentation
 

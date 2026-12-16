@@ -207,6 +207,12 @@
   transform: translate(0.5px, 1px) scale(0.92);
 }
 
+.wc-btn__cap,
+.wc-pill__cap,
+.wc-titlebar__btn-cap {
+  display: contents;
+}
+
 /* ---------- Tabbed Titlebar (Chamfered Equalizer Folder Tab) ---------- */
 .wc-tabbar {
   position: relative;

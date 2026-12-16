@@ -169,9 +169,21 @@ Zero-dependency form validation (`required`, `minLength`, `maxLength`, `pattern`
 
 ---
 
-## 5. Theming with CSS Tokens
+## 5. Theming (`RetroDeckTheme` & CSS Tokens)
 
-Override any `--wc-*` variable from `retrodeck-ui/tokens.css` on `:root` or a wrapper container to build custom skins:
+Switch between built-in themes (`"classified"` | `"liquid-mint"`) at any subtree with `RetroDeckTheme`:
+
+```tsx
+import { RetroDeckTheme } from 'retrodeck-ui/primitives';
+
+<RetroDeckTheme theme="liquid-mint">
+  <App />
+</RetroDeckTheme>;
+```
+
+When `theme="liquid-mint"`, `AudioPlayer` renders the sculpted pebble `LiquidMintPod`, and portals (`Select`, `DropdownMenu`, `Dialog`, `Popover`, `Toast`, `Tooltip`, etc.) automatically inherit the active theme.
+
+You can also override any `--wc-*` variable from `retrodeck-ui/tokens.css` on `:root` or a wrapper container to build custom skins:
 
 ```css
 .my-amber-theme {

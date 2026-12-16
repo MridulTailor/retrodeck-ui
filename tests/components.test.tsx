@@ -10,6 +10,8 @@ import {
   PixelDigits,
   PlayerStack,
   PlaylistPanel,
+  RetroDeckTheme,
+  Select,
   VerticalSlider,
   Window,
   type MediaTrack,
@@ -120,7 +122,7 @@ describe('Classified UI Composed Player Modules', () => {
       />
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    fireEvent.click(screen.getAllByRole('button', { name: 'Play' })[0]);
     expect(onPlay).toHaveBeenCalledTimes(1);
 
     fireEvent.click(screen.getByRole('button', { name: 'Toggle Equalizer' }));
@@ -181,5 +183,50 @@ describe('Classified UI Composed Player Modules', () => {
     );
     expect(screen.queryByLabelText('EQUALIZER')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('PLAYLIST')).not.toBeInTheDocument();
+  });
+
+  it('switches cleanly to liquid-mint theme including Player Pod and portaled menus', () => {
+    const onPlay = vi.fn();
+    const onVolumeChange = vi.fn();
+    const { container } = render(
+      <RetroDeckTheme theme="liquid-mint">
+        <PlayerStack
+          showEqualizer
+          showPlaylist
+          player={{
+            volume: 72,
+            onPlay,
+            onVolumeChange,
+          }}
+          equalizer={{ activePresetName: 'Smile' }}
+          playlist={{ tracks: sampleTracks }}
+        />
+        <Select
+          value="a"
+          onValueChange={() => {}}
+          options={[
+            { value: 'a', label: 'Alpha' },
+            { value: 'b', label: 'Beta' },
+          ]}
+          aria-label="Theme select"
+        />
+      </RetroDeckTheme>
+    );
+
+    const themeWrapper = container.querySelector('[data-retrodeck-theme="liquid-mint"]');
+    expect(themeWrapper).toBeInTheDocument();
+    expect(container.querySelector('.rd-pod')).toBeInTheDocument();
+    expect(screen.getByText('SMILE')).toBeInTheDocument();
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Play' })[0]);
+    expect(onPlay).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Increase volume' }));
+    expect(onVolumeChange).toHaveBeenCalledWith(77);
+
+    // Portaled Select menu inherits liquid-mint attribute
+    fireEvent.click(screen.getByRole('combobox', { name: 'Theme select' }));
+    const listbox = screen.getByRole('listbox', { name: 'Theme select' });
+    expect(listbox.closest('[data-retrodeck-theme="liquid-mint"]')).toBeInTheDocument();
   });
 });

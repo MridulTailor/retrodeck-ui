@@ -30,7 +30,7 @@ export interface PixelDigitsProps {
 export const PixelDigits: React.FC<PixelDigitsProps> = ({
   value,
   pixelSize = 2,
-  color = '#ffffff',
+  color = 'var(--wc-lcd-digit-color, #ffffff)',
   className = '',
   'aria-label': ariaLabel,
 }) => {

@@ -9,6 +9,7 @@
   "files": [
     "dist",
     "src/styles/tokens.css",
+    "src/styles/themes",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -33,7 +34,8 @@
     },
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./src/styles/tokens.css",
-    "./themes/classified.css": "./src/styles/tokens.css"
+    "./themes/classified.css": "./src/styles/tokens.css",
+    "./themes/liquid-mint.css": "./src/styles/themes/liquid-mint.css"
   },
   "scripts": {
     "dev": "vite",

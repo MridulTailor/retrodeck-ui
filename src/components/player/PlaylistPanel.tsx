@@ -100,7 +100,7 @@ export const PlaylistPanel: React.FC<PlaylistPanelProps> = ({
       }}
       onToggleShade={onToggleShade}
       onClose={onClose}
-      className={className}
+      className={`wc-pl-window ${className}`.trim()}
     >
       <ListBox
         items={listItems}

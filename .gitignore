@@ -3,3 +3,4 @@ dist
 demo/demo-dist
 *.log
 .DS_Store
+*.mp4

@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { resolveElementTheme, useRetroDeckTheme } from './Theme';
 
 export interface FloatingPortalProps {
   open: boolean;
@@ -75,11 +76,16 @@ export const FloatingPortal: React.FC<FloatingPortalProps> = ({
     };
   }, [open, align, side, offset]);
 
+  const contextTheme = useRetroDeckTheme();
+  const activeTheme = resolveElementTheme(anchorRef.current, contextTheme);
+
   if (!open || typeof document === 'undefined') return null;
 
   return createPortal(
     <div
       ref={panelRef}
+      data-retrodeck-theme={activeTheme}
+      className={`wc-theme wc-theme--${activeTheme}`}
       style={{
         position: 'fixed',
         top: coords.top,

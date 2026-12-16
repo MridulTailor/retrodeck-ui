@@ -57,7 +57,7 @@ export const EqualizerPanel: React.FC<EqualizerPanelProps> = ({
       showMinimize={false}
       onToggleShade={onToggleShade}
       onClose={onClose}
-      className={className}
+      className={`wc-eq-window ${className}`.trim()}
     >
       <div className="wc-eq__header">
         <div className="wc-eq__modes">
@@ -84,11 +84,12 @@ export const EqualizerPanel: React.FC<EqualizerPanelProps> = ({
         <div className={`wc-eq__presets-wrap ${menuOpen ? 'wc-trigger--open' : ''}`}>
           <ChromeButton
             variant="pill"
+            aria-label="PRESETS"
             aria-haspopup="menu"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            PRESETS
+            {activePresetName && activePresetName !== 'Flat' ? activePresetName.toUpperCase() : 'PRESETS'}
           </ChromeButton>
           {menuOpen && (
             <div className="wc-eq__preset-menu" role="menu" aria-label="Equalizer presets">

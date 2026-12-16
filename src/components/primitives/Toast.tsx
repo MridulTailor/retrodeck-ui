@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { createPortal } from 'react-dom';
 import { ChromeButton } from './ChromeButton';
 import { LcdDisplay } from './LcdDisplay';
+import { useRetroDeckTheme } from './Theme';
 import { Window } from './Window';
 
 export interface ToastOptions {
@@ -100,7 +101,7 @@ export const Toast: React.FC<ToastProps> = ({
       >
         {description && (
           <LcdDisplay style={{ padding: '5px 7px' }}>
-            <div style={{ fontSize: 10, color: '#ffffff', lineHeight: 1.35 }}>
+            <div style={{ fontSize: 10, color: 'var(--wc-lcd-text, #ffffff)', lineHeight: 1.35 }}>
               {description}
             </div>
           </LcdDisplay>
@@ -127,10 +128,15 @@ export const ToastViewport: React.FC<{
   toasts: ToastEntry[];
   onDismiss: (id: string) => void;
 }> = ({ toasts, onDismiss }) => {
+  const theme = useRetroDeckTheme();
   if (toasts.length === 0 || typeof document === 'undefined') return null;
 
   return createPortal(
-    <div className="wc-toast-viewport" aria-label="Notifications">
+    <div
+      data-retrodeck-theme={theme}
+      className={`wc-theme wc-theme--${theme} wc-toast-viewport`}
+      aria-label="Notifications"
+    >
       {toasts.map((t) => (
         <Toast
           key={t.id}

@@ -1,3 +1,4 @@
+export * from './Theme';
 export * from './Icons';
 export * from './Window';
 export * from './LcdDisplay';

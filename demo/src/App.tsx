@@ -41,9 +41,11 @@ import {
   PlayerStack,
   Popover,
   Progress,
+  RETRODECK_THEMES,
   RadioGroup,
   RadioGroupItem,
   RangeSlider,
+  RetroDeckTheme,
   ScrollArea,
   Select,
   Separator,
@@ -63,10 +65,16 @@ import {
   useToast,
   type MediaTrack,
   type PlayerStatus,
+  type RetroDeckThemeName,
 } from 'retrodeck-ui';
 import { ClassifiedAudioEngine, DEMO_TRACKS } from './audioEngine';
 
-const DemoContent: React.FC = () => {
+interface DemoContentProps {
+  theme: RetroDeckThemeName;
+  onThemeChange: (next: RetroDeckThemeName) => void;
+}
+
+const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
   const engineRef = useRef<ClassifiedAudioEngine | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const { toast } = useToast();
@@ -250,11 +258,16 @@ const DemoContent: React.FC = () => {
     [eqEnabled]
   );
 
+  const activeThemeMeta = RETRODECK_THEMES.find((t) => t.id === theme) ?? RETRODECK_THEMES[0];
+
   return (
     <div
       style={{
         minHeight: '100vh',
-        background: 'radial-gradient(circle at top, #1f252e 0%, #111419 70%)',
+        background:
+          theme === 'liquid-mint'
+            ? 'radial-gradient(circle at top, #132220 0%, #06090a 72%)'
+            : 'radial-gradient(circle at top, #1f252e 0%, #111419 70%)',
         color: '#dde6f0',
         padding: '28px 20px 56px',
         fontFamily: 'system-ui, -apple-system, sans-serif',
@@ -269,25 +282,44 @@ const DemoContent: React.FC = () => {
         onChange={(e) => handleFilesSelected(e.target.files)}
       />
 
-      <div style={{ maxWidth: 1020, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 24 }}>
-        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 12 }}>
+      <div style={{ maxWidth: 1080, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 24 }}>
+        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
           <div>
             <h1 style={{ margin: 0, fontSize: 22, letterSpacing: '0.02em', color: '#ffffff' }}>
               RetroDeck UI
             </h1>
             <p style={{ margin: '6px 0 0', fontSize: 13, color: '#9ab0c7' }}>
-              Lightweight, zero-dependency, skinnable React UI library — <strong>Classified Chrome</strong> theme.
+              Lightweight, zero-dependency, skinnable React UI library — <strong>{activeThemeMeta.name}</strong> theme.
             </p>
           </div>
-          <div style={{ fontSize: 12, color: '#8ca3bc' }}>
-            Click <strong>Play</strong> for live Web Audio synth + 10-band EQ, or test every primitive on the right.
+
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#8ca3bc' }}>
+                Theme:
+              </span>
+              <ToggleGroup
+                type="single"
+                value={theme}
+                onValueChange={(next) => {
+                  if (typeof next === 'string' && (next === 'classified' || next === 'liquid-mint')) {
+                    onThemeChange(next);
+                  }
+                }}
+                options={RETRODECK_THEMES.map((t) => ({ value: t.id, label: t.name }))}
+                aria-label="Theme switcher"
+              />
+            </div>
+            <div style={{ fontSize: 11.5, color: '#8ca3bc' }}>
+              Click <strong>Play</strong> for live Web Audio synth + 10-band EQ, or test every primitive below.
+            </div>
           </div>
         </header>
 
         <main
           style={{
             display: 'grid',
-            gridTemplateColumns: '285px minmax(340px, 1fr)',
+            gridTemplateColumns: 'minmax(320px, auto) minmax(340px, 1fr)',
             gap: 28,
             alignItems: 'start',
           }}
@@ -404,7 +436,7 @@ const DemoContent: React.FC = () => {
           {/* Right Column: Complete Modular Primitives Showcase */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#89a5c4' }}>
-              Modular Primitives Gallery (Classified Chrome Theme)
+              Modular Primitives Gallery ({activeThemeMeta.name} Theme)
             </div>
 
             <Window title="CLASSIFIED CONTROL SUITE" variant="navy" width="100%">
@@ -554,7 +586,7 @@ const DemoContent: React.FC = () => {
                         Deck
                       </NavigationMenuLink>
                       <NavigationMenuItem id="modules" label="Modules">
-                        <div style={{ padding: 6, fontSize: 10, color: '#101822' }}>
+                        <div style={{ padding: 6, fontSize: 10 }}>
                           <strong>Active Modules:</strong> AudioPlayer, EqualizerPanel, PlaylistPanel
                         </div>
                       </NavigationMenuItem>
@@ -835,8 +867,13 @@ const DemoContent: React.FC = () => {
   );
 };
 
-export const App: React.FC = () => (
-  <ToastProvider>
-    <DemoContent />
-  </ToastProvider>
-);
+export const App: React.FC = () => {
+  const [theme, setTheme] = useState<RetroDeckThemeName>('classified');
+  return (
+    <RetroDeckTheme theme={theme}>
+      <ToastProvider>
+        <DemoContent theme={theme} onThemeChange={setTheme} />
+      </ToastProvider>
+    </RetroDeckTheme>
+  );
+};
