@@ -4,29 +4,17 @@ A lightweight, zero-runtime-dependency, skinnable React UI library featuring ret
 
 *Clean-room implementation built from scratch in TypeScript and CSS. Not affiliated with or endorsed by any third-party media player brand.*
 
-## Previews
-
-### Classified Chrome Theme — Composed Audio Deck (`PlayerStack`)
-
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/player-stack.png" alt="RetroDeck UI Composed Player Stack — Audio Player, Equalizer, and Playlist" width="320" />
+  <img src="https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/retrodeck-hero.png" alt="RetroDeck UI — Multi-Theme Skinnable Hardware React UI Library (Classified Chrome & Liquid Mint)" width="100%" />
 </p>
 
-### Liquid Mint Theme — Sculpted Mercury Hardware & Primitives
-
-| Sculpted Hardware Pod (`AudioPlayer` / `LiquidMintPod`) | Liquid Mint Primitives (`Controls`, `Radio`, `PillToggle`) |
-| :---: | :---: |
-| ![Liquid Mint Pod](https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/liquid-mint-pod.png) | ![Liquid Mint Primitives](https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/liquid-mint-controls.png) |
-
-### Modular Primitives Gallery (Classified Chrome)
-
-| Selection, Sliders & Telemetry | Overlays, Menus & Navigation |
-| :---: | :---: |
-| ![Controls & Telemetry](https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/primitives-controls.png) | ![Overlays & Navigation](https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/primitives-overlays.png) |
-
-| Forms, Password Toggle & OTP | Avatar, AspectRatio, Accordion & ScrollArea |
-| :---: | :---: |
-| ![Forms & Auth](https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/primitives-forms.png) | ![Data & Layout](https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/primitives-layout.png) |
+<p align="center">
+  <a href="https://mridultailor.github.io/retrodeck-ui/"><strong>Launch Live Interactive Playground &rarr;</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/MridulTailor/retrodeck-ui/blob/main/docs/PRIMITIVES.md"><strong>Primitives API Docs</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.npmjs.com/package/retrodeck-ui"><strong>npm Package</strong></a>
+</p>
 
 ## Features
 
