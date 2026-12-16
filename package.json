@@ -1,0 +1,88 @@
+{
+  "name": "retrodeck-ui",
+  "version": "1.0.0",
+  "description": "Lightweight, zero-dependency, skinnable React UI library featuring retro hardware chrome, dot-matrix LCDs, and modular primitives.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src/styles/tokens.css",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./primitives": {
+      "types": "./dist/components/primitives/index.d.ts",
+      "import": "./dist/primitives.mjs",
+      "require": "./dist/primitives.cjs"
+    },
+    "./player": {
+      "types": "./dist/components/player/index.d.ts",
+      "import": "./dist/player.mjs",
+      "require": "./dist/player.cjs"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./src/styles/tokens.css",
+    "./themes/classified.css": "./src/styles/tokens.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --config vite.lib.config.ts",
+    "build:demo": "vite build --outDir demo-dist",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "react",
+    "ui-library",
+    "retrodeck",
+    "retro-ui",
+    "y2k-ui",
+    "chrome-ui",
+    "skeuomorphic",
+    "brushed-metal",
+    "dot-matrix",
+    "lcd",
+    "themes",
+    "modular"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MridulTailor/retrodeck-ui.git"
+  },
+  "homepage": "https://github.com/MridulTailor/retrodeck-ui#readme",
+  "bugs": {
+    "url": "https://github.com/Mridultailor/retrodeck-ui/issues"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@fontsource/silkscreen": "^5.3.1",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^29.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.4",
+    "vite-plugin-dts": "^5.1.2",
+    "vitest": "^5.1.2"
+  }
+}

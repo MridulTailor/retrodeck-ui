@@ -1,0 +1,476 @@
+/* ==========================================================================
+   Classified UI — Composed Player, Equalizer & Playlist Styles
+   Machined seams, chamfered faceplate islands, and crisp scale brackets.
+   ========================================================================== */
+
+.wc-stack {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: flex-start;
+}
+
+.wc-stack .wc-window {
+  width: 275px;
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 #48596d,
+    inset 2px 2px 0 rgba(255, 255, 255, 0.45),
+    inset -2px -2px 0 rgba(26, 38, 52, 0.35),
+    0 2px 5px rgba(4, 9, 18, 0.72),
+    var(--wc-shadow-window);
+}
+
+/* ---------- Main Player ---------- */
+.wc-player__screen-wrap {
+  position: relative;
+  margin-bottom: 1px;
+}
+
+.wc-player__lcd {
+  min-height: 58px;
+}
+
+.wc-player__top {
+  display: grid;
+  grid-template-columns: 10px 1fr;
+  gap: 5px;
+  padding: 5px 7px 6px;
+  min-height: 56px;
+}
+
+.wc-player__oaidv {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 0;
+}
+
+.wc-player__oaidv-tick {
+  display: block;
+  width: 4px;
+  height: 1.5px;
+  background: rgba(164, 200, 255, 0.55);
+}
+
+.wc-player__oaidv-tick--active {
+  background: #ffffff;
+  box-shadow: 0 0 3px #90c8ff;
+}
+
+.wc-player__lcd-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wc-player__lcd-row1 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.wc-player__play-state {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.wc-player__lcd-row2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-left: 72px;
+}
+
+.wc-player__tech {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--wc-font-pixel);
+  font-size: 7px;
+  font-weight: 400;
+  color: var(--wc-lcd-text-ice);
+  letter-spacing: 0.04em;
+  text-shadow: 1px 1px 0 #030b1e;
+  -webkit-font-smoothing: none;
+}
+
+.wc-player__tech-val {
+  color: #ffffff;
+  font-weight: 400;
+}
+
+.wc-player__channels {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--wc-font-pixel);
+  font-size: 6.5px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  -webkit-font-smoothing: none;
+}
+
+.wc-player__channel {
+  color: var(--wc-lcd-text-muted);
+}
+
+.wc-player__channel--active {
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #030b1e;
+}
+
+/* Curved Silver Peninsula stepped into bottom-right of LCD */
+.wc-player__mid-peninsula {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  z-index: 2;
+  width: 170px;
+  height: 22px;
+  display: grid;
+  grid-template-columns: 1fr 40px auto;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 3px 1px 8px;
+  border-radius: 9px 0 0 0;
+  border-top: 1px solid #162231;
+  border-left: 1px solid #162231;
+  background: linear-gradient(180deg, #eff4f9 0%, #d2dce7 58%, #c7d3df 100%);
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    -1px -1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.wc-player__toggles-cradle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #8b9cb0 0%, #eef3f8 100%);
+  border: 1px solid #495a6d;
+  box-shadow: inset 0 1px 1px rgba(14, 22, 34, 0.45);
+}
+
+.wc-player__toggles-cradle .wc-pill {
+  height: 13px;
+  padding: 0 5px;
+  font-size: 7px;
+}
+
+.wc-player__seek-groove {
+  padding: 2px 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #637589 0%, #a4b5c7 65%, #dbe4ee 100%);
+  border-top: 1px solid #2b3949;
+  border-left: 1px solid #3b4b5e;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  box-shadow: inset 1px 1px 0 rgba(16, 26, 38, 0.55);
+}
+
+/* Machined Horizontal Faceplate Seam */
+.wc-player__seam {
+  height: 2px;
+  margin: 0 -6px;
+  border-top: 1px solid #3c4d61;
+  border-bottom: 1px solid #f5f9fd;
+}
+
+.wc-player__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 1px;
+}
+
+/* Chamfered Light-Silver Armor Island (123 / Repeat / Bolt) */
+.wc-player__extra-island {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  padding: 3px 6px 3px 7px;
+  border-radius: 12px 2px 2px 12px;
+  background: linear-gradient(180deg, #ffffff 0%, #e1eaf3 48%, #a6b7c9 94%, #c4d1df 100%);
+  border: 1px solid #1f2c3c;
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 #6c7f94,
+    0 1px 0 #ffffff;
+}
+
+.wc-player__bolt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+  cursor: pointer;
+}
+
+/* ---------- Equalizer ---------- */
+.wc-eq__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.wc-eq__modes {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.wc-eq__curve-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.wc-eq__presets-wrap {
+  position: relative;
+}
+
+.wc-eq__preset-menu {
+  position: absolute;
+  right: 0;
+  top: 19px;
+  z-index: 20;
+  min-width: 122px;
+  padding: 2px;
+  background: linear-gradient(180deg, #f4f8fc 0%, #c1cede 100%);
+  border: 1px solid #0e1620;
+  border-radius: 2px;
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    2px 4px 10px rgba(4, 10, 20, 0.6);
+}
+
+.wc-eq__preset-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 3px 7px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--wc-ink-dark);
+  border-radius: 1px;
+  cursor: pointer;
+}
+
+.wc-eq__preset-item:hover,
+.wc-eq__preset-item--active {
+  background: linear-gradient(180deg, #4283e8 0%, #154499 100%);
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #061433;
+}
+
+.wc-eq__sliders {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2px;
+  padding-top: 3px;
+  border-top: 1px solid rgba(52, 68, 86, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.wc-eq__scale {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 66px;
+  padding: 2px 1px 2px 1px;
+  font-family: var(--wc-font-pixel);
+  font-size: 6px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #16212e;
+  text-shadow: 0 1px 0 #ffffff;
+  white-space: nowrap;
+  flex-shrink: 0;
+  -webkit-font-smoothing: none;
+}
+
+.wc-eq__scale::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 5px;
+  bottom: 5px;
+  width: 1px;
+  border-left: 1px dashed #324357;
+}
+
+.wc-eq__scale-mark {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.wc-eq__scale-mark::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 1px;
+  background: #233142;
+  box-shadow: 0 1px 0 #ffffff;
+}
+
+.wc-eq__bands {
+  display: flex;
+  align-items: flex-start;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+  justify-content: space-between;
+}
+
+.wc-eq__bands .wc-vslider {
+  width: 17px;
+}
+
+.wc-eq__sliders .wc-vslider__body {
+  width: 14px;
+}
+
+.wc-eq__sliders .wc-vslider__thumb {
+  width: 11px;
+  height: 11px;
+}
+
+/* Gunmetal label footer strip for EQ bands */
+.wc-eq__sliders > .wc-vslider:first-child {
+  width: 28px;
+  min-width: 28px;
+  flex-shrink: 0;
+}
+
+.wc-eq__sliders .wc-vslider__label {
+  width: 100%;
+  text-align: center;
+  margin-top: 4px;
+  padding: 2px 1px 1px;
+  font-size: 6px;
+  letter-spacing: 0;
+  background: linear-gradient(180deg, #98a8ba 0%, #7a8ba0 100%);
+  border-top: 1px solid #495a6d;
+  border-bottom: 1px solid #eef4fa;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #182332;
+}
+
+/* ---------- Playlist ---------- */
+.wc-pl__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-top: 2px;
+}
+
+.wc-pl__actions {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+}
+
+.wc-pl__mini-lcd {
+  flex: 1;
+  min-width: 82px;
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wc-pl__mini-time {
+  font-family: var(--wc-font-pixel);
+  font-size: 7.5px;
+  font-weight: 400;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-shadow: 1px 1px 0 #030b1e;
+  -webkit-font-smoothing: none;
+}
+
+.wc-pl__mini-transport {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  color: #ffffff;
+}
+
+.wc-pl__mini-btn {
+  background: none;
+  border: none;
+  padding: 1px;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  transition: transform 55ms cubic-bezier(0.2, 0.9, 0.3, 1), opacity 55ms ease;
+}
+
+.wc-pl__mini-btn:hover {
+  opacity: 1;
+  color: #ffffff;
+}
+
+.wc-pl__mini-btn:active {
+  transform: translate(0.5px, 1px) scale(0.88);
+  opacity: 1;
+}
+
+.wc-pl__right-tools {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding-right: 11px;
+}
+
+.wc-pl__spinners {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.wc-pl__spinner-btn {
+  width: 11px;
+  height: 8px;
+  border: 1px solid #131d29;
+  background: linear-gradient(180deg, #ffffff 0%, #c0cedd 60%, #899cb0 100%);
+  border-radius: 1px;
+  box-shadow: inset 1px 1px 0 #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  color: #0e1620;
+  transition: transform 55ms cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 55ms ease;
+}
+
+.wc-pl__spinner-btn:active {
+  background: linear-gradient(180deg, #5c6e82 0%, #9eb0c4 100%);
+  box-shadow: inset 1.5px 1.5px 2px rgba(6, 12, 22, 0.92);
+  transform: translate(0.5px, 1px) scale(0.9);
+}

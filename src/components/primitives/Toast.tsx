@@ -1,0 +1,148 @@
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { ChromeButton } from './ChromeButton';
+import { LcdDisplay } from './LcdDisplay';
+import { Window } from './Window';
+
+export interface ToastOptions {
+  id?: string;
+  title: string;
+  description?: React.ReactNode;
+  durationMs?: number;
+  actionLabel?: string;
+  onAction?: () => void;
+}
+
+interface ToastEntry extends Required<Pick<ToastOptions, 'id' | 'title'>> {
+  description?: React.ReactNode;
+  durationMs: number;
+  actionLabel?: string;
+  onAction?: () => void;
+}
+
+interface ToastContextValue {
+  toasts: ToastEntry[];
+  toast: (options: ToastOptions) => string;
+  dismiss: (id: string) => void;
+}
+
+const ToastContext = createContext<ToastContextValue | null>(null);
+
+export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [toasts, setToasts] = useState<ToastEntry[]>([]);
+
+  const dismiss = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const toast = useCallback((options: ToastOptions) => {
+    const id = options.id ?? `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    const entry: ToastEntry = {
+      id,
+      title: options.title,
+      description: options.description,
+      durationMs: options.durationMs ?? 3800,
+      actionLabel: options.actionLabel,
+      onAction: options.onAction,
+    };
+    setToasts((prev) => [...prev, entry]);
+    return id;
+  }, []);
+
+  return (
+    <ToastContext.Provider value={{ toasts, toast, dismiss }}>
+      {children}
+      <ToastViewport toasts={toasts} onDismiss={dismiss} />
+    </ToastContext.Provider>
+  );
+};
+
+export function useToast() {
+  const ctx = useContext(ToastContext);
+  if (!ctx) {
+    throw new Error('useToast must be used within a ToastProvider');
+  }
+  return ctx;
+}
+
+export interface ToastProps {
+  title: string;
+  description?: React.ReactNode;
+  durationMs?: number;
+  actionLabel?: string;
+  onAction?: () => void;
+  onDismiss: () => void;
+}
+
+export const Toast: React.FC<ToastProps> = ({
+  title,
+  description,
+  durationMs = 3800,
+  actionLabel,
+  onAction,
+  onDismiss,
+}) => {
+  useEffect(() => {
+    if (durationMs <= 0) return;
+    const timer = window.setTimeout(onDismiss, durationMs);
+    return () => window.clearTimeout(timer);
+  }, [durationMs, onDismiss]);
+
+  return (
+    <div role="status" aria-live="polite" className="wc-toast-item">
+      <Window
+        title={title}
+        variant="navy"
+        width={270}
+        showMinimize={false}
+        showShade={false}
+        onClose={onDismiss}
+      >
+        {description && (
+          <LcdDisplay style={{ padding: '5px 7px' }}>
+            <div style={{ fontSize: 10, color: '#ffffff', lineHeight: 1.35 }}>
+              {description}
+            </div>
+          </LcdDisplay>
+        )}
+        {actionLabel && (
+          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <ChromeButton
+              variant="pill"
+              onClick={() => {
+                onAction?.();
+                onDismiss();
+              }}
+            >
+              {actionLabel}
+            </ChromeButton>
+          </div>
+        )}
+      </Window>
+    </div>
+  );
+};
+
+export const ToastViewport: React.FC<{
+  toasts: ToastEntry[];
+  onDismiss: (id: string) => void;
+}> = ({ toasts, onDismiss }) => {
+  if (toasts.length === 0 || typeof document === 'undefined') return null;
+
+  return createPortal(
+    <div className="wc-toast-viewport" aria-label="Notifications">
+      {toasts.map((t) => (
+        <Toast
+          key={t.id}
+          title={t.title}
+          description={t.description}
+          durationMs={t.durationMs}
+          actionLabel={t.actionLabel}
+          onAction={t.onAction}
+          onDismiss={() => onDismiss(t.id)}
+        />
+      ))}
+    </div>,
+    document.body
+  );
+};

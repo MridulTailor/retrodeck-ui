@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Classified UI — Design System Tokens
+   Sharp, machined brushed-chrome, deep cobalt dot-matrix LCD, and hard bevels.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'ClassifiedPixel';
+  src: url('./fonts/silkscreen-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ClassifiedPixel';
+  src: url('./fonts/silkscreen-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root,
+.wc-theme {
+  /* Core Metallic Chrome Surface Palette (High-Contrast Machined Stops) */
+  --wc-chrome-highlight: #ffffff;
+  --wc-chrome-top: #e3ebf3;
+  --wc-chrome-mid: #bac7d6;
+  --wc-chrome-low: #899aad;
+  --wc-chrome-shadow: #5c6d80;
+  --wc-chrome-dark: #2c3a4b;
+  --wc-chrome-border: #0e1620;
+  --wc-chrome-inset-light: rgba(255, 255, 255, 0.92);
+  --wc-chrome-inset-dark: rgba(12, 20, 32, 0.65);
+
+  /* Sculpted Recessed Trough & Hard Bevels */
+  --wc-recess-top: #5c6d80;
+  --wc-recess-mid: #8c9eb2;
+  --wc-recess-bottom: #e2eaf2;
+  --wc-groove-dark: #101924;
+  --wc-groove-mid: #324254;
+  --wc-groove-light: #f4f8fc;
+
+  /* Titlebar Navy Metallic */
+  --wc-title-navy-top: #1c3257;
+  --wc-title-navy-mid: #4e73a6;
+  --wc-title-navy-bot: #152642;
+  --wc-title-navy-edge: #0a1322;
+  --wc-title-text: #f3f7fd;
+  --wc-title-text-dim: #9cb3d1;
+
+  /* Cobalt Dot-Matrix LCD Palette */
+  --wc-lcd-bg-top: #05163a;
+  --wc-lcd-bg-mid: #103b8d;
+  --wc-lcd-bg-bot: #071e4f;
+  --wc-lcd-grid-dot: rgba(2, 8, 24, 0.55);
+  --wc-lcd-grid-glow: rgba(110, 175, 255, 0.14);
+  --wc-lcd-text: #ffffff;
+  --wc-lcd-text-ice: #c4dcff;
+  --wc-lcd-text-muted: #557bc2;
+  --wc-lcd-accent: #7ab6ff;
+
+  /* Active Cobalt Pill & Highlight */
+  --wc-cobalt-top: #4587eb;
+  --wc-cobalt-mid: #174aa6;
+  --wc-cobalt-bot: #0b2966;
+  --wc-cobalt-border: #07173a;
+  --wc-cobalt-glow: rgba(52, 118, 232, 0.45);
+
+  /* Text & Status LEDs (Cobalt Jewel Light) */
+  --wc-ink-dark: #101822;
+  --wc-ink-muted: #3e4e60;
+  --wc-led-off: #768799;
+  --wc-led-on: #2f73f5;
+  --wc-led-on-glow: rgba(74, 144, 255, 0.9);
+  --wc-bolt-gold: #ffaa00;
+  --wc-bolt-orange: #ff3c00;
+
+  /* Typography */
+  --wc-font-sans: 'Tahoma', 'Segoe UI', 'Verdana', system-ui, -apple-system, sans-serif;
+  --wc-font-mono: 'Consolas', 'Lucida Console', 'Courier New', monospace;
+  --wc-font-pixel: 'ClassifiedPixel', 'Silkscreen', 'Lucida Console', monospace;
+
+  /* Tighter, Sharper Radii & Crisp Bevel Shadows */
+  --wc-radius-window: 3px;
+  --wc-radius-bezel: 2px;
+  --wc-radius-pill: 999px;
+  --wc-shadow-window:
+    0 1px 0 #091018,
+    0 10px 24px rgba(2, 6, 14, 0.72);
+  --wc-shadow-button:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.95),
+    inset -1px -1px 0 rgba(48, 62, 80, 0.55),
+    0 1px 0 rgba(12, 20, 30, 0.55);
+  --wc-shadow-button-active:
+    inset 2px 2px 3px rgba(6, 12, 20, 0.92),
+    inset 1px 1px 0 #050a12,
+    inset -1px -1px 0 rgba(255, 255, 255, 0.55),
+    0 0 0 1px rgba(10, 18, 28, 0.35);
+}

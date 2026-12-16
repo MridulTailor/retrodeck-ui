@@ -1,0 +1,183 @@
+import React, { useRef } from 'react';
+import {
+  CloseIcon,
+  MenuDiamondIcon,
+  MinimizeIcon,
+  ShadeIcon,
+} from './Icons';
+
+export interface WindowProps {
+  title: string;
+  variant?: 'navy' | 'tabbed';
+  shaded?: boolean;
+  onToggleShade?: () => void;
+  onMinimize?: () => void;
+  onClose?: () => void;
+  onMenuClick?: () => void;
+  showMinimize?: boolean;
+  showShade?: boolean;
+  showClose?: boolean;
+  width?: number | string;
+  height?: number | string;
+  resizable?: boolean;
+  minHeight?: number;
+  maxHeight?: number;
+  onResizeHeight?: (height: number) => void;
+  draggableHandle?: boolean;
+  onTitleMouseDown?: React.MouseEventHandler<HTMLDivElement>;
+  className?: string;
+  bodyClassName?: string;
+  children: React.ReactNode;
+}
+
+export const Window: React.FC<WindowProps> = ({
+  title,
+  variant = 'navy',
+  shaded = false,
+  onToggleShade,
+  onMinimize,
+  onClose,
+  onMenuClick,
+  showMinimize = true,
+  showShade = true,
+  showClose = true,
+  width,
+  height,
+  resizable = false,
+  minHeight = 100,
+  maxHeight = 460,
+  onResizeHeight,
+  draggableHandle = false,
+  onTitleMouseDown,
+  className = '',
+  bodyClassName = '',
+  children,
+}) => {
+  const windowRef = useRef<HTMLElement | null>(null);
+
+  const handleResizeStart = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!resizable || !onResizeHeight || !windowRef.current) return;
+    e.preventDefault();
+    const startY = e.clientY;
+    const startHeight = windowRef.current.getBoundingClientRect().height;
+
+    const handleMove = (moveEvent: PointerEvent) => {
+      const next = Math.min(
+        maxHeight,
+        Math.max(minHeight, Math.round(startHeight + (moveEvent.clientY - startY)))
+      );
+      onResizeHeight(next);
+    };
+
+    const handleUp = () => {
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
+    };
+
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
+  };
+
+  const style: React.CSSProperties = {
+    ...(width !== undefined ? { width } : {}),
+    ...(height !== undefined && !shaded ? { height } : {}),
+  };
+
+  const controls = (
+    <div className="wc-titlebar__controls">
+      {showMinimize && onMinimize && (
+        <button
+          type="button"
+          className="wc-titlebar__btn"
+          aria-label={`Minimize ${title}`}
+          onClick={onMinimize}
+        >
+          <MinimizeIcon />
+        </button>
+      )}
+      {showShade && onToggleShade && (
+        <button
+          type="button"
+          className="wc-titlebar__btn"
+          aria-label={shaded ? `Expand ${title}` : `Shade ${title}`}
+          aria-pressed={shaded}
+          onClick={onToggleShade}
+        >
+          <ShadeIcon />
+        </button>
+      )}
+      {showClose && onClose && (
+        <button
+          type="button"
+          className="wc-titlebar__btn"
+          aria-label={`Close ${title}`}
+          onClick={onClose}
+        >
+          <CloseIcon />
+        </button>
+      )}
+    </div>
+  );
+
+  return (
+    <section
+      ref={windowRef}
+      className={`wc-window ${variant === 'tabbed' ? 'wc-window--tabbed' : ''} ${className}`.trim()}
+      style={style}
+      aria-label={title}
+    >
+      {variant === 'tabbed' ? (
+        <div
+          className={`wc-tabbar ${draggableHandle ? 'wc-titlebar--draggable' : ''}`}
+          onMouseDown={onTitleMouseDown}
+        >
+          <div className="wc-tabbar__tab">
+            <span className="wc-tabbar__tab-shape" aria-hidden="true" />
+            <span className="wc-tabbar__tab-label">{title}</span>
+          </div>
+          <div className="wc-tabbar__right">
+            <div className="wc-tabbar__line" />
+            {controls}
+          </div>
+        </div>
+      ) : (
+        <div
+          className={`wc-titlebar ${draggableHandle ? 'wc-titlebar--draggable' : ''}`}
+          onMouseDown={onTitleMouseDown}
+        >
+          <div className="wc-titlebar__left">
+            <button
+              type="button"
+              className="wc-titlebar__btn"
+              aria-label={`${title} system menu`}
+              onClick={onMenuClick}
+            >
+              <MenuDiamondIcon />
+            </button>
+          </div>
+          <div className="wc-titlebar__center">
+            <div className="wc-titlebar__rails" />
+            <span className="wc-titlebar__title">{title}</span>
+            <div className="wc-titlebar__rails" />
+          </div>
+          {controls}
+        </div>
+      )}
+
+      {!shaded && (
+        <div className={`wc-window__body ${bodyClassName}`.trim()}>
+          {children}
+          {resizable && (
+            <div
+              className="wc-window__resize-grip"
+              role="separator"
+              aria-orientation="horizontal"
+              aria-label={`Resize ${title}`}
+              onPointerDown={handleResizeStart}
+            />
+          )}
+        </div>
+      )}
+    </section>
+  );
+};

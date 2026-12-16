@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "types": ["vitest/globals", "@testing-library/jest-dom", "vite/client"],
+    "paths": {
+      "retrodeck-ui": ["./src/index.ts"],
+      "retrodeck-ui/primitives": ["./src/components/primitives/index.ts"],
+      "retrodeck-ui/player": ["./src/components/player/index.ts"],
+      "retrodeck-ui/styles.css": ["./src/styles/index.css"]
+    }
+  },
+  "include": ["src", "demo/src", "tests"]
+}
