@@ -9,18 +9,18 @@ A lightweight, zero-runtime-dependency, skinnable React UI library featuring ret
 ### Composed Audio Deck (`PlayerStack`)
 
 <p align="center">
-  <img src="./docs/assets/player-stack.png" alt="RetroDeck UI Composed Player Stack — Audio Player, Equalizer, and Playlist" width="320" />
+  <img src="https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/player-stack.png" alt="RetroDeck UI Composed Player Stack — Audio Player, Equalizer, and Playlist" width="320" />
 </p>
 
 ### Modular Primitives Gallery
 
 | Selection, Sliders & Telemetry | Overlays, Menus & Navigation |
 | :---: | :---: |
-| ![Controls & Telemetry](./docs/assets/primitives-controls.png) | ![Overlays & Navigation](./docs/assets/primitives-overlays.png) |
+| ![Controls & Telemetry](https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/primitives-controls.png) | ![Overlays & Navigation](https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/primitives-overlays.png) |
 
 | Forms, Password Toggle & OTP | Avatar, AspectRatio, Accordion & ScrollArea |
 | :---: | :---: |
-| ![Forms & Auth](./docs/assets/primitives-forms.png) | ![Data & Layout](./docs/assets/primitives-layout.png) |
+| ![Forms & Auth](https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/primitives-forms.png) | ![Data & Layout](https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/primitives-layout.png) |
 
 ## Features
 
@@ -105,7 +105,7 @@ export function RetroRack() {
 
 ## Documentation
 
-See the full **[Primitives API & Usage Guide](./docs/PRIMITIVES.md)** for props, keyboard interactions, theming tokens, and examples for every component.
+See the full **[Primitives API & Usage Guide](https://github.com/MridulTailor/retrodeck-ui/blob/main/docs/PRIMITIVES.md)** for props, keyboard interactions, theming tokens, and examples for every component.
 
 ## Scripts
 
@@ -117,4 +117,4 @@ See the full **[Primitives API & Usage Guide](./docs/PRIMITIVES.md)** for props,
 
 ## License
 
-MIT — see [LICENSE](./LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+MIT — see [LICENSE](https://github.com/MridulTailor/retrodeck-ui/blob/main/LICENSE) and [THIRD_PARTY_NOTICES.md](https://github.com/MridulTailor/retrodeck-ui/blob/main/THIRD_PARTY_NOTICES.md).
