@@ -5,7 +5,7 @@ A lightweight, zero-runtime-dependency, skinnable React UI library featuring ret
 *Clean-room implementation built from scratch in TypeScript and CSS. Not affiliated with or endorsed by any third-party media player brand.*
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/main/docs/assets/retrodeck-hero.png" alt="RetroDeck UI — Multi-Theme Skinnable Hardware React UI Library (Classified Chrome & Liquid Mint)" width="100%" />
+  <img src="https://raw.githubusercontent.com/MridulTailor/retrodeck-ui/e466785/docs/assets/retrodeck-hero.png" alt="RetroDeck UI — Multi-Theme Skinnable Hardware React UI Library (Classified Chrome & Liquid Mint)" width="100%" />
 </p>
 
 <p align="center">
