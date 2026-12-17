@@ -428,6 +428,13 @@ export function App() {
                 >
                   Primitives Docs
                 </ToolbarLink>
+                <ToolbarLink
+                  href={`${import.meta.env.BASE_URL}storybook/`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Storybook
+                </ToolbarLink>
               </Toolbar>
             </div>
           </div>
