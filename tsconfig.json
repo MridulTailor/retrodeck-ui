@@ -23,5 +23,5 @@
       "retrodeck-ui/styles.css": ["./src/styles/index.css"]
     }
   },
-  "include": ["src", "demo/src", "tests", ".storybook", "stories"]
+  "include": ["src", "demo/src", "tests"]
 }
