@@ -95,6 +95,17 @@ import {
   type RetroDeckThemeName,
 } from 'retrodeck-ui';
 import { ClassifiedAudioEngine, DEMO_TRACKS } from './audioEngine';
+import { DocsView } from './DocsView';
+
+function parseHashRoute(): { view: 'playground' | 'docs'; docId: string } {
+  if (typeof window === 'undefined') return { view: 'playground', docId: 'getting-started' };
+  const h = window.location.hash.replace(/^#\/?/, '');
+  if (h === 'docs' || h.startsWith('docs/')) {
+    const slug = h.slice(4).replace(/^\/+/, '') || 'getting-started';
+    return { view: 'docs', docId: slug };
+  }
+  return { view: 'playground', docId: 'getting-started' };
+}
 
 interface DemoContentProps {
   theme: RetroDeckThemeName;
@@ -186,6 +197,23 @@ const DemoContent: React.FC<DemoContentProps> = ({
   const [customCircuitUrl, setCustomCircuitUrl] = useState('');
   const [copiedCmd, setCopiedCmd] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [route, setRoute] = useState(parseHashRoute);
+
+  useEffect(() => {
+    const onHash = () => setRoute(parseHashRoute());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  const navigatePlayground = () => {
+    window.location.hash = '#/';
+    setRoute((prev) => ({ ...prev, view: 'playground' }));
+  };
+
+  const navigateDoc = (docId: string) => {
+    window.location.hash = `#/docs/${docId}`;
+    setRoute({ view: 'docs', docId });
+  };
 
   const activeTrackIndex = Math.max(
     0,
@@ -393,47 +421,18 @@ export function App() {
       />
 
       <div style={{ maxWidth: 1080, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 18 }}>
-        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <Heading as="h1" size="xl" variant="inverted" style={{ letterSpacing: '0.02em' }}>
-              RetroDeck UI
-            </Heading>
-            <Text size="sm" variant="inverted">
-              Lightweight, zero-dependency, skinnable React UI library — <strong>{activeThemeMeta.name}</strong> theme.
-            </Text>
-            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginTop: 2 }}>
-              <Toolbar aria-label="Install and project links">
-                <ToolbarButton size="sm" pressed={copiedCmd} onClick={copyInstallCmd}>
-                  {copiedCmd ? '✓ Copied npm install' : '$ npm install retrodeck-ui'}
-                </ToolbarButton>
-                <ToolbarSeparator />
-                <ToolbarLink
-                  href="https://github.com/MridulTailor/retrodeck-ui"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub
-                </ToolbarLink>
-                <ToolbarLink
-                  href="https://www.npmjs.com/package/retrodeck-ui"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  npm
-                </ToolbarLink>
-                <ToolbarLink
-                  href="https://github.com/MridulTailor/retrodeck-ui/blob/main/docs/PRIMITIVES.md"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Primitives Docs
-                </ToolbarLink>
-              </Toolbar>
+        <header style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+              <Heading as="h1" size="xl" variant="inverted" style={{ letterSpacing: '0.02em' }}>
+                RetroDeck UI
+              </Heading>
+              <Text size="sm" variant="inverted">
+                Lightweight, zero-dependency, skinnable React UI library — <strong>{activeThemeMeta.name}</strong> theme.
+              </Text>
             </div>
-          </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#8ca3bc' }}>
                 Theme:
               </span>
@@ -455,16 +454,79 @@ export function App() {
                 aria-label="Theme switcher"
               />
             </div>
-            <div style={{ fontSize: 11.5, color: '#8ca3bc' }}>
-              {theme === 'atomic-plastic' ? (
-                <>
-                  Play <strong>Viper / Bricks / Meteor</strong> on the handheld or toggle <strong>Audio</strong> mode for live Web Audio synth.
-                </>
-              ) : (
-                <>
-                  Click <strong>Play</strong> for live Web Audio synth + 10-band EQ, or test every primitive below.
-                </>
-              )}
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+            <Toolbar aria-label="Install and project links">
+              <ToolbarButton size="sm" pressed={copiedCmd} onClick={copyInstallCmd}>
+                {copiedCmd ? '✓ Copied npm install' : '$ npm install retrodeck-ui'}
+              </ToolbarButton>
+              <ToolbarSeparator />
+              <ToolbarLink
+                href="https://github.com/MridulTailor/retrodeck-ui"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style={{ flexShrink: 0 }}>
+                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
+                </svg>
+                GitHub
+              </ToolbarLink>
+              <ToolbarLink
+                href="https://www.npmjs.com/package/retrodeck-ui"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style={{ flexShrink: 0 }}>
+                  <path d="M1 2h14v12H1V2zm2 2v8h4.5V6.5h2V12H13V4H3z" />
+                </svg>
+                npm
+              </ToolbarLink>
+              <ToolbarLink
+                href="https://github.com/MridulTailor/retrodeck-ui/blob/main/docs/PRIMITIVES.md"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
+                  <path d="M3 1.5h6.5L13 5v9.5H3V1.5z" />
+                  <path d="M9.5 1.5V5H13M5.5 8h5M5.5 11h5" />
+                </svg>
+                API Spec
+              </ToolbarLink>
+            </Toolbar>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <Toolbar aria-label="View switch">
+                <ToolbarButton
+                  size="sm"
+                  pressed={route.view === 'playground'}
+                  onClick={navigatePlayground}
+                >
+                  Playground
+                </ToolbarButton>
+                <ToolbarButton
+                  size="sm"
+                  pressed={route.view === 'docs'}
+                  onClick={() => navigateDoc(route.docId)}
+                >
+                  Component Docs
+                </ToolbarButton>
+              </Toolbar>
+              <div style={{ fontSize: 11.5, color: '#8ca3bc' }}>
+                {route.view === 'docs' ? (
+                  <>
+                    Live previews inherit the active theme above.
+                  </>
+                ) : theme === 'atomic-plastic' ? (
+                  <>
+                    Play <strong>Viper / Bricks / Meteor</strong> or toggle <strong>Audio</strong>.
+                  </>
+                ) : (
+                  <>
+                    Click <strong>Play</strong> for live Web Audio synth + EQ.
+                  </>
+                )}
+              </div>
             </div>
           </div>
         </header>
@@ -662,6 +724,13 @@ export function App() {
           </section>
         )}
 
+        {route.view === 'docs' ? (
+          <DocsView
+            activeDocId={route.docId}
+            onSelectDoc={navigateDoc}
+            onBackToPlayground={navigatePlayground}
+          />
+        ) : (
         <main
           style={{
             display: 'grid',
@@ -1296,6 +1365,7 @@ export function App() {
             </Grid>
           </div>
         </main>
+        )}
       </div>
 
       <Dialog
