@@ -2,6 +2,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import {
   AudioPlayer,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
   DEFAULT_EQ_PRESETS,
   EqualizerPanel,
   HorizontalSlider,
@@ -268,5 +272,227 @@ describe('Classified UI Composed Player Modules', () => {
     const deckScrub = screen.getByRole('slider', { name: 'Track seek position' });
     fireEvent.keyDown(deckScrub, { key: 'ArrowUp' });
     expect(onSeek).toHaveBeenCalledWith(2.5);
+  });
+
+  it('renders Atomic Plastic retro handheld, D-pad, shell presets, custom color, and portals', () => {
+    const onPlay = vi.fn();
+    const onStop = vi.fn();
+    const onPrev = vi.fn();
+    const onNext = vi.fn();
+    const onVolumeChange = vi.fn();
+    const onToggleEq = vi.fn();
+    const onTogglePlaylist = vi.fn();
+
+    const { container } = render(
+      <RetroDeckTheme theme="atomic-plastic">
+        <PlayerStack
+          showEqualizer
+          showPlaylist
+          player={{
+            volume: 70,
+            onPlay,
+            onStop,
+            onPrev,
+            onNext,
+            onVolumeChange,
+            onToggleEq,
+            onTogglePlaylist,
+          }}
+          equalizer={{}}
+          playlist={{ tracks: sampleTracks }}
+        />
+        <Select
+          value="atomic-emerald"
+          onValueChange={() => {}}
+          options={[
+            { value: 'atomic-emerald', label: 'Atomic Emerald' },
+            { value: 'glacier-blue', label: 'Glacier Blue' },
+          ]}
+          aria-label="Shell picker"
+        />
+      </RetroDeckTheme>
+    );
+
+    const themeWrapper = container.querySelector('[data-retrodeck-theme="atomic-plastic"]');
+    expect(themeWrapper).toBeInTheDocument();
+    expect(themeWrapper).toHaveAttribute('data-atomic-shell', 'atomic-emerald');
+    expect(container.querySelector('.ap-handheld')).toBeInTheDocument();
+    expect(container.querySelector('.wc-eq-window')).not.toBeInTheDocument();
+    expect(container.querySelector('.wc-pl-window')).not.toBeInTheDocument();
+
+    // Rubber A/B buttons & D-pad controls (plus physical D-pad directional pivot)
+    fireEvent.click(screen.getAllByRole('button', { name: 'Play' })[0]);
+    expect(onPlay).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Stop' })[0]);
+    expect(onStop).toHaveBeenCalledTimes(1);
+
+    const volUpBtn = screen.getByRole('button', { name: 'Volume Up' });
+    fireEvent.pointerDown(volUpBtn);
+    expect(container.querySelector('.ap-handheld__dpad')).toHaveClass('ap-handheld__dpad--up');
+    fireEvent.pointerUp(volUpBtn);
+    fireEvent.click(volUpBtn);
+    expect(onVolumeChange).toHaveBeenCalledWith(75);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Volume Down' }));
+    expect(onVolumeChange).toHaveBeenCalledWith(65);
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Previous' })[0]);
+    expect(onPrev).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getAllByRole('button', { name: 'Next' })[0]);
+    expect(onNext).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle Equalizer' }));
+    expect(onToggleEq).toHaveBeenCalledWith(false);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle Playlist' }));
+    expect(onTogglePlaylist).toHaveBeenCalledWith(false);
+
+    // Clicking a shell color swatch synchronizes handheld, theme container, and portals
+    fireEvent.click(screen.getByRole('button', { name: 'Glacier Blue shell' }));
+    expect(container.querySelector('.ap-handheld')).toHaveAttribute(
+      'data-atomic-shell',
+      'glacier-blue'
+    );
+    expect(themeWrapper).toHaveAttribute('data-atomic-shell', 'glacier-blue');
+
+    // Portaled Select inherits synchronized atomic-plastic theme & shell
+    fireEvent.click(screen.getByRole('combobox', { name: 'Shell picker' }));
+    const listbox = screen.getByRole('listbox', { name: 'Shell picker' });
+    const portalHost = listbox.closest('[data-retrodeck-theme="atomic-plastic"]');
+    expect(portalHost).toHaveAttribute('data-atomic-shell', 'glacier-blue');
+  });
+
+  it('supports arbitrary custom CSS shellColor on RetroDeckTheme atomic-plastic', () => {
+    const { container } = render(
+      <RetroDeckTheme theme="atomic-plastic" shellColor="#ff2d8d">
+        <div>Custom shell</div>
+      </RetroDeckTheme>
+    );
+    const host = container.querySelector('[data-retrodeck-theme="atomic-plastic"]') as HTMLElement;
+    expect(host).toHaveAttribute('data-atomic-shell', 'custom');
+    expect(host.style.getPropertyValue('--ap-shell-color')).toBe('#ff2d8d');
+  });
+
+  it('supports circuit selection globally and per Card, Window, AtomicHandheld, and portal', () => {
+    const { container } = render(
+      <RetroDeckTheme theme="atomic-plastic" circuit="audio-dsp" shellColor="atomic-emerald">
+        <Card data-testid="card-override" shellColor="#ff2d8d" circuit="motherboard">
+          <CardHeader>
+            <CardTitle>Custom PCB Card</CardTitle>
+          </CardHeader>
+          <CardContent>Board details</CardContent>
+        </Card>
+        <Card data-testid="card-url" circuit="https://example.com/pcb.png">
+          <CardContent>Custom photo</CardContent>
+        </Card>
+        <Window title="CIRCUIT WIN" circuit="audio-dsp">
+          <div>Window body</div>
+        </Window>
+        <Select
+          aria-label="Circuit picker"
+          value="one"
+          onValueChange={() => {}}
+          options={[{ value: 'one', label: 'One' }]}
+        />
+      </RetroDeckTheme>
+    );
+
+    const themeHost = container.querySelector('[data-retrodeck-theme="atomic-plastic"]') as HTMLElement;
+    expect(themeHost).toHaveAttribute('data-atomic-circuit', 'audio-dsp');
+    expect(themeHost.style.getPropertyValue('--ap-circuit-image')).toContain('data:image/svg+xml');
+
+    const cardOverride = screen.getByTestId('card-override');
+    expect(cardOverride).toHaveAttribute('data-atomic-circuit', 'motherboard');
+    expect(cardOverride).toHaveAttribute('data-atomic-shell', 'custom');
+    expect(cardOverride.style.getPropertyValue('--ap-shell-color')).toBe('#ff2d8d');
+
+    const cardUrl = screen.getByTestId('card-url');
+    expect(cardUrl).toHaveAttribute('data-atomic-circuit', 'custom');
+    expect(cardUrl.style.getPropertyValue('--ap-circuit-image')).toContain(
+      'https://example.com/pcb.png'
+    );
+
+    const windowHost = container.querySelector('section.wc-window') as HTMLElement;
+    expect(windowHost).toHaveAttribute('data-atomic-circuit', 'audio-dsp');
+
+    fireEvent.click(screen.getByRole('combobox', { name: 'Circuit picker' }));
+    const listbox = screen.getByRole('listbox', { name: 'Circuit picker' });
+    const portalHost = listbox.closest('[data-retrodeck-theme="atomic-plastic"]');
+    expect(portalHost).toHaveAttribute('data-atomic-circuit', 'audio-dsp');
+  });
+
+  it('separates shellColor, accentColor, displayColor, finishes, opacity, contrast ink, and idle Stop button', () => {
+    const { container } = render(
+      <RetroDeckTheme
+        theme="atomic-plastic"
+        shellColor="glacier-blue"
+        accentColor="amber"
+        displayColor="#fff4d6"
+        circuitOpacity={0.65}
+        plasticOpacity={0.78}
+        plasticFinish="frosted"
+      >
+        <AudioPlayer status="stopped" />
+        <Select
+          aria-label="Finish portal picker"
+          value="a"
+          onValueChange={() => {}}
+          options={[{ value: 'a', label: 'A' }]}
+        />
+      </RetroDeckTheme>
+    );
+
+    const host = container.querySelector('[data-retrodeck-theme="atomic-plastic"]') as HTMLElement;
+    expect(host).toHaveAttribute('data-atomic-shell', 'glacier-blue');
+    expect(host).toHaveAttribute('data-atomic-finish', 'frosted');
+    expect(host.style.getPropertyValue('--ap-shell-color')).toBe('#1D7DB8');
+    expect(host.style.getPropertyValue('--ap-accent-color')).toBe('#FFC145');
+    expect(host.style.getPropertyValue('--ap-display-color')).toBe('#fff4d6');
+    // Bright amber accent selects dark contrasting ink automatically
+    expect(host.style.getPropertyValue('--ap-accent-ink')).toBe('#07140c');
+    expect(host.style.getPropertyValue('--ap-circuit-opacity')).toBe('0.65');
+    expect(host.style.getPropertyValue('--ap-plastic-opacity')).toBe('0.78');
+    expect(host.style.getPropertyValue('--ap-finish-blur')).toBe('2.1px');
+
+    // Idle B/Stop button should not glow active while stopped
+    const stopBtn = screen.getByRole('button', { name: 'Stop' });
+    expect(stopBtn).not.toHaveClass('ap-handheld__ab-btn--active');
+
+    // Portals inherit full finish + separated colors + opacity tokens
+    fireEvent.click(screen.getByRole('combobox', { name: 'Finish portal picker' }));
+    const listbox = screen.getByRole('listbox', { name: 'Finish portal picker' });
+    const portalHost = listbox.closest('[data-retrodeck-theme="atomic-plastic"]') as HTMLElement;
+    expect(portalHost).toHaveAttribute('data-atomic-finish', 'frosted');
+    expect(portalHost.style.getPropertyValue('--ap-accent-color')).toBe('#FFC145');
+    expect(portalHost.style.getPropertyValue('--ap-display-color')).toBe('#fff4d6');
+    expect(portalHost.style.getPropertyValue('--ap-circuit-opacity')).toBe('0.65');
+    expect(portalHost.style.getPropertyValue('--ap-plastic-opacity')).toBe('0.78');
+  });
+
+  it('plays built-in 2D dot-matrix games inside AtomicHandheld and cycles cartridges', () => {
+    render(
+      <RetroDeckTheme theme="atomic-plastic">
+        <AudioPlayer handheldMode="game" />
+      </RetroDeckTheme>
+    );
+
+    expect(screen.getByText('VIPER-89')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /VIPER dot-matrix board/i })).toBeInTheDocument();
+
+    // Start Viper via A button and steer with D-pad
+    fireEvent.click(screen.getByRole('button', { name: 'Game A Action' }));
+    expect(screen.getByLabelText('Battery LED active')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'D-Pad Down' }));
+
+    // Cycle cartridges via SELECT -> BRICK-92 -> METEOR-94
+    fireEvent.click(screen.getByRole('button', { name: 'Select Cartridge' }));
+    expect(screen.getByText('BRICK-92')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /BRICKS dot-matrix board/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Select Cartridge' }));
+    expect(screen.getByText('METEOR-94')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /METEOR dot-matrix board/i })).toBeInTheDocument();
   });
 });

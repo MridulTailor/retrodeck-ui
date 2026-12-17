@@ -126,6 +126,7 @@ export const MenubarMenu: React.FC<MenubarMenuProps> = ({ id, label, children })
 
 export interface MenubarItemProps {
   onSelect?: () => void;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
   disabled?: boolean;
   shortcut?: string;
   children: React.ReactNode;
@@ -133,6 +134,7 @@ export interface MenubarItemProps {
 
 export const MenubarItem: React.FC<MenubarItemProps> = ({
   onSelect,
+  onClick,
   disabled = false,
   shortcut,
   children,
@@ -145,8 +147,9 @@ export const MenubarItem: React.FC<MenubarItemProps> = ({
       role="menuitem"
       disabled={disabled}
       className="wc-menu-item"
-      onClick={() => {
+      onClick={(e) => {
         if (disabled) return;
+        onClick?.(e);
         onSelect?.();
         ctx?.setOpenId(null);
       }}

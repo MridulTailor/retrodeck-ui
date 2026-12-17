@@ -176,7 +176,7 @@ export const LiquidMintPod: React.FC<AudioPlayerProps> = ({
     const out: number[] = [];
     for (let i = 0; i < 16; i++) {
       if (status !== 'playing') {
-        out.push(status === 'paused' ? (i % 3) + 1 : 0);
+        out.push(0);
       } else {
         const phase = currentTime * 3.1 + i * 0.75;
         const h = Math.round(3.5 + 3.2 * Math.sin(phase) * Math.cos(phase * 0.45 + i));

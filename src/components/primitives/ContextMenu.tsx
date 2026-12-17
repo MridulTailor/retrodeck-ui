@@ -76,6 +76,7 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
 
 export interface ContextMenuItemProps {
   onSelect?: () => void;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
   disabled?: boolean;
   shortcut?: string;
   children: React.ReactNode;
@@ -83,6 +84,7 @@ export interface ContextMenuItemProps {
 
 export const ContextMenuItem: React.FC<ContextMenuItemProps> = ({
   onSelect,
+  onClick,
   disabled = false,
   shortcut,
   children,
@@ -95,8 +97,9 @@ export const ContextMenuItem: React.FC<ContextMenuItemProps> = ({
       role="menuitem"
       disabled={disabled}
       className="wc-menu-item"
-      onClick={() => {
+      onClick={(e) => {
         if (disabled) return;
+        onClick?.(e);
         onSelect?.();
         ctx?.close();
       }}

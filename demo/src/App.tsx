@@ -1,10 +1,25 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ATOMIC_ACCENT_PRESETS,
+  ATOMIC_CIRCUIT_PRESETS,
+  ATOMIC_PLASTIC_FINISHES,
+  ATOMIC_SHELL_PRESETS,
   Accordion,
   AccordionItem,
+  Alert,
+  AlertDescription,
   AlertDialog,
+  AlertTitle,
   AspectRatio,
   Avatar,
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
   Checkbox,
   ChromeButton,
   Collapsible,
@@ -21,8 +36,11 @@ import {
   Form,
   FormField,
   FormSubmit,
+  Grid,
+  Heading,
   HorizontalSlider,
   HoverCard,
+  Input,
   JogDial,
   Label,
   LcdDisplay,
@@ -40,12 +58,14 @@ import {
   PillToggle,
   PixelDigits,
   PlayerStack,
+  PlusIcon,
   Popover,
   Progress,
   RETRODECK_THEMES,
   RadioGroup,
   RadioGroupItem,
   RangeSlider,
+  resolveAtomicShellTokens,
   RetroDeckTheme,
   ScrollArea,
   Select,
@@ -55,15 +75,21 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  Text,
   ToastProvider,
   ToggleGroup,
   Toolbar,
   ToolbarButton,
+  ToolbarLink,
   ToolbarSeparator,
   Tooltip,
   VerticalSlider,
   Window,
   useToast,
+  type AtomicAccentColor,
+  type AtomicCircuit,
+  type AtomicPlasticFinish,
+  type AtomicShellColor,
   type MediaTrack,
   type PlayerStatus,
   type RetroDeckThemeName,
@@ -73,9 +99,48 @@ import { ClassifiedAudioEngine, DEMO_TRACKS } from './audioEngine';
 interface DemoContentProps {
   theme: RetroDeckThemeName;
   onThemeChange: (next: RetroDeckThemeName) => void;
+  shellColor: AtomicShellColor;
+  onShellColorChange: (next: AtomicShellColor) => void;
+  accentColor: AtomicAccentColor | undefined;
+  onAccentColorChange: (next: AtomicAccentColor | undefined) => void;
+  displayColor: AtomicAccentColor | undefined;
+  onDisplayColorChange: (next: AtomicAccentColor | undefined) => void;
+  circuit: AtomicCircuit;
+  onCircuitChange: (next: AtomicCircuit) => void;
+  circuitOpacity: number;
+  onCircuitOpacityChange: (next: number) => void;
+  plasticOpacity: number;
+  onPlasticOpacityChange: (next: number) => void;
+  plasticFinish: AtomicPlasticFinish;
+  onPlasticFinishChange: (next: AtomicPlasticFinish) => void;
+  soundEffects: boolean;
+  onSoundEffectsChange: (enabled: boolean) => void;
+  powerOnAnimation: boolean;
+  onPowerOnAnimationChange: (enabled: boolean) => void;
 }
 
-const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
+const DemoContent: React.FC<DemoContentProps> = ({
+  theme,
+  onThemeChange,
+  shellColor,
+  onShellColorChange,
+  accentColor,
+  onAccentColorChange,
+  displayColor,
+  onDisplayColorChange,
+  circuit,
+  onCircuitChange,
+  circuitOpacity,
+  onCircuitOpacityChange,
+  plasticOpacity,
+  onPlasticOpacityChange,
+  plasticFinish,
+  onPlasticFinishChange,
+  soundEffects,
+  onSoundEffectsChange,
+  powerOnAnimation,
+  onPowerOnAnimationChange,
+}) => {
   const engineRef = useRef<ClassifiedAudioEngine | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const { toast } = useToast();
@@ -117,6 +182,10 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
   const [lastMenuAction, setLastMenuAction] = useState('Ready');
   const [otpCode, setOtpCode] = useState('5501');
   const [scrubFrame, setScrubFrame] = useState(42);
+  const [handheldMode, setHandheldMode] = useState<'audio' | 'game'>('game');
+  const [customCircuitUrl, setCustomCircuitUrl] = useState('');
+  const [copiedCmd, setCopiedCmd] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
 
   const activeTrackIndex = Math.max(
     0,
@@ -261,6 +330,41 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
   );
 
   const activeThemeMeta = RETRODECK_THEMES.find((t) => t.id === theme) ?? RETRODECK_THEMES[0];
+  const shellTokens = resolveAtomicShellTokens(shellColor);
+  const controlSuiteTitle = `${activeThemeMeta.name.toUpperCase()} CONTROL SUITE`;
+
+  const liveJsxSnippet = useMemo(() => {
+    const themeProps =
+      theme === 'atomic-plastic'
+        ? `\n  theme="atomic-plastic"\n  shellColor="${shellColor}"${accentColor ? `\n  accentColor="${accentColor}"` : ''}${displayColor ? `\n  displayColor="${displayColor}"` : ''}\n  circuit="${circuit}"\n  plasticFinish="${plasticFinish}"`
+        : `\n  theme="${theme}"`;
+    return `import 'retrodeck-ui/styles.css';
+import { RetroDeckTheme, Button, Card } from 'retrodeck-ui/primitives';
+
+export function App() {
+  return (
+    <RetroDeckTheme${themeProps}
+    >
+      <Button variant="secondary">Secondary</Button>
+      <Card circuit="${circuit === 'none' ? 'audio-dsp' : String(circuit)}">Ready</Card>
+    </RetroDeckTheme>
+  );
+}`;
+  }, [theme, shellColor, accentColor, displayColor, circuit, plasticFinish]);
+
+  const copyInstallCmd = () => {
+    navigator.clipboard?.writeText('npm install retrodeck-ui').catch(() => {});
+    setCopiedCmd(true);
+    toast({ title: 'COPIED', description: 'npm install retrodeck-ui copied to clipboard.' });
+    window.setTimeout(() => setCopiedCmd(false), 1800);
+  };
+
+  const copySnippet = () => {
+    navigator.clipboard?.writeText(liveJsxSnippet).catch(() => {});
+    setCopiedCode(true);
+    toast({ title: 'JSX COPIED', description: 'Live component snippet copied cleanly.' });
+    window.setTimeout(() => setCopiedCode(false), 1800);
+  };
 
   return (
     <div
@@ -271,6 +375,8 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
             ? 'radial-gradient(circle at top, #132220 0%, #06090a 72%)'
             : theme === 'studio-hifi'
             ? 'radial-gradient(circle at top, #22252c 0%, #0c0e12 72%)'
+            : theme === 'atomic-plastic'
+            ? `radial-gradient(circle at top, ${shellTokens.pcb} 0%, #040806 74%)`
             : 'radial-gradient(circle at top, #1f252e 0%, #111419 70%)',
         color: '#dde6f0',
         padding: '28px 20px 56px',
@@ -286,15 +392,44 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
         onChange={(e) => handleFilesSelected(e.target.files)}
       />
 
-      <div style={{ maxWidth: 1080, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 24 }}>
+      <div style={{ maxWidth: 1080, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 18 }}>
         <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
-          <div>
-            <h1 style={{ margin: 0, fontSize: 22, letterSpacing: '0.02em', color: '#ffffff' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <Heading as="h1" size="xl" variant="inverted" style={{ letterSpacing: '0.02em' }}>
               RetroDeck UI
-            </h1>
-            <p style={{ margin: '6px 0 0', fontSize: 13, color: '#9ab0c7' }}>
+            </Heading>
+            <Text size="sm" variant="inverted">
               Lightweight, zero-dependency, skinnable React UI library — <strong>{activeThemeMeta.name}</strong> theme.
-            </p>
+            </Text>
+            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginTop: 2 }}>
+              <Toolbar aria-label="Install and project links">
+                <ToolbarButton size="sm" pressed={copiedCmd} onClick={copyInstallCmd}>
+                  {copiedCmd ? '✓ Copied npm install' : '$ npm install retrodeck-ui'}
+                </ToolbarButton>
+                <ToolbarSeparator />
+                <ToolbarLink
+                  href="https://github.com/MridulTailor/retrodeck-ui"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
+                </ToolbarLink>
+                <ToolbarLink
+                  href="https://www.npmjs.com/package/retrodeck-ui"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  npm
+                </ToolbarLink>
+                <ToolbarLink
+                  href="https://github.com/MridulTailor/retrodeck-ui/blob/main/docs/PRIMITIVES.md"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Primitives Docs
+                </ToolbarLink>
+              </Toolbar>
+            </div>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 6 }}>
@@ -308,7 +443,10 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
                 onValueChange={(next) => {
                   if (
                     typeof next === 'string' &&
-                    (next === 'classified' || next === 'liquid-mint' || next === 'studio-hifi')
+                    (next === 'classified' ||
+                      next === 'liquid-mint' ||
+                      next === 'studio-hifi' ||
+                      next === 'atomic-plastic')
                   ) {
                     onThemeChange(next);
                   }
@@ -318,10 +456,211 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
               />
             </div>
             <div style={{ fontSize: 11.5, color: '#8ca3bc' }}>
-              Click <strong>Play</strong> for live Web Audio synth + 10-band EQ, or test every primitive below.
+              {theme === 'atomic-plastic' ? (
+                <>
+                  Play <strong>Viper / Bricks / Meteor</strong> on the handheld or toggle <strong>Audio</strong> mode for live Web Audio synth.
+                </>
+              ) : (
+                <>
+                  Click <strong>Play</strong> for live Web Audio synth + 10-band EQ, or test every primitive below.
+                </>
+              )}
             </div>
           </div>
         </header>
+
+        {theme === 'atomic-plastic' && (
+          <section
+            aria-label="Atomic Plastic customizer"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 8,
+              padding: '10px 14px',
+              borderRadius: 12,
+              background: 'rgba(4, 12, 8, 0.56)',
+              border: `1px solid color-mix(in srgb, ${shellTokens.shell} 42%, rgba(255,255,255,0.12))`,
+              boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px rgba(0, 0, 0, 0.35)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: shellTokens.accent, minWidth: 48 }}>
+                  Shell
+                </span>
+                {ATOMIC_SHELL_PRESETS.map((preset) => (
+                  <ChromeButton
+                    key={preset.id}
+                    variant="pill"
+                    pressed={shellColor === preset.id}
+                    onClick={() => onShellColorChange(preset.id)}
+                  >
+                    {preset.name}
+                  </ChromeButton>
+                ))}
+                <label
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    fontSize: 10,
+                    color: '#d4e2ec',
+                    cursor: 'pointer',
+                    marginLeft: 2,
+                  }}
+                >
+                  Custom:
+                  <input
+                    type="color"
+                    aria-label="Custom translucent shell color"
+                    value={shellTokens.shell}
+                    onChange={(e) => onShellColorChange(e.target.value)}
+                    style={{ width: 22, height: 18, padding: 0, border: '1px solid rgba(255,255,255,0.28)', background: 'transparent', cursor: 'pointer' }}
+                  />
+                </label>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: shellTokens.accent }}>
+                  Finish
+                </span>
+                {ATOMIC_PLASTIC_FINISHES.map((fin) => (
+                  <ChromeButton
+                    key={fin.id}
+                    variant="pill"
+                    pressed={plasticFinish === fin.id}
+                    onClick={() => onPlasticFinishChange(fin.id)}
+                  >
+                    {fin.name}
+                  </ChromeButton>
+                ))}
+                <ChromeButton
+                  variant="pill"
+                  pressed={soundEffects}
+                  onClick={() => onSoundEffectsChange(!soundEffects)}
+                >
+                  {soundEffects ? 'Clicks ON' : 'Clicks OFF'}
+                </ChromeButton>
+                <ChromeButton
+                  variant="pill"
+                  pressed={powerOnAnimation}
+                  onClick={() => onPowerOnAnimationChange(!powerOnAnimation)}
+                >
+                  {powerOnAnimation ? 'Power Glow ON' : 'Power Glow OFF'}
+                </ChromeButton>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: shellTokens.accent, minWidth: 48 }}>
+                  Circuit
+                </span>
+                {ATOMIC_CIRCUIT_PRESETS.map((preset) => (
+                  <ChromeButton
+                    key={preset.id}
+                    variant="pill"
+                    pressed={circuit === preset.id}
+                    onClick={() => onCircuitChange(preset.id)}
+                  >
+                    {preset.name}
+                  </ChromeButton>
+                ))}
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4, width: 175 }}>
+                  <Input
+                    value={customCircuitUrl}
+                    placeholder="Custom PCB URL..."
+                    aria-label="Custom circuit image URL"
+                    onChange={(e) => setCustomCircuitUrl(e.target.value)}
+                  />
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => {
+                      if (customCircuitUrl.trim()) onCircuitChange(customCircuitUrl.trim());
+                    }}
+                  >
+                    Set
+                  </Button>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: shellTokens.accent }}>
+                  Circuit {Math.round(circuitOpacity * 100)}%
+                </span>
+                <div style={{ width: 96 }}>
+                  <HorizontalSlider
+                    value={Math.round(circuitOpacity * 100)}
+                    min={0}
+                    max={100}
+                    step={5}
+                    aria-label="Circuit transparency"
+                    onChange={(v) => onCircuitOpacityChange(v / 100)}
+                  />
+                </div>
+                <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: shellTokens.accent }}>
+                  Resin {Math.round(plasticOpacity * 100)}%
+                </span>
+                <div style={{ width: 96 }}>
+                  <HorizontalSlider
+                    value={Math.round(plasticOpacity * 100)}
+                    min={0}
+                    max={100}
+                    step={5}
+                    aria-label="Plastic transparency"
+                    onChange={(v) => onPlasticOpacityChange(v / 100)}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: shellTokens.accent, minWidth: 48 }}>
+                  Glow
+                </span>
+                <ChromeButton
+                  variant="pill"
+                  pressed={accentColor === undefined}
+                  onClick={() => {
+                    onAccentColorChange(undefined);
+                    onDisplayColorChange(undefined);
+                  }}
+                >
+                  Match Shell
+                </ChromeButton>
+                {ATOMIC_ACCENT_PRESETS.map((acc) => (
+                  <ChromeButton
+                    key={acc.id}
+                    variant="pill"
+                    pressed={accentColor === acc.id}
+                    onClick={() => onAccentColorChange(acc.id)}
+                  >
+                    {acc.name}
+                  </ChromeButton>
+                ))}
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                <span style={{ fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', color: shellTokens.accent }}>
+                  LCD
+                </span>
+                <Select
+                  value={displayColor ?? 'sync'}
+                  aria-label="LCD display color"
+                  onValueChange={(next) =>
+                    onDisplayColorChange(next === 'sync' ? undefined : next)
+                  }
+                  options={[
+                    { value: 'sync', label: 'Sync to Glow' },
+                    ...ATOMIC_ACCENT_PRESETS.map((a) => ({ value: a.id, label: a.name })),
+                  ]}
+                />
+              </div>
+            </div>
+          </section>
+        )}
 
         <main
           style={{
@@ -333,13 +672,15 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
         >
           {/* Left Column: Full Composed Classified Player Stack */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignItems: 'flex-start' }}>
-            <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#89a5c4' }}>
-              Composed Player Stack
+            <div style={{ fontSize: 11.5, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: '#89a5c4' }}>
+              {theme === 'atomic-plastic' ? 'Retro Handheld Pod' : 'Composed Player Stack'}
             </div>
             <PlayerStack
               showEqualizer={eqOpen}
               showPlaylist={playlistOpen}
               player={{
+                handheldMode,
+                onHandheldModeChange: setHandheldMode,
                 trackTitle: activeTrack
                   ? `${activeTrackIndex + 1}. ${activeTrack.artist ? `${activeTrack.artist} - ` : ''}${activeTrack.title}`
                   : 'No Track Loaded',
@@ -446,7 +787,7 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
               Modular Primitives Gallery ({activeThemeMeta.name} Theme)
             </div>
 
-            <Window title="CLASSIFIED CONTROL SUITE" variant="navy" width="100%">
+            <Window title={controlSuiteTitle} variant="navy" width="100%">
               <Menubar aria-label="Workspace menu">
                 <MenubarMenu id="file" label="File">
                   <MenubarItem shortcut="⌘O" onSelect={() => fileInputRef.current?.click()}>
@@ -475,9 +816,10 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
               <Tabs defaultValue="controls">
                 <TabsList aria-label="Primitive categories">
                   <TabsTrigger value="controls">Controls</TabsTrigger>
-                  <TabsTrigger value="menus">Overlays & Nav</TabsTrigger>
-                  <TabsTrigger value="forms">Forms & Auth</TabsTrigger>
-                  <TabsTrigger value="layout">Data & Layout</TabsTrigger>
+                  <TabsTrigger value="menus">Overlays &amp; Nav</TabsTrigger>
+                  <TabsTrigger value="forms">Forms &amp; Auth</TabsTrigger>
+                  <TabsTrigger value="layout">Data &amp; Layout</TabsTrigger>
+                  <TabsTrigger value="code">JSX Code</TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="controls">
@@ -564,6 +906,22 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
                           onChange={setNetRate}
                         />
                       </div>
+                    </div>
+
+                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
+                      <Button size="sm" variant="default">Default</Button>
+                      <Button size="sm" variant="secondary">Secondary</Button>
+                      <Button size="sm" variant="outline">Outline</Button>
+                      <Button size="sm" variant="destructive">Destroy</Button>
+                      <Button size="sm" variant="ghost">Ghost</Button>
+                      <Button
+                        size="icon"
+                        variant="secondary"
+                        aria-label="Quick Add"
+                        onClick={() => toast({ title: 'ACTION', description: 'Icon button triggered.' })}
+                      >
+                        <PlusIcon size={9} />
+                      </Button>
                     </div>
 
                     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
@@ -667,10 +1025,10 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
                         trigger={<ChromeButton variant="pill">Popover</ChromeButton>}
                       >
                         <LcdDisplay style={{ padding: '5px 7px' }}>
-                          <div style={{ fontSize: 9.5, color: '#ffffff' }}>
+                          <div style={{ fontSize: 9.5, color: 'var(--wc-lcd-text, #ffffff)' }}>
                             Driver: <strong>{outputDriver.toUpperCase()}</strong>
                           </div>
-                          <div style={{ fontSize: 8.5, color: '#b8d4ff', marginTop: 2 }}>
+                          <div style={{ fontSize: 8.5, color: 'var(--wc-lcd-text-ice, #b8d4ff)', marginTop: 2 }}>
                             Range: {freqRange[0]}%–{freqRange[1]}% · {dspFlags.join(', ') || 'none'}
                           </div>
                         </LcdDisplay>
@@ -689,7 +1047,7 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
                         </div>
                       </HoverCard>
 
-                      <Tooltip content="Hardware-style cobalt tooltip">
+                      <Tooltip content="Hardware-style LCD tooltip">
                         <ChromeButton variant="pill">Tooltip</ChromeButton>
                       </Tooltip>
                     </div>
@@ -709,8 +1067,8 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
                       }
                     >
                       <LcdDisplay style={{ padding: '6px 8px', cursor: 'context-menu' }}>
-                        <div style={{ fontSize: 9.5, color: '#c4dcff' }}>
-                          Right-click anywhere in this cobalt LCD box to open the ContextMenu.
+                        <div style={{ fontSize: 9.5, color: 'var(--wc-lcd-text, #c4dcff)' }}>
+                          Right-click anywhere in this dot-matrix LCD box to open the ContextMenu.
                         </div>
                       </LcdDisplay>
                     </ContextMenu>
@@ -722,7 +1080,7 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
                       <ChromeButton variant="pill" onClick={() => setAlertOpen(true)}>
                         Open AlertDialog
                       </ChromeButton>
-                      <span style={{ fontSize: 10, fontWeight: 700, color: '#1b2836' }}>
+                      <span style={{ fontSize: 10, fontWeight: 700, color: 'var(--wc-ink-dark)' }}>
                         Last Action: {lastMenuAction}
                       </span>
                     </div>
@@ -785,8 +1143,8 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
                         <Avatar alt="Auto Pilot" status="offline" size="lg" />
                       </div>
                       <AspectRatio ratio={16 / 4}>
-                        <div style={{ fontSize: 9.5, color: '#dbeaff', padding: '0 8px', textAlign: 'center' }}>
-                          AspectRatio (16:4) Locked Cobalt Viewport
+                        <div style={{ fontSize: 9.5, color: 'var(--wc-lcd-text, #dbeaff)', padding: '0 8px', textAlign: 'center' }}>
+                          AspectRatio (16:4) Locked LCD Viewport
                         </div>
                       </AspectRatio>
                     </div>
@@ -806,13 +1164,50 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
 
                     <ScrollArea height={70}>
                       <div style={{ padding: '4px 6px', lineHeight: 1.5 }}>
-                        <div>[00:01] Initialized Classified Chrome Tokens</div>
+                        <div>[00:01] Initialized RetroDeck CSS Tokens</div>
                         <div>[00:02] Mounted 10-Band BiquadFilterNode Chain</div>
                         <div>[00:03] Loaded Menubar, ContextMenu, NavigationMenu, Toolbar</div>
                         <div>[00:04] Loaded Form, Label, OTP Field, Password Toggle</div>
-                        <div>[00:05] Loaded Avatar, AspectRatio, Collapsible, HoverCard, Toast</div>
+                        <div>[00:05] Loaded Avatar, AspectRatio, Alert, Collapsible, Toast</div>
                       </div>
                     </ScrollArea>
+
+                    <Grid columns="1fr 1fr" gap={8}>
+                      <Alert variant="info">
+                        <AlertTitle>DSP Synced</AlertTitle>
+                        <AlertDescription>24-bit stream ready.</AlertDescription>
+                      </Alert>
+                      <Alert variant="destructive">
+                        <AlertTitle>Peak Clipping</AlertTitle>
+                        <AlertDescription>Headroom below 0.5 dB.</AlertDescription>
+                      </Alert>
+                    </Grid>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="code">
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <Text size="xs">Live JSX reflecting your active theme &amp; Atomic Plastic choices:</Text>
+                      <Button size="sm" variant="secondary" onClick={copySnippet}>
+                        {copiedCode ? '✓ Copied JSX' : 'Copy JSX'}
+                      </Button>
+                    </div>
+                    <LcdDisplay style={{ padding: '8px 10px' }}>
+                      <pre
+                        style={{
+                          margin: 0,
+                          fontSize: 10,
+                          lineHeight: 1.45,
+                          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+                          color: 'var(--wc-lcd-text, #dbeaff)',
+                          whiteSpace: 'pre-wrap',
+                          overflowX: 'auto',
+                        }}
+                      >
+                        {liveJsxSnippet}
+                      </pre>
+                    </LcdDisplay>
                   </div>
                 </TabsContent>
               </Tabs>
@@ -830,7 +1225,7 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
                       text={telemetryOn ? `DRIVER ${outputDriver.toUpperCase()} // ${sampleMode.toUpperCase()}` : 'TELEMETRY STANDBY'}
                       animate={telemetryOn}
                     />
-                    <div style={{ fontSize: 8, color: '#9cc0ff', marginTop: 2 }}>
+                    <div style={{ fontSize: 8, color: 'var(--wc-lcd-text-ice, #9cc0ff)', marginTop: 2 }}>
                       PRESET {activePresetName.toUpperCase()} · {lastMenuAction.toUpperCase()}
                     </div>
                   </div>
@@ -842,11 +1237,63 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
               <ListBox
                 items={serviceItems}
                 activeId={selectedService}
-                height={58}
+                height={76}
                 aria-label="Library modules"
                 onSelect={(id) => setSelectedService(id)}
               />
             </Window>
+
+            <Grid columns={2} gap={12}>
+              <Card circuit="audio-dsp">
+                <CardHeader>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                    <CardTitle>Audio DSP Card</CardTitle>
+                    <div style={{ display: 'flex', gap: 4 }}>
+                      <Badge variant="default">48K</Badge>
+                      <Badge variant="secondary">24B</Badge>
+                      <Badge variant="accent">DAC-96K</Badge>
+                    </div>
+                  </div>
+                  <CardDescription>
+                    Card primitive with user-chosen <code style={{ fontSize: 9 }}>circuit="audio-dsp"</code>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Text size="xs">
+                    Pass any preset name or image URL via <code style={{ fontSize: 9 }}>circuit</code>.
+                  </Text>
+                </CardContent>
+              </Card>
+
+              <Card variant="lcd" circuit="motherboard">
+                <CardHeader>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                    <CardTitle>Logic Bus Card</CardTitle>
+                    <div style={{ display: 'flex', gap: 4 }}>
+                      <Badge variant="lcd">BUS-68K</Badge>
+                      <Badge variant="outline">LCD</Badge>
+                    </div>
+                  </div>
+                  <CardDescription>
+                    <code style={{ fontSize: 9 }}>variant="lcd"</code> with <code style={{ fontSize: 9 }}>circuit="motherboard"</code>
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Text size="xs">
+                    Automatic OLED text contrast &amp; CardFooter support.
+                  </Text>
+                </CardContent>
+                <CardFooter>
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => toast({ title: 'BUS ACTIVE', description: 'CardFooter action clicked.' })}
+                  >
+                    Inspect Bus
+                  </Button>
+                </CardFooter>
+              </Card>
+            </Grid>
           </div>
         </main>
       </div>
@@ -854,8 +1301,8 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
       <Dialog
         open={dialogOpen}
         onOpenChange={setDialogOpen}
-        title="CLASSIFIED PREFERENCES"
-        description="Configure your brushed-chrome audio workspace. Press Escape or click close to dismiss."
+        title="DECK PREFERENCES"
+        description="Configure your RetroDeck audio workspace. Press Escape or click close to dismiss."
         footer={
           <>
             <ChromeButton variant="pill" onClick={() => setDialogOpen(false)}>
@@ -900,10 +1347,53 @@ const DemoContent: React.FC<DemoContentProps> = ({ theme, onThemeChange }) => {
 
 export const App: React.FC = () => {
   const [theme, setTheme] = useState<RetroDeckThemeName>('classified');
+  const [shellColor, setShellColor] = useState<AtomicShellColor>('atomic-emerald');
+  const [accentColor, setAccentColor] = useState<AtomicAccentColor | undefined>(undefined);
+  const [displayColor, setDisplayColor] = useState<AtomicAccentColor | undefined>(undefined);
+  const [circuit, setCircuit] = useState<AtomicCircuit>('handheld-pcb');
+  const [circuitOpacity, setCircuitOpacity] = useState(0.85);
+  const [plasticOpacity, setPlasticOpacity] = useState(0.45);
+  const [plasticFinish, setPlasticFinish] = useState<AtomicPlasticFinish>('crystal');
+  const [soundEffects, setSoundEffects] = useState(false);
+  const [powerOnAnimation, setPowerOnAnimation] = useState(true);
   return (
-    <RetroDeckTheme theme={theme}>
+    <RetroDeckTheme
+      theme={theme}
+      shellColor={shellColor}
+      onShellColorChange={setShellColor}
+      accentColor={accentColor}
+      displayColor={displayColor}
+      circuit={circuit}
+      onCircuitChange={setCircuit}
+      circuitOpacity={circuitOpacity}
+      plasticOpacity={plasticOpacity}
+      plasticFinish={plasticFinish}
+      soundEffects={soundEffects}
+      powerOnAnimation={powerOnAnimation}
+    >
       <ToastProvider>
-        <DemoContent theme={theme} onThemeChange={setTheme} />
+        <DemoContent
+          theme={theme}
+          onThemeChange={setTheme}
+          shellColor={shellColor}
+          onShellColorChange={setShellColor}
+          accentColor={accentColor}
+          onAccentColorChange={setAccentColor}
+          displayColor={displayColor}
+          onDisplayColorChange={setDisplayColor}
+          circuit={circuit}
+          onCircuitChange={setCircuit}
+          circuitOpacity={circuitOpacity}
+          onCircuitOpacityChange={setCircuitOpacity}
+          plasticOpacity={plasticOpacity}
+          onPlasticOpacityChange={setPlasticOpacity}
+          plasticFinish={plasticFinish}
+          onPlasticFinishChange={setPlasticFinish}
+          soundEffects={soundEffects}
+          onSoundEffectsChange={setSoundEffects}
+          powerOnAnimation={powerOnAnimation}
+          onPowerOnAnimationChange={setPowerOnAnimation}
+        />
       </ToastProvider>
     </RetroDeckTheme>
   );

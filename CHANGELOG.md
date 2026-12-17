@@ -2,6 +2,19 @@
 
 All notable changes to `retrodeck-ui` will be documented in this file.
 
+## [1.3.0] - 2026-12-17
+
+### Added
+- **`Atomic Plastic` Theme (`atomic-plastic`)**: 1990s translucent injection-molded polycarbonate shells (`Atomic Emerald`, `Atomic Grape`, `Glacier Blue`, `Lime Reactor`, `Tangerine`, `Smoke`, or custom hex via `shellColor`), three surface finishes (`crystal`, `frosted`, `solid-abs`), interchangeable internal circuit boards (`handheld-pcb`, `audio-dsp`, `motherboard`, `none`, or custom URL via `circuit`), independent LED/LCD hues (`accentColor`, `displayColor`), `circuitOpacity`/`plasticOpacity` sliders, optional synthesized tactile audio (`soundEffects`, `playPlasticClick`), and the `AtomicHandheld` player console with 3 built-in 2D games (`Viper-89`, `Bricks`, `Meteor`) (`retrodeck-ui/themes/atomic-plastic.css`).
+- **Typography & Semantic Variant Upgrades**: Added `size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'` and `variant="inverted"` on `Heading`, `variant="inverted"` on `Text`, plus full semantic differentiation (`default`, `secondary`, `outline`, `destructive`, `ghost`) for `Button` and `Alert` across all four themes.
+- **Interactive Demo Enhancements (`demo/`)**: Added header quick-install copy toolbar, GitHub/npm/Primitives Docs links, live `JSX Code` tab reflecting current theme & Atomic Plastic configuration, custom PCB URL & full LCD color controls, semantic `Button`/`Alert`/`Badge`/`Card` showcases, and dynamic theme suite titles.
+
+### Fixed
+- Made `Window` default to fluid `width: 100%` (while preserving `275px` width on composed player modules) so grid and flex layouts work out of the box without manual width overrides.
+- Added `onClick` support alongside `onSelect` on `MenubarItem`, `DropdownMenuItem`, and `ContextMenuItem`, and updated `ToolbarButton` to inherit `ButtonProps` (`size="icon"` support).
+- Fixed automatic dark-surface typography & outline `Badge` contrast inside `Card variant="lcd"`, `ScrollArea`, `AccordionContent`, and `Collapsible` across `Classified Chrome`, `Liquid Mint`, `Studio Hi-Fi`, and `Atomic Plastic`.
+- Skinned `Accordion` and `Collapsible` natively for `Studio Hi-Fi`, deepened `Studio Hi-Fi` active illuminated button text contrast, fixed `Liquid Mint` `.wc-recess` corner clipping & `Alert` contrast, fixed `Atomic Plastic` `size="icon"` button padding, tightened `Avatar size="sm"` fit, and kept open `ToastProvider` notifications synced with active theme switches.
+
 ## [1.2.0] - 2026-12-16
 
 ### Added

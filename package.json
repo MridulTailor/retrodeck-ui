@@ -1,6 +1,6 @@
 {
   "name": "retrodeck-ui",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Lightweight, zero-dependency, skinnable React UI library featuring retro hardware chrome, dot-matrix LCDs, and modular primitives.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -51,6 +51,10 @@
     "./themes/studio-hifi.css": {
       "types": "./dist/styles.d.ts",
       "default": "./src/styles/themes/studio-hifi.css"
+    },
+    "./themes/atomic-plastic.css": {
+      "types": "./dist/styles.d.ts",
+      "default": "./src/styles/themes/atomic-plastic.css"
     }
   },
   "scripts": {

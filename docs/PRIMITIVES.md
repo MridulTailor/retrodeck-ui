@@ -11,7 +11,7 @@ import 'retrodeck-ui/styles.css';
 ## 1. Chrome Surfaces & LCD Primitives
 
 ### `Window`
-Brushed-chrome chassis window with either a navy metallic titlebar (`variant="navy"`) or a chamfered trapezoidal folder tab (`variant="tabbed"`).
+Brushed-chrome chassis window with either a navy metallic titlebar (`variant="navy"`) or a chamfered trapezoidal folder tab (`variant="tabbed"`). Defaults to `width: 100%` to fill its parent container unless an explicit `width` is provided.
 
 - **Key Props**: `title: string`, `variant?: 'navy' | 'tabbed'`, `shaded?: boolean`, `onToggleShade?: () => void`, `onMinimize?: () => void`, `onClose?: () => void`, `resizable?: boolean`, `minHeight?: number`, `maxHeight?: number`, `onResizeHeight?: (h: number) => void`, `width?: number | string`
 
@@ -70,7 +70,7 @@ Recessed transport button bar (`status?: 'playing' | 'paused' | 'stopped'`, `onP
 ## 2. Core & Layout
 
 ### `Card`, `Badge`, `Alert`, `Stack`, `Grid`, `Heading` & `Text`
-Standard surface, status, and layout primitives styled with active theme tokens:
+Standard surface, status, and layout primitives styled with active theme tokens (`Heading` supports `as?: 'h1' | 'h2' | 'h3' | 'h4'`, `size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'`, and `variant?: 'default' | 'oled' | 'pixel' | 'inverted'`; `Text` supports `size?: 'xs' | 'sm' | 'md'` and `variant?: 'default' | 'muted' | 'oled' | 'pixel' | 'inverted'`). In `atomic-plastic`, `Card` also accepts optional `shellColor`, `accentColor`, `displayColor`, `circuitOpacity`, `plasticOpacity`, `plasticFinish`, and `circuit` props (`'handheld-pcb' | 'audio-dsp' | 'motherboard' | 'none' | string`) to customize its translucent housing tint and internal PCB layer per card:
 
 ```tsx
 <Card variant="lcd" interactive>
@@ -139,9 +139,9 @@ Modal `Window` overlay with Escape and optional backdrop dismissal (`Modal` is e
 ```
 
 ### `DropdownMenu`, `ContextMenu`, `Menubar`, `NavigationMenu`
-- `DropdownMenu`: Button-triggered floating menu (`trigger`, `align?: 'left' | 'right'`) with `DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`.
-- `ContextMenu`: Right-click anchored menu (`menu`, `children`) with `ContextMenuItem`, `ContextMenuLabel`, `ContextMenuSeparator`.
-- `Menubar`: Horizontal menu bar (`MenubarMenu`, `MenubarItem`, `MenubarSeparator`) supporting Left/Right arrow switching.
+- `DropdownMenu`: Button-triggered floating menu (`trigger`, `align?: 'left' | 'right'`) with `DropdownMenuItem` (`onSelect` / `onClick`), `DropdownMenuLabel`, `DropdownMenuSeparator`.
+- `ContextMenu`: Right-click anchored menu (`menu`, `children`) with `ContextMenuItem` (`onSelect` / `onClick`), `ContextMenuLabel`, `ContextMenuSeparator`.
+- `Menubar`: Horizontal menu bar (`MenubarMenu`, `MenubarItem` with `onSelect` / `onClick`, `MenubarSeparator`) supporting Left/Right arrow switching.
 - `NavigationMenu`: Horizontal nav links & expandable submenus (`NavigationMenuItem`, `NavigationMenuLink`).
 
 ### `Popover`, `HoverCard`, `Tooltip`
@@ -197,17 +197,28 @@ Zero-dependency form validation (`required`, `minLength`, `maxLength`, `pattern`
 
 ## 5. Theming (`RetroDeckTheme` & CSS Tokens)
 
-Switch between built-in themes (`"classified"` | `"liquid-mint"` | `"studio-hifi"`) at any subtree with `RetroDeckTheme`:
+Switch between built-in themes (`"classified"` | `"liquid-mint"` | `"studio-hifi"` | `"atomic-plastic"`) at any subtree with `RetroDeckTheme`:
 
 ```tsx
-import { RetroDeckTheme } from 'retrodeck-ui/primitives';
+import { RetroDeckTheme, Card } from 'retrodeck-ui/primitives';
 
-<RetroDeckTheme theme="studio-hifi">
+<RetroDeckTheme
+  theme="atomic-plastic"
+  shellColor="glacier-blue"
+  accentColor="amber"
+  displayColor="#ffd570"
+  circuit="handheld-pcb"
+  circuitOpacity={0.85}
+  plasticOpacity={0.62}
+  plasticFinish="crystal"
+>
   <App />
+  <Card circuit="audio-dsp">Custom circuit per Card</Card>
+  <Card circuit="https://example.com/my-pcb.jpg" plasticFinish="frosted">Custom PCB photo</Card>
 </RetroDeckTheme>;
 ```
 
-When `theme="liquid-mint"`, `AudioPlayer` renders the sculpted pebble `LiquidMintPod`; when `theme="studio-hifi"`, `AudioPlayer` renders the dual-dial brushed aluminum `StudioHiFiDeck`. Portals (`Select`, `DropdownMenu`, `Dialog`, `Popover`, `Toast`, `Tooltip`, etc.) automatically inherit the active theme.
+When `theme="liquid-mint"`, `AudioPlayer` renders `LiquidMintPod`; when `theme="studio-hifi"`, `AudioPlayer` renders `StudioHiFiDeck`; and when `theme="atomic-plastic"`, `AudioPlayer` renders the translucent polycarbonate `AtomicHandheld` console (defaulting to `'atomic-emerald'`, or accepting `'atomic-grape'`, `'glacier-blue'`, `'lime-reactor'`, `'tangerine'`, `'smoke'`, or any CSS color via `shellColor`). You can separate illumination LEDs (`accentColor`) and LCD readout colors (`displayColor`: `'amber'`, `'mint'`, `'crimson'`, `'ice-blue'`, `'warm-white'`, or CSS hex), switch material finishes via `plasticFinish` (`'crystal'`, `'frosted'`, `'solid-abs'`), dial transparency via `plasticOpacity` and `circuitOpacity`, and use `circuit` (`'handheld-pcb'`, `'audio-dsp'`, `'motherboard'`, `'none'`, or any custom image URL) on `RetroDeckTheme`, `Card`, `Window`, or `AtomicHandheld`. Portals (`Select`, `DropdownMenu`, `Dialog`, `Popover`, `Toast`, `Tooltip`, etc.) automatically inherit every active theme customization.
 
 You can also override any `--wc-*` variable from `retrodeck-ui/tokens.css` on `:root` or a wrapper container to build custom skins:
 

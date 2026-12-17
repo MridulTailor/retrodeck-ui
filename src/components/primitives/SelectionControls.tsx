@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useId, useRef, useState } from 'react';
+import { playPlasticClick } from './plasticSound';
+import { useRetroDeckPreferences } from './Theme';
 
 /* ---------- Checkbox ---------- */
 export interface CheckboxProps {
@@ -98,9 +100,11 @@ export const Switch: React.FC<SwitchProps> = ({
   const checked = controlledChecked !== undefined ? controlledChecked : internalChecked;
   const autoId = useId();
   const switchId = id ?? autoId;
+  const { soundEffects } = useRetroDeckPreferences();
 
   const handleToggle = () => {
     if (disabled) return;
+    if (soundEffects) playPlasticClick('rocker');
     const next = !checked;
     if (controlledChecked === undefined) setInternalChecked(next);
     onCheckedChange?.(next);

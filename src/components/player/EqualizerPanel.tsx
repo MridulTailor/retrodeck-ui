@@ -53,6 +53,7 @@ export const EqualizerPanel: React.FC<EqualizerPanelProps> = ({
     <Window
       title="EQUALIZER"
       variant="tabbed"
+      width={275}
       shaded={shaded}
       showMinimize={false}
       onToggleShade={onToggleShade}

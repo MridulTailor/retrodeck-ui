@@ -313,6 +313,71 @@
   border-radius: 999px;
 }
 
+[data-retrodeck-theme='liquid-mint'] .wc-btn--secondary,
+.wc-theme--liquid-mint .wc-btn--secondary {
+  background: linear-gradient(180deg, #323b42 0%, #171d22 58%, #0a0d10 100%);
+  border-color: #0c1014;
+  color: #eaf7f3;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.8);
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-btn--outline,
+.wc-theme--liquid-mint .wc-btn--outline {
+  background: transparent;
+  border: 1.25px solid #404b56;
+  color: #10161c;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-btn--ghost,
+.wc-theme--liquid-mint .wc-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-btn--destructive,
+.wc-theme--liquid-mint .wc-btn--destructive {
+  border-color: #7c1c20;
+  color: #8f1419;
+  box-shadow: inset 0 0 0 1px rgba(210, 48, 56, 0.24), var(--wc-shadow-button);
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-alert,
+[data-retrodeck-theme='liquid-mint'] .wc-card--recess,
+.wc-theme--liquid-mint .wc-alert,
+.wc-theme--liquid-mint .wc-card--recess {
+  background: linear-gradient(180deg, #10161b 0%, #192128 58%, #25303a 100%);
+  color: #eaf4f1;
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-recess .wc-text:not(.wc-text--muted),
+.wc-theme--liquid-mint .wc-recess .wc-text:not(.wc-text--muted) {
+  color: #eaf4f1;
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-alert--info,
+.wc-theme--liquid-mint .wc-alert--info {
+  border-color: #1db892;
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-alert--info .wc-alert__title,
+.wc-theme--liquid-mint .wc-alert--info .wc-alert__title {
+  color: #7effdf;
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-alert--destructive,
+.wc-theme--liquid-mint .wc-alert--destructive {
+  border-color: #e0525d;
+  color: #ffe6e8;
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-alert--destructive .wc-alert__title,
+.wc-theme--liquid-mint .wc-alert--destructive .wc-alert__title {
+  color: #ff9aa3;
+}
+
 /* Stationary Chrome Socket + Raised Pressable Obsidian Dome
    Shared across ChromeButton (round / round-sm), PillToggle, Titlebar Buttons & Radio */
 [data-retrodeck-theme='liquid-mint'] .wc-btn--round,
@@ -741,11 +806,19 @@
 [data-retrodeck-theme='liquid-mint'] .wc-togglegroup,
 .wc-theme--liquid-mint .wc-recess,
 .wc-theme--liquid-mint .wc-togglegroup {
+  border-radius: var(--wc-radius-bezel);
   background: linear-gradient(180deg, #1b2228 0%, #37414a 55%, #65717c 100%);
   border: 1px solid #0e1317;
   box-shadow:
     inset 1px 1px 2px rgba(0, 0, 0, 0.85),
     0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-recess.wc-transport,
+[data-retrodeck-theme='liquid-mint'] .wc-togglegroup,
+.wc-theme--liquid-mint .wc-recess.wc-transport,
+.wc-theme--liquid-mint .wc-togglegroup {
+  border-radius: 999px;
 }
 
 [data-retrodeck-theme='liquid-mint'] .wc-checkbox,
@@ -1187,8 +1260,17 @@
 
 [data-retrodeck-theme='liquid-mint'] .wc-accordion__content,
 .wc-theme--liquid-mint .wc-accordion__content {
-  color: #a8f7e3;
+  color: #b8ffed;
   background: linear-gradient(180deg, #040d0e 0%, #0b2022 100%);
+}
+
+[data-retrodeck-theme='liquid-mint'] .wc-accordion__content .wc-text:not(.wc-text--muted),
+[data-retrodeck-theme='liquid-mint'] .wc-accordion__content .wc-heading,
+[data-retrodeck-theme='liquid-mint'] .wc-accordion__content .wc-label,
+.wc-theme--liquid-mint .wc-accordion__content .wc-text:not(.wc-text--muted),
+.wc-theme--liquid-mint .wc-accordion__content .wc-heading,
+.wc-theme--liquid-mint .wc-accordion__content .wc-label {
+  color: #b8ffed;
 }
 
 [data-retrodeck-theme='liquid-mint'] .wc-label--pixel,

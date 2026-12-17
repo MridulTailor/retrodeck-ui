@@ -78,6 +78,7 @@ export const DropdownMenu: React.FC<DropdownMenuProps> = ({
 
 export interface DropdownMenuItemProps {
   onSelect?: () => void;
+  onClick?: React.MouseEventHandler<HTMLButtonElement>;
   disabled?: boolean;
   shortcut?: string;
   className?: string;
@@ -86,6 +87,7 @@ export interface DropdownMenuItemProps {
 
 export const DropdownMenuItem: React.FC<DropdownMenuItemProps> = ({
   onSelect,
+  onClick,
   disabled = false,
   shortcut,
   className = '',
@@ -99,8 +101,9 @@ export const DropdownMenuItem: React.FC<DropdownMenuItemProps> = ({
       role="menuitem"
       disabled={disabled}
       className={`wc-menu-item ${className}`.trim()}
-      onClick={() => {
+      onClick={(e) => {
         if (disabled) return;
+        onClick?.(e);
         onSelect?.();
         ctx?.close();
       }}

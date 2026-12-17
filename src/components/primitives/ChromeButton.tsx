@@ -6,13 +6,13 @@ export interface ChromeButtonProps extends React.ButtonHTMLAttributes<HTMLButton
 }
 
 export const ChromeButton = React.forwardRef<HTMLButtonElement, ChromeButtonProps>(
-  ({ variant = 'pill', pressed = false, className = '', type = 'button', children, ...rest }, ref) => {
+  ({ variant = 'pill', pressed, className = '', type = 'button', children, ...rest }, ref) => {
     return (
       <button
         ref={ref}
         type={type}
         className={`wc-btn wc-btn--${variant} ${pressed ? 'wc-btn--pressed' : ''} ${className}`.trim()}
-        aria-pressed={pressed || undefined}
+        aria-pressed={pressed !== undefined ? pressed : undefined}
         {...rest}
       >
         <span className="wc-btn__cap">{children}</span>

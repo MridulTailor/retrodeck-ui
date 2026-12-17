@@ -1,4 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
+import { playPlasticClick } from './plasticSound';
+import { useRetroDeckPreferences } from './Theme';
 
 export interface JogDialProps {
   value?: number;
@@ -55,8 +57,12 @@ export const JogDial: React.FC<JogDialProps> = ({
   const value = controlledValue !== undefined ? controlledValue : internalValue;
   const wellRef = useRef<HTMLDivElement | null>(null);
   const [dragging, setDragging] = useState(false);
+  const { soundEffects } = useRetroDeckPreferences();
 
   const commit = (nextVal: number) => {
+    if (nextVal !== value && soundEffects) {
+      playPlasticClick('detent');
+    }
     if (controlledValue === undefined) setInternalValue(nextVal);
     onChange?.(nextVal);
   };

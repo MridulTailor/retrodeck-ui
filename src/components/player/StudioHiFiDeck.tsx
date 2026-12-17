@@ -147,6 +147,7 @@ export const StudioHiFiDeck: React.FC<AudioPlayerProps> = ({
     <Window
       title={title.includes('AUDIO') ? 'RETRODECK HI-FI' : title}
       variant="navy"
+      width={275}
       shaded={shaded}
       onToggleShade={onToggleShade}
       onMinimize={onMinimize}

@@ -43,7 +43,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 275px;
+  width: 100%;
+  box-sizing: border-box;
   background: linear-gradient(
     180deg,
     #f5f8fc 0%,
@@ -793,14 +794,19 @@
 .wc-recess {
   display: inline-flex;
   align-items: center;
-  padding: 3px 5px;
-  border-radius: var(--wc-radius-pill);
+  padding: 6px 8px;
+  border-radius: var(--wc-radius-bezel);
   background: linear-gradient(180deg, #627387 0%, #8ea0b3 58%, #cad6e2 100%);
   border: 1px solid #2a3848;
   box-shadow:
     inset 1px 1px 1px #243242,
     inset -1px -1px 0 #f2f6fa,
     0 1px 0 #ffffff;
+}
+
+.wc-recess.wc-transport {
+  padding: 3px 5px;
+  border-radius: var(--wc-radius-pill);
 }
 
 .wc-transport {

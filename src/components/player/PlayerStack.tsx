@@ -1,4 +1,5 @@
 import React from 'react';
+import { useRetroDeckTheme } from '../primitives';
 import { AudioPlayer, type AudioPlayerProps } from './AudioPlayer';
 import { EqualizerPanel, type EqualizerPanelProps } from './EqualizerPanel';
 import { PlaylistPanel, type PlaylistPanelProps } from './PlaylistPanel';
@@ -20,6 +21,9 @@ export const PlayerStack: React.FC<PlayerStackProps> = ({
   showPlaylist = true,
   className = '',
 }) => {
+  const theme = useRetroDeckTheme();
+  const standaloneHandheld = theme === 'atomic-plastic';
+
   return (
     <div className={`wc-stack ${className}`.trim()}>
       <AudioPlayer
@@ -27,8 +31,8 @@ export const PlayerStack: React.FC<PlayerStackProps> = ({
         eqOpen={showEqualizer}
         playlistOpen={showPlaylist}
       />
-      {showEqualizer && equalizer && <EqualizerPanel {...equalizer} />}
-      {showPlaylist && playlist && <PlaylistPanel {...playlist} />}
+      {!standaloneHandheld && showEqualizer && equalizer && <EqualizerPanel {...equalizer} />}
+      {!standaloneHandheld && showPlaylist && playlist && <PlaylistPanel {...playlist} />}
     </div>
   );
 };

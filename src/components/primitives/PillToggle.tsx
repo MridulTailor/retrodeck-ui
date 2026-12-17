@@ -44,6 +44,7 @@ export const PillToggle: React.FC<PillToggleProps> = ({
         id={id}
         type="button"
         className={`wc-pill ${active ? 'wc-pill--active' : ''} ${round ? 'wc-pill--round' : ''} ${led && round ? 'wc-pill--has-led' : ''} ${className}`.trim()}
+        data-has-led={led ? 'true' : undefined}
         aria-pressed={active}
         aria-label={ariaLabel}
         title={title}

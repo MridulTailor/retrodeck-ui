@@ -1,5 +1,12 @@
 import React from 'react';
 import { PillToggle } from './PillToggle';
+import {
+  getAtomicSurfaceProps,
+  type AtomicAccentColor,
+  type AtomicPlasticFinish,
+  type AtomicShellColor,
+} from './Theme';
+import type { AtomicCircuit } from './atomicCircuits';
 
 /* ---------- Button (Standard Library Alias + Variants/Sizes) ---------- */
 export type ButtonVariant =
@@ -73,10 +80,41 @@ Button.displayName = 'Button';
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: 'default' | 'lcd' | 'recess';
   interactive?: boolean;
+  /** Override translucent shell tint for this Card when in `atomic-plastic`. */
+  shellColor?: AtomicShellColor;
+  /** Override illumination/LED accent color for this Card. */
+  accentColor?: AtomicAccentColor;
+  /** Override LCD/readout display color for this Card. */
+  displayColor?: AtomicAccentColor;
+  /** Choose internal circuit board art behind translucent plastic (`'handheld-pcb' | 'audio-dsp' | 'motherboard' | 'none' | custom image URL`). */
+  circuit?: AtomicCircuit;
+  /** Override circuit visibility multiplier (`0`..`1`) for this Card. */
+  circuitOpacity?: number;
+  /** Override resin plastic opacity (`0`..`1`) for this Card. */
+  plasticOpacity?: number;
+  /** Override molded plastic finish (`'crystal' | 'frosted' | 'solid-abs'`) for this Card. */
+  plasticFinish?: AtomicPlasticFinish;
 }
 
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(
-  ({ variant = 'default', interactive = false, className = '', children, ...rest }, ref) => {
+  (
+    {
+      variant = 'default',
+      interactive = false,
+      shellColor,
+      accentColor,
+      displayColor,
+      circuit,
+      circuitOpacity,
+      plasticOpacity,
+      plasticFinish,
+      style,
+      className = '',
+      children,
+      ...rest
+    },
+    ref
+  ) => {
     const shellClass =
       variant === 'lcd'
         ? 'wc-lcd wc-card wc-card--lcd'
@@ -84,10 +122,30 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
           ? 'wc-recess wc-card wc-card--recess'
           : 'wc-window wc-card';
 
+    const atomicProps = getAtomicSurfaceProps({
+      shellColor,
+      accentColor,
+      displayColor,
+      circuit,
+      circuitOpacity,
+      plasticOpacity,
+      plasticFinish,
+    });
+
     return (
       <div
         ref={ref}
         className={`${shellClass} ${interactive ? 'wc-card--interactive' : ''} ${className}`.trim()}
+        {...(atomicProps['data-atomic-shell']
+          ? { 'data-atomic-shell': atomicProps['data-atomic-shell'] }
+          : {})}
+        {...(atomicProps['data-atomic-circuit']
+          ? { 'data-atomic-circuit': atomicProps['data-atomic-circuit'] }
+          : {})}
+        {...(atomicProps['data-atomic-finish']
+          ? { 'data-atomic-finish': atomicProps['data-atomic-finish'] }
+          : {})}
+        style={{ ...atomicProps.style, ...style }}
         {...rest}
       >
         {children}
@@ -331,24 +389,29 @@ Grid.displayName = 'Grid';
 
 export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
   as?: 'h1' | 'h2' | 'h3' | 'h4';
-  variant?: 'default' | 'oled' | 'pixel';
+  variant?: 'default' | 'oled' | 'pixel' | 'inverted';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 }
 
 export const Heading: React.FC<HeadingProps> = ({
   as: Tag = 'h3',
   variant = 'default',
+  size,
   className = '',
   children,
   ...rest
 }) => (
-  <Tag className={`wc-heading wc-heading--${variant} ${className}`.trim()} {...rest}>
+  <Tag
+    className={`wc-heading wc-heading--${variant} ${size ? `wc-heading--${size}` : ''} ${className}`.trim()}
+    {...rest}
+  >
     {children}
   </Tag>
 );
 
 export interface TextProps extends React.HTMLAttributes<HTMLSpanElement> {
   as?: 'span' | 'p' | 'div';
-  variant?: 'default' | 'muted' | 'oled' | 'pixel';
+  variant?: 'default' | 'muted' | 'oled' | 'pixel' | 'inverted';
   size?: 'xs' | 'sm' | 'md';
 }
 

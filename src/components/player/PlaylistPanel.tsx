@@ -90,6 +90,7 @@ export const PlaylistPanel: React.FC<PlaylistPanelProps> = ({
     <Window
       title="PLAYLIST"
       variant="navy"
+      width={275}
       shaded={shaded}
       showMinimize={false}
       resizable

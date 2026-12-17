@@ -19,10 +19,11 @@ A lightweight, zero-runtime-dependency, skinnable React UI library featuring ret
 ## Features
 
 - **Zero Runtime Dependencies**: Only `react` and `react-dom` peer dependencies. No CSS-in-JS runtime or external icon pack bloat.
-- **Three Built-In Hardware Themes**:
+- **Four Built-In Hardware Themes**:
   - **Classified Chrome (`classified`)**: Early-2000s brushed steel chrome, chamfered folder tabs, curved cobalt dot-matrix LCDs, and blue LEDs.
   - **Liquid Mint (`liquid-mint`)**: Glossy sculpted silver mercury chrome, cursor-reactive lighting (`--rd-lx`, `--rd-ly`), recessed stationary metal sockets with pressable piano-black obsidian caps, and glowing mint VFD optics (plus the sculpted pebble `LiquidMintPod` deck).
   - **Studio Hi-Fi (`studio-hifi`)**: Anodized matte brushed aluminum rackmount panels with corner screw heads, jet-black VFD OLED displays, electric indigo-white numerals, engraved slider scales, conical-well aluminum buttons, and dual rotary knobs (`StudioHiFiDeck`).
+  - **Atomic Plastic (`atomic-plastic`)**: 1990s translucent injection-molded polycarbonate electronics (`Atomic Emerald`, `Atomic Grape`, `Glacier Blue`, `Lime Reactor`, `Tangerine`, `Smoke`, or any custom CSS color via `shellColor` / `--ap-shell-color`), PCB traces & brass screw inserts suspended beneath frosted resin walls, curved molded tabs, rocker switches, pivoting D-pad handheld pod (`AtomicHandheld`), and soft silicone rubber controls.
 - **Skinnable Design Tokens**: Powered by CSS custom properties (`--wc-*`) in `tokens.css` so additional retro skins can be swapped cleanly.
 - **Two-Tier Modularity**:
   - **Primitives (`retrodeck-ui/primitives`)**:
@@ -30,7 +31,7 @@ A lightweight, zero-runtime-dependency, skinnable React UI library featuring ret
     - Core & Layout: `Card` (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`), `Accordion` (`AccordionItem`, `AccordionTrigger`, `AccordionContent`), `Alert` (`AlertTitle`, `AlertDescription`), `AspectRatio`, `Avatar`, `Collapsible`, `Grid`, `Heading`, `ScrollArea`, `Separator`, `Stack`, `Text`.
     - Overlays & Menus: `AlertDialog`, `ContextMenu`, `Dialog` / `Modal` (`DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogFooter`), `DropdownMenu`, `HoverCard`, `Menubar`, `NavigationMenu`, `Popover`, `ToastProvider` / `useToast` / `Toast`, `Tooltip`.
     - Forms, Navigation & Status: `Checkbox`, `Form` / `FormField` / `FormMessage` / `FormSubmit`, `Input`, `Label`, `OneTimePasswordField`, `PasswordToggleField`, `Progress`, `RadioGroup` / `RadioGroupItem`, `Select`, `Switch`, `Tabs`, `ToggleGroup`, `Toolbar`.
-  - **Composed Player Modules (`retrodeck-ui/player`)**: `AudioPlayer`, `LiquidMintPod`, `StudioHiFiDeck`, `EqualizerPanel`, `PlaylistPanel`, `PlayerStack`, and `DEFAULT_EQ_PRESETS`.
+  - **Composed Player Modules (`retrodeck-ui/player`)**: `AudioPlayer`, `LiquidMintPod`, `StudioHiFiDeck`, `AtomicHandheld`, `EqualizerPanel`, `PlaylistPanel`, `PlayerStack`, and `DEFAULT_EQ_PRESETS`.
 - **Accessible**: Keyboard navigation (`Arrow` / `Home` / `End` / `Escape`) across sliders, lists, radio groups, toolbars, menubars, menus, and dialogs.
 
 ## Installation
@@ -101,25 +102,32 @@ export function RetroRack() {
 }
 ```
 
-### Theme Switching (`Classified Chrome` / `Liquid Mint` / `Studio Hi-Fi`)
+### Theme Switching (`Classified Chrome` / `Liquid Mint` / `Studio Hi-Fi` / `Atomic Plastic`)
 
-Wrap your app or deck in `RetroDeckTheme` (`retrodeck-ui/styles.css` bundles all three themes):
+Wrap your app or deck in `RetroDeckTheme` (`retrodeck-ui/styles.css` bundles all four themes):
 
 ```tsx
 import 'retrodeck-ui/styles.css';
 import { RetroDeckTheme } from 'retrodeck-ui/primitives';
 import { PlayerStack } from 'retrodeck-ui';
 
-export function MintDeck() {
+export function AtomicDeck() {
   return (
-    <RetroDeckTheme theme="studio-hifi">
+    <RetroDeckTheme
+      theme="atomic-plastic"
+      shellColor="glacier-blue"
+      accentColor="amber"
+      displayColor="#ffd570"
+      circuit="handheld-pcb"
+      plasticFinish="frosted"
+    >
       <PlayerStack />
     </RetroDeckTheme>
   );
 }
 ```
 
-Or import only a standalone theme stylesheet via `retrodeck-ui/themes/liquid-mint.css`, `retrodeck-ui/themes/studio-hifi.css`, or `retrodeck-ui/themes/classified.css`.
+Or import only a standalone theme stylesheet via `retrodeck-ui/themes/atomic-plastic.css`, `retrodeck-ui/themes/liquid-mint.css`, `retrodeck-ui/themes/studio-hifi.css`, or `retrodeck-ui/themes/classified.css`. For `atomic-plastic`, pass any coordinated preset (`'atomic-emerald'`, `'atomic-grape'`, `'glacier-blue'`, `'lime-reactor'`, `'tangerine'`, `'smoke'`) or CSS hex to `shellColor`, independently override illumination & LCD hues via `accentColor` and `displayColor` (`'amber'`, `'mint'`, `'crimson'`, `'ice-blue'`, `'warm-white'`, or CSS hex), switch material finishes via `plasticFinish` (`'crystal' | 'frosted' | 'solid-abs'`), fine-tune transparency with `plasticOpacity` / `circuitOpacity`, and pick the internal PCB rendered beneath the housing via `circuit` (`'handheld-pcb'`, `'audio-dsp'`, `'motherboard'`, `'none'`, or any image URL) — both globally on `RetroDeckTheme` and per-component on `<Card>`, `<Window>`, or `<AtomicHandheld>`. Enable `soundEffects` on `RetroDeckTheme` if you want optional tactile click audio (disabled by default).
 
 ## Documentation
 

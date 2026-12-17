@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
-import { ChromeButton, type ChromeButtonProps } from './ChromeButton';
 import { Separator } from './LayoutPrimitives';
+import { Button, type ButtonProps } from './SurfacePrimitives';
 
 export interface ToolbarProps {
   'aria-label'?: string;
@@ -48,10 +48,10 @@ export const Toolbar: React.FC<ToolbarProps> = ({
   );
 };
 
-export const ToolbarButton: React.FC<ChromeButtonProps> = ({
+export const ToolbarButton: React.FC<ButtonProps> = ({
   variant = 'pill',
   ...props
-}) => <ChromeButton variant={variant} {...props} />;
+}) => <Button variant={variant} {...props} />;
 
 export const ToolbarSeparator: React.FC<{ className?: string }> = ({ className = '' }) => (
   <Separator orientation="vertical" decorative={false} className={className} />

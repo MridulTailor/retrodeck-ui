@@ -2,7 +2,16 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { createPortal } from 'react-dom';
 import { ChromeButton } from './ChromeButton';
 import { LcdDisplay } from './LcdDisplay';
-import { useRetroDeckTheme, type RetroDeckThemeName } from './Theme';
+import {
+  getAtomicSurfaceProps,
+  useAtomicThemeConfig,
+  useRetroDeckTheme,
+  type AtomicAccentColor,
+  type AtomicCircuit,
+  type AtomicPlasticFinish,
+  type AtomicShellColor,
+  type RetroDeckThemeName,
+} from './Theme';
 import { Window } from './Window';
 
 export interface ToastOptions {
@@ -13,6 +22,13 @@ export interface ToastOptions {
   actionLabel?: string;
   onAction?: () => void;
   theme?: RetroDeckThemeName;
+  shellColor?: AtomicShellColor;
+  accentColor?: AtomicAccentColor;
+  displayColor?: AtomicAccentColor;
+  circuit?: AtomicCircuit;
+  circuitOpacity?: number;
+  plasticOpacity?: number;
+  plasticFinish?: AtomicPlasticFinish;
 }
 
 interface ToastEntry extends Required<Pick<ToastOptions, 'id' | 'title'>> {
@@ -21,12 +37,21 @@ interface ToastEntry extends Required<Pick<ToastOptions, 'id' | 'title'>> {
   actionLabel?: string;
   onAction?: () => void;
   theme?: RetroDeckThemeName;
+  shellColor?: AtomicShellColor;
+  accentColor?: AtomicAccentColor;
+  displayColor?: AtomicAccentColor;
+  circuit?: AtomicCircuit;
+  circuitOpacity?: number;
+  plasticOpacity?: number;
+  plasticFinish?: AtomicPlasticFinish;
 }
 
 interface ToastContextValue {
   toasts: ToastEntry[];
   toast: (options: ToastOptions) => string;
   dismiss: (id: string) => void;
+  providerTheme?: RetroDeckThemeName;
+  providerParentTheme: RetroDeckThemeName;
 }
 
 const ToastContext = createContext<ToastContextValue | null>(null);
@@ -36,6 +61,7 @@ export const ToastProvider: React.FC<{ theme?: RetroDeckThemeName; children: Rea
   children,
 }) => {
   const [toasts, setToasts] = useState<ToastEntry[]>([]);
+  const providerParentTheme = useRetroDeckTheme();
 
   const dismiss = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -51,13 +77,22 @@ export const ToastProvider: React.FC<{ theme?: RetroDeckThemeName; children: Rea
       actionLabel: options.actionLabel,
       onAction: options.onAction,
       theme: options.theme,
+      shellColor: options.shellColor,
+      accentColor: options.accentColor,
+      displayColor: options.displayColor,
+      circuit: options.circuit,
+      circuitOpacity: options.circuitOpacity,
+      plasticOpacity: options.plasticOpacity,
+      plasticFinish: options.plasticFinish,
     };
     setToasts((prev) => [...prev, entry]);
     return id;
   }, []);
 
   return (
-    <ToastContext.Provider value={{ toasts, toast, dismiss }}>
+    <ToastContext.Provider
+      value={{ toasts, toast, dismiss, providerTheme, providerParentTheme }}
+    >
       {children}
       <ToastViewport toasts={toasts} providerTheme={providerTheme} onDismiss={dismiss} />
     </ToastContext.Provider>
@@ -67,13 +102,29 @@ export const ToastProvider: React.FC<{ theme?: RetroDeckThemeName; children: Rea
 export function useToast() {
   const ctx = useContext(ToastContext);
   const callerTheme = useRetroDeckTheme();
+  const callerAtomic = useAtomicThemeConfig();
   if (!ctx) {
     throw new Error('useToast must be used within a ToastProvider');
   }
+  const shouldSyncWithProvider =
+    ctx.providerTheme === undefined && callerTheme === ctx.providerParentTheme;
   const toastWithTheme = useCallback(
     (options: ToastOptions) =>
-      ctx.toast({ ...options, theme: options.theme ?? callerTheme }),
-    [ctx, callerTheme]
+      ctx.toast({
+        ...options,
+        theme: options.theme ?? (shouldSyncWithProvider ? undefined : callerTheme),
+        shellColor: options.shellColor ?? (shouldSyncWithProvider ? undefined : callerAtomic.shellColor),
+        accentColor: options.accentColor ?? (shouldSyncWithProvider ? undefined : callerAtomic.accentColor),
+        displayColor: options.displayColor ?? (shouldSyncWithProvider ? undefined : callerAtomic.displayColor),
+        circuit: options.circuit ?? (shouldSyncWithProvider ? undefined : callerAtomic.circuit),
+        circuitOpacity:
+          options.circuitOpacity ?? (shouldSyncWithProvider ? undefined : callerAtomic.circuitOpacity),
+        plasticOpacity:
+          options.plasticOpacity ?? (shouldSyncWithProvider ? undefined : callerAtomic.plasticOpacity),
+        plasticFinish:
+          options.plasticFinish ?? (shouldSyncWithProvider ? undefined : callerAtomic.plasticFinish),
+      }),
+    [ctx, callerTheme, callerAtomic, shouldSyncWithProvider]
   );
   return { ...ctx, toast: toastWithTheme };
 }
@@ -142,6 +193,7 @@ export const ToastViewport: React.FC<{
   onDismiss: (id: string) => void;
 }> = ({ toasts, providerTheme, onDismiss }) => {
   const contextTheme = useRetroDeckTheme();
+  const atomicConfig = useAtomicThemeConfig();
   const baseTheme = providerTheme ?? contextTheme;
   if (toasts.length === 0 || typeof document === 'undefined') return null;
 
@@ -153,11 +205,33 @@ export const ToastViewport: React.FC<{
     >
       {toasts.map((t) => {
         const entryTheme = providerTheme ?? t.theme ?? baseTheme;
+        const atomicProps =
+          entryTheme === 'atomic-plastic'
+            ? getAtomicSurfaceProps({
+                shellColor: t.shellColor ?? atomicConfig.shellColor,
+                accentColor: t.accentColor ?? atomicConfig.accentColor,
+                displayColor: t.displayColor ?? atomicConfig.displayColor,
+                circuit: t.circuit ?? atomicConfig.circuit,
+                circuitOpacity: t.circuitOpacity ?? atomicConfig.circuitOpacity,
+                plasticOpacity: t.plasticOpacity ?? atomicConfig.plasticOpacity,
+                plasticFinish: t.plasticFinish ?? atomicConfig.plasticFinish,
+              })
+            : null;
         return (
           <div
             key={t.id}
             data-retrodeck-theme={entryTheme}
+            {...(atomicProps?.['data-atomic-shell']
+              ? { 'data-atomic-shell': atomicProps['data-atomic-shell'] }
+              : {})}
+            {...(atomicProps?.['data-atomic-circuit']
+              ? { 'data-atomic-circuit': atomicProps['data-atomic-circuit'] }
+              : {})}
+            {...(atomicProps?.['data-atomic-finish']
+              ? { 'data-atomic-finish': atomicProps['data-atomic-finish'] }
+              : {})}
             className={`wc-theme wc-theme--${entryTheme}`}
+            style={atomicProps ? atomicProps.style : undefined}
           >
             <Toast
               title={t.title}

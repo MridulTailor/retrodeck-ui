@@ -1,0 +1,2473 @@
+/* ==========================================================================
+   RetroDeck UI — Atomic Plastic Theme (1990s Translucent Molded Electronics)
+   Calibrated Resin Palette (Default: Atomic Emerald):
+     Outer Shell:   #238C43   | Raised Plastic:  #35984E
+     Recessed Panel:#123B23   | Rubber Controls: #25292D
+     LCD Background:#091E13   | Active Glow:     #9DFF70
+   Control Material Variety:
+     - Rubber: Standard Buttons (.wc-btn--pill, ToolbarButton, FormSubmit)
+     - Translucent Plastic: Illuminated Toggles (PillToggle, ToggleGroup)
+     - Rocker Switches: Binary Controls (Switch)
+     - Recessed Circular Buttons: Utility Actions (.wc-btn--round-sm/round)
+     - Ribbed Plastic: Sliders & Rotary Controls
+   ========================================================================== */
+
+[data-retrodeck-theme='atomic-plastic'],
+.wc-theme--atomic-plastic {
+  /* Calibrated Default Palette: Atomic Emerald */
+  --ap-shell-color: #238C43;
+  --ap-raised-color: #35984E;
+  --ap-recessed-color: #123B23;
+  --ap-rubber-color: #25292D;
+  --ap-accent-color: #9DFF70;
+  --ap-display-color: var(--ap-accent-color);
+  --ap-pcb-color: #091E13;
+  --ap-shell-ink: #f4fff7;
+  --ap-accent-ink: #07140c;
+  --ap-circuit-image: none;
+  --ap-circuit-size: 260px 220px;
+  --ap-circuit-opacity: 0.85;
+  --ap-plastic-opacity: 0.45;
+  --ap-finish-blur: 0.7px;
+  --ap-finish-pcb-mult: 1;
+  --ap-finish-shell-mult: 1;
+  --ap-finish-gloss: 1;
+
+  /* Derived Semi-Transparent Resin Stops Scaled by plasticOpacity & Material Finish */
+  --ap-resin-body-pct: clamp(12%, calc(var(--ap-plastic-opacity, 0.45) * 82% * var(--ap-finish-shell-mult, 1)), 96%);
+  --ap-resin-recess-pct: clamp(22%, calc(var(--ap-plastic-opacity, 0.45) * 98% * var(--ap-finish-shell-mult, 1)), 98%);
+  --ap-wall-thick: color-mix(in srgb, var(--ap-raised-color) 66%, rgba(255, 255, 255, 0.3));
+  --ap-shell-body: color-mix(in srgb, var(--ap-shell-color) var(--ap-resin-body-pct), transparent);
+  --ap-panel-recess: color-mix(in srgb, var(--ap-recessed-color) var(--ap-resin-recess-pct), transparent);
+  --ap-edge-dark: color-mix(in srgb, var(--ap-pcb-color) 85%, #020804);
+  --ap-lcd-bg: color-mix(in srgb, var(--ap-pcb-color) 92%, #040d07);
+  --ap-shell-glow: color-mix(in srgb, var(--ap-accent-color) 58%, transparent);
+
+  /* Clean UI Sans for Forms/Content; Pixel Strictly for Displays */
+  --wc-font-sans: 'Inter', 'SF Pro Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Map --wc-* Design Tokens cleanly */
+  --wc-chrome-highlight: rgba(255, 255, 255, 0.56);
+  --wc-chrome-top: var(--ap-raised-color);
+  --wc-chrome-mid: var(--ap-shell-color);
+  --wc-chrome-low: var(--ap-recessed-color);
+  --wc-chrome-shadow: var(--ap-pcb-color);
+  --wc-chrome-dark: #07140c;
+  --wc-chrome-border: var(--ap-edge-dark);
+  --wc-chrome-inset-light: rgba(255, 255, 255, 0.3);
+  --wc-chrome-inset-dark: rgba(3, 10, 6, 0.78);
+
+  --wc-recess-top: var(--ap-panel-recess);
+  --wc-recess-mid: color-mix(in srgb, var(--ap-recessed-color) 75%, var(--ap-shell-color));
+  --wc-recess-bottom: color-mix(in srgb, var(--ap-raised-color) 55%, rgba(255, 255, 255, 0.16));
+  --wc-groove-dark: rgba(3, 9, 5, 0.9);
+  --wc-groove-mid: var(--ap-recessed-color);
+  --wc-groove-light: rgba(255, 255, 255, 0.18);
+
+  --wc-title-navy-top: var(--ap-raised-color);
+  --wc-title-navy-mid: var(--ap-shell-color);
+  --wc-title-navy-bot: var(--ap-recessed-color);
+  --wc-title-navy-edge: var(--ap-edge-dark);
+  --wc-title-text: var(--ap-shell-ink, #f3fff6);
+  --wc-title-text-dim: color-mix(in srgb, var(--ap-shell-ink, #f3fff6) 76%, var(--ap-shell-color));
+
+  /* LCD displays stay crisp & separate via --ap-display-color (0% PCB bleed-through) */
+  --wc-lcd-bg-top: var(--ap-lcd-bg);
+  --wc-lcd-bg-mid: color-mix(in srgb, var(--ap-recessed-color) 55%, var(--ap-lcd-bg));
+  --wc-lcd-bg-bot: var(--ap-lcd-bg);
+  --wc-lcd-grid-dot: rgba(3, 12, 6, 0.56);
+  --wc-lcd-grid-glow: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 14%, transparent);
+  --wc-lcd-text: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 28%, #f2fff7);
+  --wc-lcd-digit-color: var(--ap-display-color, var(--ap-accent-color));
+  --wc-lcd-text-ice: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 76%, #ffffff 24%);
+  --wc-lcd-text-muted: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 38%, var(--ap-lcd-bg));
+  --wc-lcd-accent: var(--ap-display-color, var(--ap-accent-color));
+
+  --wc-cobalt-top: color-mix(in srgb, var(--ap-accent-color) 65%, var(--ap-raised-color));
+  --wc-cobalt-mid: var(--ap-raised-color);
+  --wc-cobalt-bot: var(--ap-recessed-color);
+  --wc-cobalt-border: var(--ap-edge-dark);
+  --wc-cobalt-glow: var(--ap-shell-glow);
+
+  --wc-ink-dark: #f0fff4;
+  --wc-ink-muted: #bfdcc7;
+  --wc-led-off: #272c2a;
+  --wc-led-on: var(--ap-accent-color);
+  --wc-led-on-glow: var(--ap-shell-glow);
+
+  --wc-eq-curve-stroke: var(--ap-display-color, var(--ap-accent-color));
+  --wc-eq-curve-grid: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 20%, transparent);
+  --wc-eq-curve-muted: color-mix(in srgb, var(--ap-recessed-color) 85%, #16301f);
+
+  --wc-radius-window: 14px;
+  --wc-radius-bezel: 9px;
+  --wc-radius-pill: 999px;
+  --wc-shadow-window:
+    0 4px 0 rgba(3, 10, 5, 0.78),
+    0 18px 38px rgba(2, 8, 4, 0.66);
+  --wc-shadow-button:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -2px 2px rgba(0, 0, 0, 0.62),
+    0 2px 3px rgba(2, 8, 4, 0.56);
+  --wc-shadow-button-active:
+    inset 0 2px 5px rgba(0, 0, 0, 0.9),
+    inset 0 0 8px color-mix(in srgb, var(--ap-accent-color) 42%, transparent);
+}
+
+/* Material Finishes: Crystal (default), Frosted, Solid ABS */
+[data-retrodeck-theme='atomic-plastic'][data-atomic-finish='frosted'],
+[data-atomic-finish='frosted'] {
+  --ap-finish-blur: 2.1px;
+  --ap-finish-pcb-mult: 0.72;
+  --ap-finish-shell-mult: 1.24;
+  --ap-finish-gloss: 0.45;
+}
+
+[data-retrodeck-theme='atomic-plastic'][data-atomic-finish='solid-abs'],
+[data-atomic-finish='solid-abs'] {
+  --ap-finish-blur: 0px;
+  --ap-finish-pcb-mult: 0;
+  --ap-finish-shell-mult: 1.7;
+  --ap-finish-gloss: 0.25;
+}
+
+/* Preset Attribute Lookups (Fallback & Synchronized Attributes) */
+[data-retrodeck-theme='atomic-plastic'][data-atomic-shell='atomic-grape'],
+[data-retrodeck-theme='atomic-plastic'][data-atomic-shell='atomic-purple'] {
+  --ap-shell-color: #693CB8;
+  --ap-raised-color: #7D50CD;
+  --ap-recessed-color: #28164B;
+  --ap-accent-color: #DEC4FF;
+  --ap-pcb-color: #130926;
+}
+[data-retrodeck-theme='atomic-plastic'][data-atomic-shell='glacier-blue'],
+[data-retrodeck-theme='atomic-plastic'][data-atomic-shell='ice-blue'] {
+  --ap-shell-color: #1D7DB8;
+  --ap-raised-color: #2F91CC;
+  --ap-recessed-color: #0E334D;
+  --ap-accent-color: #8EEBFF;
+  --ap-pcb-color: #071B2A;
+}
+[data-retrodeck-theme='atomic-plastic'][data-atomic-shell='lime-reactor'] {
+  --ap-shell-color: #549E1D;
+  --ap-raised-color: #68B22D;
+  --ap-recessed-color: #1F3B0B;
+  --ap-accent-color: #D6FF70;
+  --ap-pcb-color: #101F05;
+}
+[data-retrodeck-theme='atomic-plastic'][data-atomic-shell='tangerine'],
+[data-retrodeck-theme='atomic-plastic'][data-atomic-shell='fire-orange'] {
+  --ap-shell-color: #C95A1B;
+  --ap-raised-color: #DE6E2C;
+  --ap-recessed-color: #4A1F09;
+  --ap-accent-color: #FFD175;
+  --ap-pcb-color: #261005;
+}
+[data-retrodeck-theme='atomic-plastic'][data-atomic-shell='smoke'],
+[data-retrodeck-theme='atomic-plastic'][data-atomic-shell='smoke-clear'] {
+  --ap-shell-color: #4F5966;
+  --ap-raised-color: #626D7B;
+  --ap-recessed-color: #1F252D;
+  --ap-accent-color: #82F5D0;
+  --ap-pcb-color: #101419;
+}
+
+@keyframes ap-power-bloom {
+  0% {
+    filter: brightness(0.42) saturate(0.6);
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.95);
+  }
+  55% {
+    filter: brightness(1.12) saturate(1.1);
+  }
+  100% {
+    filter: brightness(1) saturate(1);
+  }
+}
+
+[data-retrodeck-theme='atomic-plastic'] [data-atomic-circuit='custom'],
+[data-atomic-circuit='custom'] {
+  --ap-circuit-size: cover;
+}
+
+/* ==========================================================================
+   1. Translucent Polycarbonate Housings — Layered Rim Refraction + Tiered PCB
+   ========================================================================== */
+[data-retrodeck-theme='atomic-plastic'] .wc-window,
+.wc-theme--atomic-plastic .wc-window {
+  --ap-surface-pcb-opacity: 0.19;
+  position: relative;
+  isolation: isolate;
+  border-radius: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--ap-raised-color) 58%, rgba(255, 255, 255, 0.36));
+  background-color: color-mix(
+    in srgb,
+    var(--ap-pcb-color) clamp(38%, calc(var(--ap-plastic-opacity, 0.45) * 98% * var(--ap-finish-shell-mult, 1)), 96%),
+    #040c07
+  );
+  background-image:
+    radial-gradient(ellipse 92% 40% at 24% 4%, rgba(255, 255, 255, 0.24) 0%, transparent 56%),
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--ap-raised-color) var(--ap-resin-body-pct), rgba(255, 255, 255, 0.16)) 0%,
+      var(--ap-shell-body) 42%,
+      var(--ap-panel-recess) 76%,
+      color-mix(in srgb, var(--ap-raised-color) var(--ap-resin-body-pct), rgba(255, 255, 255, 0.12)) 100%
+    );
+  /* Thick outer light-transmitting bevel + rear-shell parting gap + inner lip */
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.32),
+    inset 0 0 0 5px color-mix(in srgb, var(--ap-raised-color) 52%, rgba(255, 255, 255, 0.26)),
+    inset 0 0 0 6.5px rgba(2, 8, 4, 0.62),
+    inset 0 0 0 8px color-mix(in srgb, var(--ap-recessed-color) 56%, rgba(255, 255, 255, 0.12)),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.38),
+    inset -2px -3px 8px rgba(2, 10, 4, 0.72),
+    var(--wc-shadow-window);
+  backdrop-filter: blur(9px) saturate(132%);
+  color: var(--wc-ink-dark);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-card,
+.wc-theme--atomic-plastic .wc-card {
+  --ap-surface-pcb-opacity: 0.28;
+}
+
+/* Tiered, Subtly Blurred Internal Circuit Layer Beneath Window/Card Plastic */
+[data-retrodeck-theme='atomic-plastic'] .wc-window::after,
+.wc-theme--atomic-plastic .wc-window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--ap-circuit-image);
+  background-size: var(--ap-circuit-size, 260px 220px);
+  background-position: center;
+  opacity: clamp(
+    0,
+    calc(
+      (var(--ap-surface-pcb-opacity, 0.29) + (1 - var(--ap-plastic-opacity, 0.45)) * 0.28) *
+        var(--ap-circuit-opacity, 0.85) * var(--ap-finish-pcb-mult, 1)
+    ),
+    0.8
+  );
+  filter: blur(calc(var(--ap-finish-blur, 0.7px) * (0.45 + var(--ap-plastic-opacity, 0.45) * 0.85)));
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Molded injection parting seam + subtle internal reinforcement ribs */
+[data-retrodeck-theme='atomic-plastic'] .wc-window::before,
+.wc-theme--atomic-plastic .wc-window::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 22px,
+      rgba(255, 255, 255, 0.025) 22px 23px
+    );
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Frosted Finishes Add Soft Grain + Matte Light Diffusion */
+[data-retrodeck-theme='atomic-plastic'][data-atomic-finish='frosted'] .wc-window::before,
+.wc-theme--atomic-plastic[data-atomic-finish='frosted'] .wc-window::before {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.08), transparent 60%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.03) 0 2px,
+      rgba(0, 0, 0, 0.025) 2px 4px
+    );
+}
+
+/* Hollow Molded Corner Screw Posts on Window (Positioned Clear of EQ Labels) */
+[data-retrodeck-theme='atomic-plastic'] .wc-window__screws,
+.wc-theme--atomic-plastic .wc-window__screws {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-window__screw,
+.wc-theme--atomic-plastic .wc-window__screw {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 48% 48%,
+    #121814 0 1.4px,
+    #c9a14a 1.6px 2.7px,
+    rgba(255, 255, 255, 0.24) 3px 4.5px,
+    transparent 4.8px
+  );
+  opacity: calc(0.28 + 0.72 * var(--ap-finish-pcb-mult, 1));
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-window__screw--tl,
+.wc-theme--atomic-plastic .wc-window__screw--tl {
+  top: 4px;
+  left: 4px;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-window__screw--tr,
+.wc-theme--atomic-plastic .wc-window__screw--tr {
+  top: 4px;
+  right: 4px;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-window__screw--bl,
+.wc-theme--atomic-plastic .wc-window__screw--bl {
+  bottom: 3px;
+  left: 4px;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-window__screw--br,
+.wc-theme--atomic-plastic .wc-window__screw--br {
+  bottom: 3px;
+  right: 4px;
+}
+
+/* Disable inherited Chrome engraved white-drop text-shadow anywhere inside Atomic Windows */
+[data-retrodeck-theme='atomic-plastic'] .wc-window__body,
+.wc-theme--atomic-plastic .wc-window__body {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  padding: 9px 11px 11px;
+  gap: 8px;
+  text-shadow: none;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-window--tabbed .wc-window__body,
+.wc-theme--atomic-plastic .wc-window--tabbed .wc-window__body {
+  box-shadow: none;
+}
+
+/* Raised Translucent Header Bar */
+[data-retrodeck-theme='atomic-plastic'] .wc-titlebar,
+[data-retrodeck-theme='atomic-plastic'] .wc-titlebar--navy,
+[data-retrodeck-theme='atomic-plastic'] .wc-titlebar--tabbed,
+.wc-theme--atomic-plastic .wc-titlebar,
+.wc-theme--atomic-plastic .wc-titlebar--navy,
+.wc-theme--atomic-plastic .wc-titlebar--tabbed {
+  position: relative;
+  z-index: 2;
+  height: 25px;
+  padding: 0 10px;
+  border-radius: 10px 10px 4px 4px;
+  background:
+    radial-gradient(ellipse 80% 55% at 28% 8%, rgba(255, 255, 255, 0.18) 0%, transparent 65%),
+    linear-gradient(
+      180deg,
+      var(--ap-raised-color) 0%,
+      var(--ap-shell-color) 58%,
+      var(--ap-recessed-color) 100%
+    );
+  border-bottom: 1.5px solid color-mix(in srgb, var(--ap-pcb-color) 85%, #020804);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-titlebar__rails,
+.wc-theme--atomic-plastic .wc-titlebar__rails {
+  height: 3px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.48);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-titlebar__title,
+.wc-theme--atomic-plastic .wc-titlebar__title {
+  font-family: var(--wc-font-sans);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: var(--ap-shell-ink, #f4fff6);
+  text-shadow: 0 1px 2px rgba(2, 10, 4, 0.45);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Recessed Circular Window Buttons */
+[data-retrodeck-theme='atomic-plastic'] .wc-titlebar__btn,
+.wc-theme--atomic-plastic .wc-titlebar__btn {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 38% 32%, #3b4147 0%, var(--ap-rubber-color) 72%, #15181b 100%);
+  border: 1px solid #0b0e10;
+  color: #eefef2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 1.5px rgba(4, 14, 8, 0.65);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-titlebar__btn:active,
+.wc-theme--atomic-plastic .wc-titlebar__btn:active {
+  background: radial-gradient(circle at 38% 32%, #3b4147 0%, var(--ap-rubber-color) 72%, #15181b 100%);
+  border-color: var(--ap-accent-color);
+  color: #eefef2;
+  filter: none;
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.85),
+    0 0 0 1.5px rgba(4, 14, 8, 0.72),
+    0 0 8px color-mix(in srgb, var(--ap-accent-color) 65%, transparent);
+}
+
+/* Tabbed Windows */
+[data-retrodeck-theme='atomic-plastic'] .wc-tabbar,
+.wc-theme--atomic-plastic .wc-tabbar {
+  position: relative;
+  z-index: 2;
+  height: 25px;
+  padding: 4px 10px 0;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, var(--ap-shell-color) 0%, var(--ap-recessed-color) 100%);
+  border-bottom: 1px solid var(--ap-pcb-color);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-tabbar__tab,
+.wc-theme--atomic-plastic .wc-tabbar__tab {
+  height: 19px;
+  padding: 0 12px;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, var(--ap-raised-color) 0%, var(--ap-shell-color) 100%);
+  border: 1px solid color-mix(in srgb, var(--ap-accent-color) 40%, var(--ap-pcb-color));
+  border-bottom: none;
+  filter: none;
+  clip-path: none;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-tabbar__tab-shape,
+[data-retrodeck-theme='atomic-plastic'] .wc-tabbar__tab-shape::before,
+[data-retrodeck-theme='atomic-plastic'] .wc-tabbar__tab-shape::after,
+.wc-theme--atomic-plastic .wc-tabbar__tab-shape,
+.wc-theme--atomic-plastic .wc-tabbar__tab-shape::before,
+.wc-theme--atomic-plastic .wc-tabbar__tab-shape::after {
+  display: none;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-tabbar__tab-label,
+.wc-theme--atomic-plastic .wc-tabbar__tab-label {
+  font-family: var(--wc-font-sans);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ap-shell-ink, #f4fff6);
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-tabbar__line,
+.wc-theme--atomic-plastic .wc-tabbar__line {
+  background: rgba(255, 255, 255, 0.14);
+  height: 2px;
+  border-radius: 999px;
+}
+
+/* Recessed Cards & Alerts (Translucent Frosted Over 13% Tiered PCB!) */
+[data-retrodeck-theme='atomic-plastic'] .wc-recess,
+[data-retrodeck-theme='atomic-plastic'] .wc-card--recess,
+[data-retrodeck-theme='atomic-plastic'] .wc-alert,
+.wc-theme--atomic-plastic .wc-recess,
+.wc-theme--atomic-plastic .wc-card--recess,
+.wc-theme--atomic-plastic .wc-alert {
+  --ap-surface-pcb-opacity: 0.26;
+  position: relative;
+  isolation: isolate;
+  border-radius: 10px;
+  background-color: color-mix(
+    in srgb,
+    var(--ap-pcb-color) clamp(44%, calc(var(--ap-plastic-opacity, 0.45) * 100% * var(--ap-finish-shell-mult, 1)), 96%),
+    #040d07
+  );
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ap-recessed-color) var(--ap-resin-recess-pct), transparent) 0%,
+    color-mix(in srgb, var(--ap-pcb-color) 82%, transparent) 100%
+  );
+  border: 1.5px solid color-mix(in srgb, var(--ap-raised-color) 46%, rgba(255, 255, 255, 0.24));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 2px 5px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #f1fff5;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-recess::before,
+[data-retrodeck-theme='atomic-plastic'] .wc-card--recess::before,
+[data-retrodeck-theme='atomic-plastic'] .wc-alert::before,
+.wc-theme--atomic-plastic .wc-recess::before,
+.wc-theme--atomic-plastic .wc-card--recess::before,
+.wc-theme--atomic-plastic .wc-alert::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--ap-circuit-image);
+  background-size: var(--ap-circuit-size, 260px 220px);
+  background-position: center;
+  opacity: clamp(
+    0,
+    calc(
+      (var(--ap-surface-pcb-opacity, 0.26) + (1 - var(--ap-plastic-opacity, 0.45)) * 0.26) *
+        var(--ap-circuit-opacity, 0.85) * var(--ap-finish-pcb-mult, 1)
+    ),
+    0.76
+  );
+  filter: blur(calc(var(--ap-finish-blur, 0.7px) * (0.45 + var(--ap-plastic-opacity, 0.45) * 0.85)));
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-recess > *,
+[data-retrodeck-theme='atomic-plastic'] .wc-alert > *,
+.wc-theme--atomic-plastic .wc-recess > *,
+.wc-theme--atomic-plastic .wc-alert > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Crisp Scrim + Readability Over Detailed Circuitry */
+[data-retrodeck-theme='atomic-plastic'] .wc-card__header,
+.wc-theme--atomic-plastic .wc-card__header {
+  position: relative;
+  z-index: 2;
+  padding: 5px 7px;
+  border-radius: 7px;
+  background: rgba(4, 12, 7, 0.36);
+  backdrop-filter: blur(1.5px);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-card__content,
+[data-retrodeck-theme='atomic-plastic'] .wc-card__footer,
+.wc-theme--atomic-plastic .wc-card__content,
+.wc-theme--atomic-plastic .wc-card__footer {
+  position: relative;
+  z-index: 2;
+  padding: 5px 7px;
+  border-radius: 7px;
+  background: rgba(4, 12, 7, 0.32);
+  backdrop-filter: blur(1.5px);
+  color: #eefef3;
+  text-shadow: 0 1px 2px rgba(2, 10, 4, 0.96), 0 0 8px rgba(2, 10, 4, 0.88);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-card__title,
+[data-retrodeck-theme='atomic-plastic'] .wc-alert__title,
+[data-retrodeck-theme='atomic-plastic'] .wc-heading,
+[data-retrodeck-theme='atomic-plastic'] .wc-dialog__title,
+[data-retrodeck-theme='atomic-plastic'] .wc-dialog__desc,
+[data-retrodeck-theme='atomic-plastic'] .wc-label,
+[data-retrodeck-theme='atomic-plastic'] .wc-checkbox-wrap,
+[data-retrodeck-theme='atomic-plastic'] .wc-radio-wrap,
+[data-retrodeck-theme='atomic-plastic'] .wc-switch-wrap,
+[data-retrodeck-theme='atomic-plastic'] .wc-card__description,
+[data-retrodeck-theme='atomic-plastic'] .wc-alert__desc,
+[data-retrodeck-theme='atomic-plastic'] .wc-text,
+.wc-theme--atomic-plastic .wc-card__title,
+.wc-theme--atomic-plastic .wc-alert__title,
+.wc-theme--atomic-plastic .wc-heading,
+.wc-theme--atomic-plastic .wc-dialog__title,
+.wc-theme--atomic-plastic .wc-dialog__desc,
+.wc-theme--atomic-plastic .wc-label,
+.wc-theme--atomic-plastic .wc-checkbox-wrap,
+.wc-theme--atomic-plastic .wc-radio-wrap,
+.wc-theme--atomic-plastic .wc-switch-wrap,
+.wc-theme--atomic-plastic .wc-card__description,
+.wc-theme--atomic-plastic .wc-alert__desc,
+.wc-theme--atomic-plastic .wc-text {
+  font-family: var(--wc-font-sans);
+  color: #f2fff6;
+  text-shadow: 0 1px 2px rgba(2, 10, 4, 0.86);
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-card__description,
+[data-retrodeck-theme='atomic-plastic'] .wc-alert__desc,
+[data-retrodeck-theme='atomic-plastic'] .wc-dialog__desc,
+[data-retrodeck-theme='atomic-plastic'] .wc-text--muted,
+.wc-theme--atomic-plastic .wc-card__description,
+.wc-theme--atomic-plastic .wc-alert__desc,
+.wc-theme--atomic-plastic .wc-dialog__desc,
+.wc-theme--atomic-plastic .wc-text--muted {
+  color: #cfead7;
+  text-shadow: 0 1px 2px rgba(2, 10, 4, 0.72);
+}
+
+/* ==========================================================================
+   2. Molded Curved Plastic Tabs (Replacing Sharp Metal Folder Tabs)
+   ========================================================================== */
+[data-retrodeck-theme='atomic-plastic'] .wc-tabs__list,
+.wc-theme--atomic-plastic .wc-tabs__list {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 5px 7px 0;
+  border-radius: 10px 10px 0 0;
+  background: var(--ap-lcd-bg);
+  border: 1.5px solid color-mix(in srgb, var(--ap-shell-color) 42%, var(--ap-pcb-color));
+  border-bottom: none;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-tabs__trigger,
+.wc-theme--atomic-plastic .wc-tabs__trigger {
+  height: 24px;
+  padding: 0 13px;
+  border-radius: 9px 9px 0 0;
+  background: var(--ap-rubber-color);
+  border: 1.5px solid color-mix(in srgb, var(--ap-shell-color) 32%, #09120c);
+  border-bottom: none;
+  font-family: var(--wc-font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #c5e3cd;
+  text-shadow: none;
+  filter: none;
+  clip-path: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-tabs__shape,
+[data-retrodeck-theme='atomic-plastic'] .wc-tabs__shape::before,
+[data-retrodeck-theme='atomic-plastic'] .wc-tabs__shape::after,
+.wc-theme--atomic-plastic .wc-tabs__shape,
+.wc-theme--atomic-plastic .wc-tabs__shape::before,
+.wc-theme--atomic-plastic .wc-tabs__shape::after {
+  display: none;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-tabs__trigger:hover:not(.wc-tabs__trigger--active),
+.wc-theme--atomic-plastic .wc-tabs__trigger:hover:not(.wc-tabs__trigger--active) {
+  background: color-mix(in srgb, var(--ap-raised-color) 35%, var(--ap-rubber-color));
+  color: #f4fff6;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-tabs__trigger--active,
+.wc-theme--atomic-plastic .wc-tabs__trigger--active {
+  top: 1px;
+  height: 26px;
+  background: linear-gradient(180deg, var(--ap-raised-color) 0%, var(--ap-shell-color) 55%, var(--ap-recessed-color) 100%);
+  border-color: color-mix(in srgb, var(--ap-accent-color) 55%, var(--ap-pcb-color));
+  color: var(--ap-shell-ink, #ffffff);
+  text-shadow: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 -2px 8px color-mix(in srgb, var(--ap-accent-color) 28%, transparent);
+}
+
+/* Control Panels & Behind Form Controls: Low Calibrated PCB Visibility Over Tinted Backdrop */
+[data-retrodeck-theme='atomic-plastic'] .wc-tabs__content,
+.wc-theme--atomic-plastic .wc-tabs__content {
+  --ap-surface-pcb-opacity: 0.14;
+  position: relative;
+  isolation: isolate;
+  border-radius: 0 10px 10px 10px;
+  padding: 11px;
+  background-color: color-mix(
+    in srgb,
+    var(--ap-pcb-color) clamp(52%, calc(var(--ap-plastic-opacity, 0.45) * 108% * var(--ap-finish-shell-mult, 1)), 96%),
+    #030a06
+  );
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ap-recessed-color) 56%, transparent) 0%,
+    color-mix(in srgb, var(--ap-lcd-bg) 74%, transparent) 100%
+  );
+  border: 1.5px solid color-mix(in srgb, var(--ap-raised-color) 48%, rgba(255, 255, 255, 0.2));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.6);
+  color: #f2fff6;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-tabs__content::before,
+.wc-theme--atomic-plastic .wc-tabs__content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--ap-circuit-image);
+  background-size: var(--ap-circuit-size, 260px 220px);
+  background-position: center;
+  opacity: clamp(
+    0,
+    calc(
+      (var(--ap-surface-pcb-opacity, 0.14) + (1 - var(--ap-plastic-opacity, 0.45)) * 0.2) *
+        var(--ap-circuit-opacity, 0.85) * var(--ap-finish-pcb-mult, 1)
+    ),
+    0.58
+  );
+  filter: blur(calc(var(--ap-finish-blur, 0.7px) * (0.45 + var(--ap-plastic-opacity, 0.45) * 0.95)));
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-tabs__content > *,
+.wc-theme--atomic-plastic .wc-tabs__content > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   3. Control Variety: Rubber Buttons vs Translucent Toggles vs Recessed Rounds
+   ========================================================================== */
+
+/* TYPE A — Matte Silicone Rubber Standard Buttons (#25292D) */
+[data-retrodeck-theme='atomic-plastic'] .wc-btn,
+[data-retrodeck-theme='atomic-plastic'] .wc-select-trigger,
+[data-retrodeck-theme='atomic-plastic'] .wc-toolbar__btn,
+[data-retrodeck-theme='atomic-plastic'] .wc-menubar__trigger,
+.wc-theme--atomic-plastic .wc-btn,
+.wc-theme--atomic-plastic .wc-select-trigger,
+.wc-theme--atomic-plastic .wc-toolbar__btn,
+.wc-theme--atomic-plastic .wc-menubar__trigger {
+  position: relative;
+  border-radius: 7px;
+  padding: 0 10px;
+  min-height: 22px;
+  border: 1.5px solid #0d1012;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.11), transparent 55%),
+    linear-gradient(180deg, #353b40 0%, var(--ap-rubber-color) 58%, #181b1e 100%);
+  font-family: var(--wc-font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  text-transform: none;
+  color: #f3fff6;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.68),
+    0 0 0 2px rgba(4, 12, 7, 0.72),
+    0 2px 3px rgba(0, 0, 0, 0.55);
+  transition: transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 120ms ease;
+}
+
+/* TYPE B — Recessed Circular / Utility Buttons (Playlist + / - / List / Misc / Folder) */
+[data-retrodeck-theme='atomic-plastic'] .wc-btn--round,
+[data-retrodeck-theme='atomic-plastic'] .wc-btn--round-sm,
+[data-retrodeck-theme='atomic-plastic'] .wc-btn--square,
+.wc-theme--atomic-plastic .wc-btn--round,
+.wc-theme--atomic-plastic .wc-btn--round-sm,
+.wc-theme--atomic-plastic .wc-btn--square {
+  padding: 0;
+  min-height: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #3d4349 0%, var(--ap-rubber-color) 70%, #16191c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 2px color-mix(in srgb, var(--ap-pcb-color) 85%, #000),
+    0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-btn--round,
+.wc-theme--atomic-plastic .wc-btn--round {
+  width: 22px;
+  height: 22px;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-btn--round-sm,
+.wc-theme--atomic-plastic .wc-btn--round-sm {
+  width: 18px;
+  height: 18px;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-btn--square,
+.wc-theme--atomic-plastic .wc-btn--square {
+  width: 22px;
+  height: 19px;
+  border-radius: 5px;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-btn.wc-btn--size-sm,
+.wc-theme--atomic-plastic .wc-btn.wc-btn--size-sm {
+  min-height: 18px;
+  height: 18px;
+  padding: 0 7px;
+  font-size: 9.5px;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-btn.wc-btn--size-lg,
+.wc-theme--atomic-plastic .wc-btn.wc-btn--size-lg {
+  min-height: 26px;
+  height: 26px;
+  padding: 0 13px;
+  font-size: 11px;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-btn.wc-btn--size-icon,
+.wc-theme--atomic-plastic .wc-btn.wc-btn--size-icon {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-btn.wc-btn--destructive,
+.wc-theme--atomic-plastic .wc-btn.wc-btn--destructive {
+  border-color: #d64550;
+  color: #ffb8bf;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 180, 188, 0.2),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.72),
+    0 0 0 2px rgba(4, 12, 7, 0.72),
+    0 0 8px rgba(214, 69, 80, 0.35);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-alert.wc-alert--destructive,
+.wc-theme--atomic-plastic .wc-alert.wc-alert--destructive {
+  border-color: #e0525d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 190, 196, 0.18),
+    inset 0 2px 5px rgba(0, 0, 0, 0.65),
+    0 0 10px rgba(224, 82, 93, 0.24);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-alert.wc-alert--destructive .wc-alert__title,
+.wc-theme--atomic-plastic .wc-alert.wc-alert--destructive .wc-alert__title {
+  color: #ff9aa3;
+}
+
+/* TYPE C — Illuminated Translucent Colored Plastic Toggles (PillToggle / Toggle / ToggleGroup) */
+[data-retrodeck-theme='atomic-plastic'] .wc-pill,
+.wc-theme--atomic-plastic .wc-pill {
+  position: relative;
+  border-radius: 999px;
+  padding: 0 10px;
+  min-height: 20px;
+  border: 1.5px solid #0d1012;
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.1), transparent 55%),
+    linear-gradient(180deg, #353b40 0%, var(--ap-rubber-color) 60%, #171a1d 100%);
+  font-family: var(--wc-font-sans);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #e6f7eb;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.68),
+    0 0 0 1.5px rgba(4, 12, 7, 0.68),
+    0 2px 3px rgba(0, 0, 0, 0.5);
+  transition: transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 120ms ease;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-btn:hover:not(:disabled),
+[data-retrodeck-theme='atomic-plastic'] .wc-menubar__trigger:hover,
+[data-retrodeck-theme='atomic-plastic'] .wc-pill:hover:not(:disabled),
+.wc-theme--atomic-plastic .wc-btn:hover:not(:disabled),
+.wc-theme--atomic-plastic .wc-menubar__trigger:hover,
+.wc-theme--atomic-plastic .wc-pill:hover:not(:disabled) {
+  filter: none;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-menubar__trigger:hover,
+.wc-theme--atomic-plastic .wc-menubar__trigger:hover {
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.11), transparent 55%),
+    linear-gradient(180deg, #353b40 0%, var(--ap-rubber-color) 58%, #181b1e 100%);
+  border-color: color-mix(in srgb, var(--ap-shell-color) 52%, #0d1012);
+  color: #f3fff6;
+}
+
+/* Pure Physical Up/Down Rubber Press + Selected Glow Border Illumination */
+[data-retrodeck-theme='atomic-plastic'] .wc-btn:active:not(:disabled),
+[data-retrodeck-theme='atomic-plastic'] .wc-select-trigger:active:not(:disabled),
+[data-retrodeck-theme='atomic-plastic'] .wc-toolbar__btn:active:not(:disabled),
+[data-retrodeck-theme='atomic-plastic'] .wc-menubar__trigger:active:not(:disabled),
+.wc-theme--atomic-plastic .wc-btn:active:not(:disabled),
+.wc-theme--atomic-plastic .wc-select-trigger:active:not(:disabled),
+.wc-theme--atomic-plastic .wc-toolbar__btn:active:not(:disabled),
+.wc-theme--atomic-plastic .wc-menubar__trigger:active:not(:disabled) {
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.11), transparent 55%),
+    linear-gradient(180deg, #353b40 0%, var(--ap-rubber-color) 58%, #181b1e 100%);
+  border-color: var(--ap-accent-color);
+  color: #f3fff6;
+  filter: none;
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.85),
+    0 0 0 2px rgba(4, 12, 7, 0.78),
+    0 0 10px color-mix(in srgb, var(--ap-accent-color) 62%, transparent);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-btn--round:active:not(:disabled),
+[data-retrodeck-theme='atomic-plastic'] .wc-btn--round-sm:active:not(:disabled),
+[data-retrodeck-theme='atomic-plastic'] .wc-btn--square:active:not(:disabled),
+.wc-theme--atomic-plastic .wc-btn--round:active:not(:disabled),
+.wc-theme--atomic-plastic .wc-btn--round-sm:active:not(:disabled),
+.wc-theme--atomic-plastic .wc-btn--square:active:not(:disabled) {
+  background: radial-gradient(circle at 38% 32%, #3d4349 0%, var(--ap-rubber-color) 70%, #16191c 100%);
+  border-color: var(--ap-accent-color);
+  color: #f3fff6;
+  filter: none;
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.85),
+    0 0 0 2px color-mix(in srgb, var(--ap-pcb-color) 85%, #000),
+    0 0 9px color-mix(in srgb, var(--ap-accent-color) 64%, transparent);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-pill:active:not(:disabled),
+.wc-theme--atomic-plastic .wc-pill:active:not(:disabled) {
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.1), transparent 55%),
+    linear-gradient(180deg, #353b40 0%, var(--ap-rubber-color) 60%, #171a1d 100%);
+  border-color: var(--ap-accent-color);
+  color: #e6f7eb;
+  filter: none;
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.82),
+    0 0 0 1px rgba(4, 12, 7, 0.75),
+    0 0 10px color-mix(in srgb, var(--ap-accent-color) 62%, transparent);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-pill--active:active:not(:disabled),
+[data-retrodeck-theme='atomic-plastic'] .wc-pill--has-led.wc-pill--active:active:not(:disabled),
+[data-retrodeck-theme='atomic-plastic'] .wc-btn--pressed:active:not(:disabled),
+.wc-theme--atomic-plastic .wc-pill--active:active:not(:disabled),
+.wc-theme--atomic-plastic .wc-pill--has-led.wc-pill--active:active:not(:disabled),
+.wc-theme--atomic-plastic .wc-btn--pressed:active:not(:disabled) {
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.1), transparent 55%),
+    linear-gradient(180deg, #30363b 0%, var(--ap-rubber-color) 62%, #15181b 100%);
+  border-color: var(--ap-accent-color);
+  color: #f4fff6;
+  filter: none;
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.86),
+    0 0 14px color-mix(in srgb, var(--ap-accent-color) 76%, transparent);
+}
+
+/* Real 1990s Rubber ON State — Matte Silicone Body Stays Dark; Pinpoint LED Window + Rim Glow Lights Up */
+[data-retrodeck-theme='atomic-plastic'] .wc-btn--pressed,
+[data-retrodeck-theme='atomic-plastic'] .wc-pill--active,
+[data-retrodeck-theme='atomic-plastic'] .wc-toolbar__btn--active,
+[data-retrodeck-theme='atomic-plastic'] .wc-select-trigger[aria-expanded='true'],
+[data-retrodeck-theme='atomic-plastic'] .wc-trigger--open .wc-btn,
+[data-retrodeck-theme='atomic-plastic'] .wc-trigger--open .wc-pill,
+[data-retrodeck-theme='atomic-plastic'] .wc-menubar__trigger[aria-expanded='true'],
+.wc-theme--atomic-plastic .wc-btn--pressed,
+.wc-theme--atomic-plastic .wc-pill--active,
+.wc-theme--atomic-plastic .wc-toolbar__btn--active,
+.wc-theme--atomic-plastic .wc-select-trigger[aria-expanded='true'],
+.wc-theme--atomic-plastic .wc-trigger--open .wc-btn,
+.wc-theme--atomic-plastic .wc-trigger--open .wc-pill,
+.wc-theme--atomic-plastic .wc-menubar__trigger[aria-expanded='true'] {
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.1), transparent 55%),
+    linear-gradient(180deg, #30363b 0%, var(--ap-rubber-color) 62%, #15181b 100%);
+  border-color: color-mix(in srgb, var(--ap-accent-color) 82%, #12171a);
+  color: #f4fff6;
+  text-shadow: none;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.8),
+    0 0 0 1.5px rgba(4, 12, 7, 0.82),
+    0 0 9px color-mix(in srgb, var(--ap-accent-color) 42%, transparent);
+}
+
+/* Physical Unlit Pinpoint LED Diode Permanently Mounted on Toggle Buttons (Stay Visible When OFF!) */
+[data-retrodeck-theme='atomic-plastic'] .wc-btn[aria-pressed]:not(.wc-btn--round):not(.wc-btn--round-sm):not(.wc-btn--square):not(.wc-input__toggle-btn),
+[data-retrodeck-theme='atomic-plastic'] .wc-pill:not([data-has-led='true']):not(.wc-pill--round),
+[data-retrodeck-theme='atomic-plastic'] .wc-toolbar__btn[aria-pressed],
+.wc-theme--atomic-plastic .wc-btn[aria-pressed]:not(.wc-btn--round):not(.wc-btn--round-sm):not(.wc-btn--square):not(.wc-input__toggle-btn),
+.wc-theme--atomic-plastic .wc-pill:not([data-has-led='true']):not(.wc-pill--round),
+.wc-theme--atomic-plastic .wc-toolbar__btn[aria-pressed] {
+  gap: 5px;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-btn[aria-pressed]:not(.wc-btn--round):not(.wc-btn--round-sm):not(.wc-btn--square):not(.wc-input__toggle-btn)::before,
+[data-retrodeck-theme='atomic-plastic'] .wc-pill:not([data-has-led='true']):not(.wc-pill--round)::before,
+[data-retrodeck-theme='atomic-plastic'] .wc-toolbar__btn[aria-pressed]::before,
+.wc-theme--atomic-plastic .wc-btn[aria-pressed]:not(.wc-btn--round):not(.wc-btn--round-sm):not(.wc-btn--square):not(.wc-input__toggle-btn)::before,
+.wc-theme--atomic-plastic .wc-pill:not([data-has-led='true']):not(.wc-pill--round)::before,
+.wc-theme--atomic-plastic .wc-toolbar__btn[aria-pressed]::before {
+  content: '';
+  display: inline-block;
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #4b5458 0%, #1d2326 65%, #0c1012 100%);
+  border: 0.75px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  transition: background 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+/* Lit State: Same Stationary Pinpoint LED Jewel Lights Up in Active Glow Color */
+[data-retrodeck-theme='atomic-plastic'] .wc-btn--pressed:not(.wc-btn--round):not(.wc-btn--round-sm):not(.wc-btn--square):not(.wc-input__toggle-btn)::before,
+[data-retrodeck-theme='atomic-plastic'] .wc-pill--active:not([data-has-led='true']):not(.wc-pill--round)::before,
+[data-retrodeck-theme='atomic-plastic'] .wc-toolbar__btn--active::before,
+.wc-theme--atomic-plastic .wc-btn--pressed:not(.wc-btn--round):not(.wc-btn--round-sm):not(.wc-btn--square):not(.wc-input__toggle-btn)::before,
+.wc-theme--atomic-plastic .wc-pill--active:not([data-has-led='true']):not(.wc-pill--round)::before,
+.wc-theme--atomic-plastic .wc-toolbar__btn--active::before {
+  background: radial-gradient(circle at 35% 32%, #ffffff 0%, var(--ap-accent-color) 55%, var(--ap-shell-color) 100%);
+  border-color: var(--ap-accent-color);
+  box-shadow: 0 0 6px var(--ap-accent-color);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-btn--ghost,
+.wc-theme--atomic-plastic .wc-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-btn.wc-btn--secondary,
+.wc-theme--atomic-plastic .wc-btn.wc-btn--secondary {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ap-raised-color) 78%, rgba(255, 255, 255, 0.14)) 0%,
+    color-mix(in srgb, var(--ap-shell-color) 80%, #09120c) 62%,
+    var(--ap-recessed-color) 100%
+  );
+  border-color: color-mix(in srgb, var(--ap-raised-color) 62%, #07100a);
+  color: var(--ap-shell-ink, #f3fff6);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-btn.wc-btn--outline,
+.wc-theme--atomic-plastic .wc-btn.wc-btn--outline {
+  background: rgba(4, 12, 7, 0.28);
+  border-color: color-mix(in srgb, var(--ap-accent-color) 52%, rgba(255, 255, 255, 0.3));
+  color: #f3fff6;
+  box-shadow: none;
+}
+
+/* Badges */
+[data-retrodeck-theme='atomic-plastic'] .wc-badge,
+.wc-theme--atomic-plastic .wc-badge {
+  border-radius: 999px;
+  font-family: var(--wc-font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  background: var(--ap-lcd-bg);
+  border: 1px solid color-mix(in srgb, var(--ap-shell-color) 52%, rgba(255, 255, 255, 0.16));
+  color: #eefef2;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-badge--accent,
+.wc-theme--atomic-plastic .wc-badge--accent {
+  background: var(--ap-accent-color);
+  border-color: color-mix(in srgb, var(--ap-accent-color) 75%, #000000);
+  color: var(--ap-accent-ink, #07140c);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-badge--outline,
+.wc-theme--atomic-plastic .wc-badge--outline {
+  background: transparent;
+  color: var(--ap-display-color, #e6fff0);
+  border-color: color-mix(in srgb, var(--ap-display-color, #e6fff0) 68%, transparent);
+}
+
+/* ==========================================================================
+   4. NavigationMenu (Replacing Remaining Chrome Deck / Modules / API Bar)
+   ========================================================================== */
+[data-retrodeck-theme='atomic-plastic'] .wc-navmenu,
+[data-retrodeck-theme='atomic-plastic'] .wc-menubar,
+[data-retrodeck-theme='atomic-plastic'] .wc-toolbar,
+[data-retrodeck-theme='atomic-plastic'] .wc-togglegroup,
+.wc-theme--atomic-plastic .wc-navmenu,
+.wc-theme--atomic-plastic .wc-menubar,
+.wc-theme--atomic-plastic .wc-toolbar,
+.wc-theme--atomic-plastic .wc-togglegroup {
+  border-radius: 999px;
+  padding: 3px 5px;
+  background: var(--ap-lcd-bg);
+  border: 1.5px solid color-mix(in srgb, var(--ap-shell-color) 42%, var(--ap-pcb-color));
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-navmenu__trigger,
+[data-retrodeck-theme='atomic-plastic'] .wc-navmenu__link,
+.wc-theme--atomic-plastic .wc-navmenu__trigger,
+.wc-theme--atomic-plastic .wc-navmenu__link {
+  border-radius: 999px;
+  height: 22px;
+  padding: 0 11px;
+  font-family: var(--wc-font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #d6f3dd;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-navmenu__trigger:hover,
+[data-retrodeck-theme='atomic-plastic'] .wc-navmenu__link:hover,
+.wc-theme--atomic-plastic .wc-navmenu__trigger:hover,
+.wc-theme--atomic-plastic .wc-navmenu__link:hover {
+  background: color-mix(in srgb, var(--ap-raised-color) 42%, var(--ap-rubber-color));
+  border-color: color-mix(in srgb, var(--ap-shell-color) 52%, transparent);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-navmenu__trigger:active,
+[data-retrodeck-theme='atomic-plastic'] .wc-navmenu__link:active,
+.wc-theme--atomic-plastic .wc-navmenu__trigger:active,
+.wc-theme--atomic-plastic .wc-navmenu__link:active {
+  background: color-mix(in srgb, var(--ap-raised-color) 42%, var(--ap-rubber-color));
+  border-color: var(--ap-accent-color);
+  filter: none;
+  transform: translateY(1.5px);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ap-accent-color) 58%, transparent);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-navmenu__trigger[aria-expanded='true'],
+[data-retrodeck-theme='atomic-plastic'] .wc-navmenu__link--active,
+[data-retrodeck-theme='atomic-plastic'] .wc-navmenu__trigger[aria-expanded='true']:active,
+[data-retrodeck-theme='atomic-plastic'] .wc-navmenu__link--active:active,
+.wc-theme--atomic-plastic .wc-navmenu__trigger[aria-expanded='true'],
+.wc-theme--atomic-plastic .wc-navmenu__link--active,
+.wc-theme--atomic-plastic .wc-navmenu__trigger[aria-expanded='true']:active,
+.wc-theme--atomic-plastic .wc-navmenu__link--active:active {
+  background: linear-gradient(180deg, var(--ap-raised-color) 0%, var(--ap-shell-color) 100%);
+  border-color: var(--ap-accent-color);
+  color: #ffffff;
+  text-shadow: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 10px color-mix(in srgb, var(--ap-accent-color) 42%, transparent);
+}
+
+/* ==========================================================================
+   5. Ribbed Plastic Sliders (Including EQ Fader Wells), Rocker Switch & JogDial
+   ========================================================================== */
+[data-retrodeck-theme='atomic-plastic'] .wc-hslider__track,
+[data-retrodeck-theme='atomic-plastic'] .wc-rslider__track,
+.wc-theme--atomic-plastic .wc-hslider__track,
+.wc-theme--atomic-plastic .wc-rslider__track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ap-lcd-bg);
+  border: 1.5px solid color-mix(in srgb, var(--ap-shell-color) 38%, var(--ap-pcb-color));
+  box-shadow: inset 1.5px 1.5px 4px rgba(0, 0, 0, 0.88);
+}
+
+/* Equalizer & CPU/NET Vertical Slider Housings (Dark Recessed Plastic Wells, Zero Chrome!) */
+[data-retrodeck-theme='atomic-plastic'] .wc-vslider__body,
+.wc-theme--atomic-plastic .wc-vslider__body {
+  width: 17px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, var(--ap-panel-recess) 0%, var(--ap-lcd-bg) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--ap-shell-color) 44%, var(--ap-pcb-color));
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.82),
+    0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-vslider__groove,
+.wc-theme--atomic-plastic .wc-vslider__groove {
+  width: 4px;
+  border-radius: 999px;
+  background: #040b06;
+  border: none;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-vslider__fill,
+.wc-theme--atomic-plastic .wc-vslider__fill {
+  background: linear-gradient(180deg, var(--ap-accent-color) 0%, var(--ap-shell-color) 100%);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-vslider__dotted,
+.wc-theme--atomic-plastic .wc-vslider__dotted {
+  background: repeating-linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--ap-accent-color) 38%, transparent) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-hslider__fill,
+[data-retrodeck-theme='atomic-plastic'] .wc-rslider__fill,
+[data-retrodeck-theme='atomic-plastic'] .wc-progress__indicator,
+.wc-theme--atomic-plastic .wc-hslider__fill,
+.wc-theme--atomic-plastic .wc-rslider__fill,
+.wc-theme--atomic-plastic .wc-progress__indicator {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ap-shell-color) 0%, var(--ap-accent-color) 100%);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ap-accent-color) 50%, transparent);
+}
+
+/* TYPE E — Ribbed Plastic Slider Thumbs */
+[data-retrodeck-theme='atomic-plastic'] .wc-hslider__thumb,
+[data-retrodeck-theme='atomic-plastic'] .wc-rslider__thumb,
+.wc-theme--atomic-plastic .wc-hslider__thumb,
+.wc-theme--atomic-plastic .wc-rslider__thumb {
+  width: 17px;
+  height: 12px;
+  border-radius: 4px;
+  border: 1.5px solid #0e1316;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.22) 0 1.5px,
+      rgba(0, 0, 0, 0.36) 1.5px 3.5px
+    ),
+    linear-gradient(180deg, var(--ap-raised-color) 0%, var(--ap-shell-color) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 2px 4px rgba(0, 0, 0, 0.72);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-hslider__thumb::after,
+[data-retrodeck-theme='atomic-plastic'] .wc-rslider__thumb::after,
+.wc-theme--atomic-plastic .wc-hslider__thumb::after,
+.wc-theme--atomic-plastic .wc-rslider__thumb::after {
+  display: none;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-vslider__thumb,
+.wc-theme--atomic-plastic .wc-vslider__thumb {
+  width: 14px;
+  height: 11px;
+  border-radius: 4px;
+  border: 1.5px solid #0d1215;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.24) 0 1.5px,
+      rgba(0, 0, 0, 0.38) 1.5px 3.5px
+    ),
+    linear-gradient(180deg, #43494e 0%, var(--ap-rubber-color) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 2px 3px rgba(0, 0, 0, 0.78);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-progress,
+.wc-theme--atomic-plastic .wc-progress {
+  border-radius: 999px;
+  height: 13px;
+  padding: 2px;
+  background: var(--ap-lcd-bg);
+  border: 1.5px solid color-mix(in srgb, var(--ap-shell-color) 42%, var(--ap-pcb-color));
+  box-shadow: inset 1.5px 1.5px 4px rgba(0, 0, 0, 0.85);
+}
+
+/* TYPE D — Chiseled Binary Rocker Switch */
+[data-retrodeck-theme='atomic-plastic'] .wc-switch,
+.wc-theme--atomic-plastic .wc-switch {
+  width: 42px;
+  height: 20px;
+  padding: 2px;
+  border-radius: 5px;
+  border: 1.5px solid #0b0f11;
+  background: var(--ap-lcd-bg);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.85),
+    0 0 0 2px color-mix(in srgb, var(--ap-shell-color) 42%, var(--ap-pcb-color));
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-switch__thumb,
+.wc-theme--atomic-plastic .wc-switch__thumb {
+  width: 23px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid #0a0d0f;
+  background: linear-gradient(90deg, #474d53 0%, var(--ap-rubber-color) 52%, #1a1d20 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    2px 0 4px rgba(0, 0, 0, 0.72);
+  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), background 120ms ease;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-switch--checked,
+.wc-theme--atomic-plastic .wc-switch--checked {
+  border-color: var(--ap-accent-color);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.85),
+    0 0 0 2px color-mix(in srgb, var(--ap-shell-color) 58%, var(--ap-pcb-color)),
+    0 0 12px color-mix(in srgb, var(--ap-accent-color) 50%, transparent);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-switch--checked .wc-switch__thumb,
+.wc-theme--atomic-plastic .wc-switch--checked .wc-switch__thumb {
+  transform: translateX(13px);
+  background: linear-gradient(90deg, var(--ap-shell-color) 0%, var(--ap-accent-color) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    -2px 0 6px color-mix(in srgb, var(--ap-accent-color) 58%, transparent);
+}
+
+/* LEDs Illuminate Surrounding Translucent Plastic Sockets on Checkbox & Radio */
+[data-retrodeck-theme='atomic-plastic'] .wc-checkbox,
+[data-retrodeck-theme='atomic-plastic'] .wc-radio,
+.wc-theme--atomic-plastic .wc-checkbox,
+.wc-theme--atomic-plastic .wc-radio {
+  border: 1.5px solid #0e1417;
+  background: var(--ap-lcd-bg);
+  box-shadow:
+    inset 1px 1px 3px rgba(0, 0, 0, 0.85),
+    0 0 0 2px color-mix(in srgb, var(--ap-shell-color) 38%, transparent);
+  transition: box-shadow 140ms ease, background 140ms ease;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-checkbox--checked,
+[data-retrodeck-theme='atomic-plastic'] .wc-radio--checked,
+.wc-theme--atomic-plastic .wc-checkbox--checked,
+.wc-theme--atomic-plastic .wc-radio--checked {
+  background: linear-gradient(180deg, var(--ap-accent-color) 0%, var(--ap-shell-color) 100%);
+  border-color: var(--ap-accent-color);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 0 0 3px color-mix(in srgb, var(--ap-shell-color) 42%, transparent),
+    0 0 14px color-mix(in srgb, var(--ap-accent-color) 72%, transparent);
+}
+
+/* Fluted Translucent Plastic JogDial */
+[data-retrodeck-theme='atomic-plastic'] .wc-jog__well,
+.wc-theme--atomic-plastic .wc-jog__well {
+  background: radial-gradient(circle at 50% 50%, var(--ap-lcd-bg) 48%, var(--ap-recessed-color) 100%);
+  border: 2px solid color-mix(in srgb, var(--ap-shell-color) 52%, var(--ap-pcb-color));
+  box-shadow:
+    inset 0 3px 6px rgba(0, 0, 0, 0.85),
+    0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-jog__wheel,
+.wc-theme--atomic-plastic .wc-jog__wheel {
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.16) 0deg 8deg,
+      rgba(0, 0, 0, 0.24) 8deg 15deg
+    ),
+    radial-gradient(circle at 36% 28%, var(--ap-raised-color) 0%, var(--ap-recessed-color) 75%);
+  border: 1.5px solid color-mix(in srgb, var(--ap-accent-color) 45%, rgba(255, 255, 255, 0.28));
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.3),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.65),
+    0 3px 7px rgba(0, 0, 0, 0.72);
+  transition: transform 65ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-jog__dimple,
+.wc-theme--atomic-plastic .wc-jog__dimple {
+  background: radial-gradient(circle at 40% 35%, #4d5359, var(--ap-rubber-color));
+  border: 1px solid #090d0f;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-jog__label,
+.wc-theme--atomic-plastic .wc-jog__label {
+  font-family: var(--wc-font-sans);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #ebfff0;
+  text-shadow: none;
+}
+
+/* ==========================================================================
+   6. Recessed #091E13 Displays, EQ Curve, Scrollbars, LEDs & ListBox
+   ========================================================================== */
+[data-retrodeck-theme='atomic-plastic'] .wc-lcd,
+[data-retrodeck-theme='atomic-plastic'] .wc-eq-curve,
+.wc-theme--atomic-plastic .wc-lcd,
+.wc-theme--atomic-plastic .wc-eq-curve {
+  position: relative;
+  z-index: 2;
+  border-radius: 8px;
+  border: 2px solid color-mix(in srgb, var(--ap-shell-color) 42%, var(--ap-pcb-color));
+  background-color: var(--ap-lcd-bg);
+  background-image:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 13%, transparent) 0%, transparent 74%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, transparent 25%),
+    linear-gradient(180deg, var(--ap-lcd-bg) 0%, color-mix(in srgb, var(--ap-recessed-color) 48%, var(--ap-lcd-bg)) 56%, var(--ap-lcd-bg) 100%);
+  background-size: 100% 100%;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.88),
+    inset 0 0 12px color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 15%, transparent),
+    0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-eq-curve,
+.wc-theme--atomic-plastic .wc-eq-curve {
+  border-radius: 6px;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(180deg, var(--ap-lcd-bg) 0%, color-mix(in srgb, var(--ap-recessed-color) 55%, var(--ap-lcd-bg)) 100%);
+  background-size: 12px 5px, 12px 5px, 100% 100%;
+}
+
+/* Status LEDs match active shell illumination (#9DFF70) */
+[data-retrodeck-theme='atomic-plastic'] .wc-led,
+.wc-theme--atomic-plastic .wc-led {
+  border-color: color-mix(in srgb, var(--ap-shell-color) 42%, var(--ap-pcb-color));
+  background: radial-gradient(circle at 38% 35%, #556058 0%, var(--ap-rubber-color) 70%, #101512 100%);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.75);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-led--on,
+.wc-theme--atomic-plastic .wc-led--on {
+  border-color: var(--ap-accent-color);
+  background: radial-gradient(circle at 33% 30%, #ffffff 0%, var(--ap-accent-color) 48%, var(--ap-shell-color) 100%);
+  box-shadow:
+    0 0 6px 2px color-mix(in srgb, var(--ap-accent-color) 85%, transparent),
+    0 0 14px color-mix(in srgb, var(--ap-accent-color) 55%, transparent);
+}
+
+[data-retrodeck-theme='atomic-plastic'][data-atomic-poweron='true'] .wc-lcd,
+[data-retrodeck-theme='atomic-plastic'][data-atomic-poweron='true'] .ap-handheld__screen {
+  animation: ap-power-bloom 360ms ease-out;
+}
+
+/* Theme-Matched Tinted ListBox & Playlist Display */
+[data-retrodeck-theme='atomic-plastic'] .wc-listbox-shell,
+.wc-theme--atomic-plastic .wc-listbox-shell {
+  border-radius: 8px;
+  padding: 5px;
+  background: linear-gradient(180deg, var(--ap-lcd-bg) 0%, color-mix(in srgb, var(--ap-recessed-color) 65%, var(--ap-lcd-bg)) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--ap-shell-color) 42%, var(--ap-pcb-color));
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-listbox,
+.wc-theme--atomic-plastic .wc-listbox {
+  padding: 3px 4px;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-listbox__row,
+.wc-theme--atomic-plastic .wc-listbox__row {
+  border-radius: 5px;
+  padding: 2.5px 5px;
+  font-family: var(--wc-font-sans);
+  font-size: 10.5px;
+  color: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 52%, #e8fff0);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-listbox__row:hover,
+.wc-theme--atomic-plastic .wc-listbox__row:hover {
+  background: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 16%, transparent);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-listbox__row--active,
+.wc-theme--atomic-plastic .wc-listbox__row--active {
+  background: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 22%, var(--ap-recessed-color));
+  color: #ffffff;
+  box-shadow:
+    inset 2.5px 0 0 var(--ap-display-color, var(--ap-accent-color)),
+    inset 0 0 0 1px color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 44%, transparent);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.72);
+}
+
+/* Frosted Translucent Plastic Scrollbars */
+[data-retrodeck-theme='atomic-plastic'] .wc-scrollbar,
+.wc-theme--atomic-plastic .wc-scrollbar {
+  width: 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid color-mix(in srgb, var(--ap-shell-color) 38%, rgba(255, 255, 255, 0.14));
+  backdrop-filter: blur(4px);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-scrollbar__track,
+.wc-theme--atomic-plastic .wc-scrollbar__track {
+  background: transparent;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-scrollbar__step,
+.wc-theme--atomic-plastic .wc-scrollbar__step {
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3c4248 0%, var(--ap-rubber-color) 100%);
+  border: 1px solid #0e1316;
+  color: #eefef2;
+  box-shadow: none;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-scrollbar__thumb,
+.wc-theme--atomic-plastic .wc-scrollbar__thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ap-raised-color) 72%, rgba(255, 255, 255, 0.16));
+  border: 1px solid color-mix(in srgb, var(--ap-accent-color) 45%, var(--ap-pcb-color));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-scrollbar__grip,
+.wc-theme--atomic-plastic .wc-scrollbar__grip {
+  background: rgba(255, 255, 255, 0.52);
+  box-shadow: none;
+}
+
+/* Equalizer Scale, Labels & Presets Menu */
+[data-retrodeck-theme='atomic-plastic'] .wc-eq__sliders,
+.wc-theme--atomic-plastic .wc-eq__sliders {
+  gap: 4px;
+  padding: 6px 4px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-eq__scale,
+.wc-theme--atomic-plastic .wc-eq__scale {
+  font-family: var(--wc-font-sans);
+  font-size: 7.5px;
+  font-weight: 700;
+  color: #c8e6d0;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-eq__scale-mark::before,
+.wc-theme--atomic-plastic .wc-eq__scale-mark::before {
+  background: color-mix(in srgb, var(--ap-accent-color) 42%, var(--ap-recessed-color));
+  box-shadow: none;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-eq__sliders .wc-vslider__label,
+[data-retrodeck-theme='atomic-plastic'] .wc-vslider__label,
+[data-retrodeck-theme='atomic-plastic'] .wc-hslider__label,
+[data-retrodeck-theme='atomic-plastic'] .wc-rslider__label,
+.wc-theme--atomic-plastic .wc-eq__sliders .wc-vslider__label,
+.wc-theme--atomic-plastic .wc-vslider__label,
+.wc-theme--atomic-plastic .wc-hslider__label,
+.wc-theme--atomic-plastic .wc-rslider__label {
+  font-family: var(--wc-font-sans);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: color-mix(in srgb, var(--ap-lcd-bg) 72%, transparent);
+  border: none;
+  border-radius: 3px;
+  box-shadow: none;
+  padding: 1px 2px;
+  color: #e6f9eb;
+  text-shadow: 0 1px 1px rgba(2, 8, 4, 0.92);
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-eq__preset-menu,
+[data-retrodeck-theme='atomic-plastic'] .wc-menu-panel,
+.wc-theme--atomic-plastic .wc-eq__preset-menu,
+.wc-theme--atomic-plastic .wc-menu-panel {
+  border-radius: 9px;
+  background: linear-gradient(180deg, var(--ap-recessed-color) 0%, var(--ap-lcd-bg) 100%);
+  border: 1.5px solid color-mix(in srgb, var(--ap-accent-color) 42%, var(--ap-pcb-color));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
+  color: #f3fff6;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-eq__preset-item,
+[data-retrodeck-theme='atomic-plastic'] .wc-menu-item,
+.wc-theme--atomic-plastic .wc-eq__preset-item,
+.wc-theme--atomic-plastic .wc-menu-item {
+  font-family: var(--wc-font-sans);
+  font-size: 10.5px;
+  border-radius: 6px;
+  color: #f2fff5;
+  text-shadow: none;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-eq__preset-item:hover,
+[data-retrodeck-theme='atomic-plastic'] .wc-eq__preset-item--active,
+[data-retrodeck-theme='atomic-plastic'] .wc-menu-item:hover,
+[data-retrodeck-theme='atomic-plastic'] .wc-menu-item--selected,
+.wc-theme--atomic-plastic .wc-eq__preset-item:hover,
+.wc-theme--atomic-plastic .wc-eq__preset-item--active,
+.wc-theme--atomic-plastic .wc-menu-item:hover,
+.wc-theme--atomic-plastic .wc-menu-item--selected {
+  background: color-mix(in srgb, var(--ap-shell-color) 52%, var(--ap-recessed-color));
+  color: #ffffff;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-pl__spinner-btn,
+.wc-theme--atomic-plastic .wc-pl__spinner-btn {
+  border-radius: 4px;
+  background: linear-gradient(180deg, #3c4248 0%, var(--ap-rubber-color) 100%);
+  border: 1px solid #0e1316;
+  color: #f2fff6;
+  box-shadow: none;
+}
+
+/* Forms, Auth (Inputs, Password, OTP), Data & Layout (Avatar, AspectRatio, Collapsible, Accordion, ScrollArea) */
+[data-retrodeck-theme='atomic-plastic'] .wc-label--pixel,
+.wc-theme--atomic-plastic .wc-label--pixel {
+  font-family: var(--wc-font-pixel);
+  font-size: 7.5px;
+  color: var(--wc-ink-dark);
+  text-shadow: 0 1px 2px rgba(2, 10, 4, 0.92);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-label__req,
+.wc-theme--atomic-plastic .wc-label__req {
+  color: var(--ap-accent-color);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-form__message,
+.wc-theme--atomic-plastic .wc-form__message {
+  font-family: var(--wc-font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 6px;
+  border-color: #ff6b6b;
+  background: linear-gradient(180deg, #992222 0%, #5c1111 100%);
+  text-shadow: none;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-input-wrap,
+.wc-theme--atomic-plastic .wc-input-wrap {
+  border-radius: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--ap-shell-color) 46%, var(--ap-pcb-color));
+  background: linear-gradient(
+    180deg,
+    var(--ap-lcd-bg) 0%,
+    color-mix(in srgb, var(--ap-recessed-color) 48%, var(--ap-lcd-bg)) 100%
+  );
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-input-wrap:focus-within,
+.wc-theme--atomic-plastic .wc-input-wrap:focus-within {
+  border-color: var(--ap-accent-color);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.85),
+    0 0 8px color-mix(in srgb, var(--ap-accent-color) 46%, transparent);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-input-field,
+.wc-theme--atomic-plastic .wc-input-field {
+  font-family: var(--wc-font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 32%, #f4fff7);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-input-field::placeholder,
+.wc-theme--atomic-plastic .wc-input-field::placeholder {
+  color: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 44%, var(--ap-recessed-color));
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-input__toggle-btn,
+.wc-theme--atomic-plastic .wc-input__toggle-btn {
+  width: 28px;
+  height: 24px;
+  border-radius: 0 6px 6px 0;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  border-left: 1.5px solid color-mix(in srgb, var(--ap-shell-color) 36%, #0c120e);
+  background: linear-gradient(180deg, #3c4248 0%, var(--ap-rubber-color) 100%);
+  color: #f3fff6;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-otp__slot,
+.wc-theme--atomic-plastic .wc-otp__slot {
+  width: 28px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1.5px solid color-mix(in srgb, var(--ap-shell-color) 48%, var(--ap-pcb-color));
+  background: linear-gradient(
+    180deg,
+    var(--ap-lcd-bg) 0%,
+    color-mix(in srgb, var(--ap-recessed-color) 48%, var(--ap-lcd-bg)) 100%
+  );
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.14);
+  color: var(--ap-display-color, var(--ap-accent-color));
+  text-shadow: 0 0 8px color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 44%, transparent);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-otp__slot:focus,
+.wc-theme--atomic-plastic .wc-otp__slot:focus {
+  border-color: var(--ap-accent-color);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.85),
+    0 0 9px color-mix(in srgb, var(--ap-accent-color) 62%, transparent);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-avatar,
+.wc-theme--atomic-plastic .wc-avatar {
+  border-radius: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--ap-raised-color) 52%, rgba(255, 255, 255, 0.24));
+  background: linear-gradient(
+    160deg,
+    var(--ap-raised-color) 0%,
+    var(--ap-shell-color) 48%,
+    var(--ap-recessed-color) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 2px 5px rgba(0, 0, 0, 0.65);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-avatar__fallback,
+.wc-theme--atomic-plastic .wc-avatar__fallback {
+  color: var(--ap-display-color, var(--ap-accent-color));
+  text-shadow: 0 1px 2px rgba(2, 8, 4, 0.85);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-aspect-ratio--framed,
+.wc-theme--atomic-plastic .wc-aspect-ratio--framed {
+  border-radius: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--ap-shell-color) 46%, var(--ap-pcb-color));
+  background: linear-gradient(
+    180deg,
+    var(--ap-lcd-bg) 0%,
+    color-mix(in srgb, var(--ap-recessed-color) 45%, var(--ap-lcd-bg)) 100%
+  );
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-accordion,
+[data-retrodeck-theme='atomic-plastic'] .wc-collapsible,
+.wc-theme--atomic-plastic .wc-accordion,
+.wc-theme--atomic-plastic .wc-collapsible {
+  border-radius: 10px;
+  border: 1.5px solid color-mix(in srgb, var(--ap-shell-color) 46%, var(--ap-pcb-color));
+  background: var(--ap-lcd-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-accordion__item + .wc-accordion__item,
+.wc-theme--atomic-plastic .wc-accordion__item + .wc-accordion__item {
+  border-top: 1px solid color-mix(in srgb, var(--ap-shell-color) 36%, var(--ap-pcb-color));
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-accordion__trigger,
+.wc-theme--atomic-plastic .wc-accordion__trigger {
+  font-family: var(--wc-font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0.015em;
+  background: linear-gradient(180deg, #353b40 0%, var(--ap-rubber-color) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #f2fff6;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-accordion__trigger:active,
+.wc-theme--atomic-plastic .wc-accordion__trigger:active {
+  background: linear-gradient(180deg, #353b40 0%, var(--ap-rubber-color) 100%);
+  filter: none;
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1.5px color-mix(in srgb, var(--ap-accent-color) 75%, transparent),
+    0 0 8px color-mix(in srgb, var(--ap-accent-color) 52%, transparent);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-accordion__trigger--open,
+[data-retrodeck-theme='atomic-plastic'] .wc-accordion__trigger--open:active,
+.wc-theme--atomic-plastic .wc-accordion__trigger--open,
+.wc-theme--atomic-plastic .wc-accordion__trigger--open:active {
+  background: linear-gradient(180deg, var(--ap-raised-color) 0%, var(--ap-shell-color) 100%);
+  color: var(--ap-shell-ink, #ffffff);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-accordion__content,
+.wc-theme--atomic-plastic .wc-accordion__content {
+  font-family: var(--wc-font-sans);
+  background: var(--ap-lcd-bg);
+  border-top-color: color-mix(in srgb, var(--ap-shell-color) 38%, var(--ap-pcb-color));
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.65);
+  color: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 32%, #e6f9ed);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-scrollarea,
+.wc-theme--atomic-plastic .wc-scrollarea {
+  border-radius: 9px;
+  padding: 4px;
+  border: 1.5px solid color-mix(in srgb, var(--ap-shell-color) 46%, var(--ap-pcb-color));
+  background: linear-gradient(
+    180deg,
+    var(--ap-lcd-bg) 0%,
+    color-mix(in srgb, var(--ap-recessed-color) 42%, var(--ap-lcd-bg)) 100%
+  );
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-scrollarea__viewport,
+.wc-theme--atomic-plastic .wc-scrollarea__viewport {
+  font-family: var(--wc-font-sans);
+  color: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 30%, #e9ffef);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-separator,
+.wc-theme--atomic-plastic .wc-separator {
+  background: color-mix(in srgb, var(--ap-shell-color) 42%, rgba(255, 255, 255, 0.16));
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.65);
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-popover,
+.wc-theme--atomic-plastic .wc-popover {
+  border-radius: 10px;
+}
+
+[data-retrodeck-theme='atomic-plastic'] .wc-tooltip,
+.wc-theme--atomic-plastic .wc-tooltip {
+  border-radius: 7px;
+  font-family: var(--wc-font-sans);
+  background: var(--ap-lcd-bg);
+  border: 1px solid var(--ap-accent-color);
+  color: #f2fff6;
+}
+
+/* ==========================================================================
+   7. AtomicHandheld Pod — Translucent 1990s Retro Handheld Console
+   ========================================================================== */
+.ap-handheld {
+  --ap-surface-pcb-opacity: 0.36;
+  position: relative;
+  isolation: isolate;
+  width: 312px;
+  padding: 14px 14px 20px;
+  border-radius: 18px 18px 44px 18px;
+  background-color: color-mix(
+    in srgb,
+    var(--ap-pcb-color) clamp(36%, calc(var(--ap-plastic-opacity, 0.45) * 96% * var(--ap-finish-shell-mult, 1)), 96%),
+    #040d07
+  );
+  background-image:
+    radial-gradient(ellipse 85% 42% at 28% 8%, rgba(255, 255, 255, 0.28) 0%, transparent 60%),
+    linear-gradient(
+      148deg,
+      color-mix(in srgb, var(--ap-raised-color) var(--ap-resin-body-pct), rgba(255, 255, 255, 0.14)) 0%,
+      var(--ap-shell-body) 44%,
+      var(--ap-panel-recess) 100%
+    );
+  border: 2px solid color-mix(in srgb, var(--ap-raised-color) 58%, rgba(255, 255, 255, 0.34));
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.32),
+    inset 0 0 0 5.5px color-mix(in srgb, var(--ap-raised-color) 50%, rgba(255, 255, 255, 0.24)),
+    inset 0 0 0 7px rgba(2, 8, 4, 0.62),
+    inset 0 0 0 8.5px color-mix(in srgb, var(--ap-recessed-color) 58%, rgba(255, 255, 255, 0.1)),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.4),
+    inset -3px -4px 8px rgba(2, 10, 4, 0.74),
+    0 18px 36px rgba(0, 0, 0, 0.74);
+  backdrop-filter: blur(9px) saturate(135%);
+  user-select: none;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: var(--wc-font-sans);
+}
+
+/* Handheld Chassis Tier: 30–40% Blurred Internal PCB Underneath Polycarbonate */
+.ap-handheld::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--ap-circuit-image);
+  background-size: var(--ap-circuit-size, 260px 220px);
+  background-position: center;
+  opacity: clamp(
+    0,
+    calc(
+      (var(--ap-surface-pcb-opacity, 0.36) + (1 - var(--ap-plastic-opacity, 0.45)) * 0.28) *
+        var(--ap-circuit-opacity, 0.85) * var(--ap-finish-pcb-mult, 1)
+    ),
+    0.88
+  );
+  filter: blur(calc(var(--ap-finish-blur, 0.7px) * (0.45 + var(--ap-plastic-opacity, 0.45) * 0.7)));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ap-handheld__pcb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: calc(0.68 * var(--ap-finish-pcb-mult, 1));
+}
+
+.ap-handheld__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ap-handheld__ir-window {
+  position: absolute;
+  top: 6px;
+  left: 38px;
+  width: 28px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #4b0c16 0%, #240409 100%);
+  border: 1px solid rgba(255, 110, 130, 0.28);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ap-handheld__cart-grip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -6px 40px 0;
+}
+
+.ap-handheld__cart-btn {
+  min-height: 15px;
+  padding: 0 8px;
+  font-family: var(--wc-font-pixel);
+  font-size: 6px;
+  letter-spacing: 0.06em;
+  border-radius: 0 0 7px 7px !important;
+  border-top: none !important;
+}
+
+.ap-handheld__game-wrap {
+  position: relative;
+  border-radius: 4px;
+  padding: 3px;
+  background: rgba(2, 8, 4, 0.56);
+  border: 1px solid color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 24%, var(--ap-lcd-bg));
+}
+
+.ap-handheld__game-grid {
+  display: grid;
+  gap: 1.5px;
+}
+
+.ap-handheld__px {
+  aspect-ratio: 1.25 / 1;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 10%, var(--ap-lcd-bg));
+}
+
+.ap-handheld__px--dim {
+  background: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 58%, var(--ap-lcd-bg));
+}
+
+.ap-handheld__px--lit {
+  background: var(--ap-display-color, var(--ap-accent-color));
+  box-shadow: 0 0 4px color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 72%, transparent);
+}
+
+.ap-handheld__game-banner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 10, 6, 0.62);
+  font-family: var(--wc-font-pixel);
+  font-size: 7px;
+  letter-spacing: 0.06em;
+  color: var(--ap-display-color, var(--ap-accent-color));
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+.ap-handheld__topstrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.ap-handheld__brand {
+  font-family: var(--wc-font-pixel);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: #f4fff6;
+}
+
+.ap-handheld__mini-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ap-handheld__bezel {
+  position: relative;
+  padding: 9px 11px 11px;
+  border-radius: 10px 10px 24px 10px;
+  background: linear-gradient(165deg, #272c32 0%, #15191d 55%, #0c0f12 100%);
+  border: 1.5px solid #080a0c;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.14),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.75),
+    0 2px 6px rgba(0, 0, 0, 0.52);
+}
+
+.ap-handheld__bezel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.ap-handheld__bezel-caption {
+  font-family: var(--wc-font-pixel);
+  font-size: 6.5px;
+  letter-spacing: 0.08em;
+  color: #9ba5b0;
+  text-transform: uppercase;
+}
+
+.ap-handheld__lens-grid {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.ap-handheld__batt-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ap-handheld__batt-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5c2b2b, #291212);
+  border: 1px solid #07090b;
+  transition: background 140ms ease, box-shadow 140ms ease;
+}
+
+.ap-handheld__batt-led--on {
+  background: radial-gradient(circle at 35% 35%, #fff5f5 0%, #ff4747 48%, #a60e0e 100%);
+  box-shadow:
+    0 0 8px rgba(255, 72, 72, 0.95),
+    0 0 18px color-mix(in srgb, var(--ap-accent-color) 40%, rgba(255, 72, 72, 0.55));
+}
+
+.ap-handheld__batt-text {
+  font-family: var(--wc-font-pixel);
+  font-size: 6px;
+  letter-spacing: 0.05em;
+  color: #96a0ab;
+}
+
+.ap-handheld__screen {
+  position: relative;
+  padding: 7px 8px;
+  border-radius: 5px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 3px),
+    var(--ap-lcd-bg);
+  border: 1.5px solid #050b07;
+  box-shadow:
+    inset 1.5px 1.5px 4px rgba(0, 0, 0, 0.85),
+    inset 0 0 12px color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 16%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.ap-handheld__screen-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--wc-font-pixel);
+  font-size: 7px;
+  color: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 80%, #ffffff 20%);
+}
+
+.ap-handheld__spectrum {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 2px;
+  height: 20px;
+  align-items: end;
+}
+
+.ap-handheld__spec-col {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1.5px;
+}
+
+.ap-handheld__spec-seg {
+  height: 2.5px;
+  border-radius: 0.5px;
+  background: color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 16%, var(--ap-lcd-bg));
+}
+
+.ap-handheld__spec-seg--lit {
+  background: var(--ap-display-color, var(--ap-accent-color));
+  box-shadow: 0 0 4px color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 72%, transparent);
+}
+
+.ap-handheld__screen-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ap-handheld__seek {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(2, 10, 4, 0.72);
+  border: 1px solid color-mix(in srgb, var(--ap-display-color, var(--ap-accent-color)) 32%, var(--ap-lcd-bg));
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.ap-handheld__seek-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ap-shell-color), var(--ap-display-color, var(--ap-accent-color)));
+}
+
+.ap-handheld__shell-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--ap-lcd-bg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.ap-handheld__shell-label {
+  font-family: var(--wc-font-sans);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #f2fff6;
+}
+
+.ap-handheld__swatches {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ap-handheld__swatch {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+  box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.65);
+  transition: transform 90ms ease, box-shadow 120ms ease;
+}
+
+.ap-handheld__swatch--active {
+  transform: scale(1.18);
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 1.5px #07120a,
+    0 0 8px rgba(255, 255, 255, 0.72);
+}
+
+.ap-handheld__deck {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 2px;
+}
+
+.ap-handheld__dpad-well {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--ap-lcd-bg) 0%, var(--ap-recessed-color) 76%, rgba(255, 255, 255, 0.1) 100%);
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 180px;
+}
+
+.ap-handheld__dpad {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  transform-style: preserve-3d;
+  transition: transform 90ms cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+
+.ap-handheld__dpad--up { transform: rotateX(13deg) translateY(-0.5px); }
+.ap-handheld__dpad--down { transform: rotateX(-13deg) translateY(0.5px); }
+.ap-handheld__dpad--left { transform: rotateY(-13deg) translateX(-0.5px); }
+.ap-handheld__dpad--right { transform: rotateY(13deg) translateX(0.5px); }
+
+.ap-handheld__dpad-btn {
+  position: absolute;
+  width: 24px;
+  height: 25px;
+  padding: 0;
+  border: 1.5px solid #0e1114;
+  background: linear-gradient(180deg, #3c4248 0%, var(--ap-rubber-color) 65%, #171b1f 100%);
+  color: rgba(235, 255, 240, 0.82);
+  font-size: 7.5px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.16),
+    0 2px 2px rgba(0, 0, 0, 0.58);
+}
+
+.ap-handheld__dpad-btn:active {
+  border-color: var(--ap-accent-color);
+  box-shadow:
+    inset 1px 1px 2px rgba(0, 0, 0, 0.8),
+    0 0 8px color-mix(in srgb, var(--ap-accent-color) 62%, transparent);
+}
+
+.ap-handheld__dpad-btn--up { top: 0; left: 25px; border-radius: 5px 5px 0 0; }
+.ap-handheld__dpad-btn--down { bottom: 0; left: 25px; border-radius: 0 0 5px 5px; }
+.ap-handheld__dpad-btn--left { left: 0; top: 24.5px; border-radius: 5px 0 0 5px; }
+.ap-handheld__dpad-btn--right { right: 0; top: 24.5px; border-radius: 0 5px 5px 0; }
+
+.ap-handheld__dpad-center {
+  position: absolute;
+  left: 25px;
+  top: 24.5px;
+  width: 24px;
+  height: 25px;
+  background: radial-gradient(circle at 48% 46%, #1b2024 0%, var(--ap-rubber-color) 78%);
+  pointer-events: none;
+}
+
+.ap-handheld__ab-cluster {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transform: rotate(-18deg);
+  padding-right: 4px;
+}
+
+.ap-handheld__ab-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.ap-handheld__ab-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #0d1013;
+  background: radial-gradient(circle at 34% 28%, #474d54 0%, var(--ap-rubber-color) 58%, #171a1e 100%);
+  color: #f4fff6;
+  font-family: var(--wc-font-sans);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.2),
+    inset 0 -2px 2px rgba(0, 0, 0, 0.72),
+    0 0 0 3px var(--ap-recessed-color),
+    0 4px 6px rgba(0, 0, 0, 0.65);
+  transition: transform 90ms ease, box-shadow 110ms ease;
+}
+
+.ap-handheld__ab-btn:active {
+  border-color: var(--ap-accent-color);
+  transform: translateY(2.5px);
+  box-shadow:
+    inset 1.5px 2px 4px rgba(0, 0, 0, 0.9),
+    0 0 0 3px var(--ap-recessed-color),
+    0 0 12px color-mix(in srgb, var(--ap-accent-color) 72%, transparent);
+}
+
+.ap-handheld__ab-btn--has-led {
+  padding-top: 4px;
+}
+
+.ap-handheld__ab-btn--has-led::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #4b5458 0%, #1d2326 65%, #0c1012 100%);
+  border: 0.75px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  transition: background 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.ap-handheld__ab-btn--active,
+.ap-handheld__ab-btn--active:active {
+  border-color: color-mix(in srgb, var(--ap-accent-color) 82%, #12171a);
+  background: radial-gradient(circle at 34% 28%, #474d54 0%, var(--ap-rubber-color) 58%, #171a1e 100%);
+  color: #f4fff6;
+  padding-top: 4px;
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.85),
+    0 0 0 3px var(--ap-recessed-color),
+    0 0 10px color-mix(in srgb, var(--ap-accent-color) 52%, transparent);
+}
+
+.ap-handheld__ab-btn--active::before {
+  background: radial-gradient(circle at 35% 32%, #ffffff 0%, var(--ap-accent-color) 55%, var(--ap-shell-color) 100%);
+  border-color: var(--ap-accent-color);
+  box-shadow: 0 0 6px var(--ap-accent-color);
+}
+
+.ap-handheld__ab-label {
+  font-family: var(--wc-font-sans);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f4fff6;
+}
+
+.ap-handheld__bottom-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 6px 4px 0;
+}
+
+.ap-handheld__rubber-pills {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-left: 36px;
+}
+
+.ap-handheld__pill-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transform: rotate(-18deg);
+}
+
+.ap-handheld__rubber-pill {
+  position: relative;
+  width: 34px;
+  height: 11px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1.5px solid #0e1114;
+  background: linear-gradient(180deg, #43494f 0%, var(--ap-rubber-color) 70%, #15181b 100%);
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 3px rgba(0, 0, 0, 0.65);
+  transition: transform 80ms ease, box-shadow 100ms ease;
+}
+
+.ap-handheld__rubber-pill:active {
+  border-color: var(--ap-accent-color);
+  transform: translateY(1.5px);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.8),
+    0 0 9px color-mix(in srgb, var(--ap-accent-color) 68%, transparent);
+}
+
+.ap-handheld__rubber-pill::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: #14191b;
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  transition: background 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+.ap-handheld__rubber-pill--active {
+  border-color: color-mix(in srgb, var(--ap-accent-color) 82%, #12171a);
+  background: linear-gradient(180deg, #43494f 0%, var(--ap-rubber-color) 70%, #15181b 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.8),
+    0 0 8px color-mix(in srgb, var(--ap-accent-color) 46%, transparent);
+}
+
+.ap-handheld__rubber-pill--active::before {
+  background: color-mix(in srgb, var(--ap-accent-color) 90%, #ffffff 10%);
+  border-color: var(--ap-accent-color);
+  box-shadow: 0 0 6px var(--ap-accent-color);
+}
+
+.ap-handheld__pill-label {
+  font-family: var(--wc-font-sans);
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f0fff4;
+}
+
+.ap-handheld__speaker {
+  display: flex;
+  align-items: center;
+  gap: 4.5px;
+  transform: rotate(-28deg);
+  padding: 2px 6px 4px;
+}
+
+.ap-handheld__speaker-slot {
+  width: 4px;
+  height: 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(2, 8, 4, 0.92) 0%, rgba(16, 26, 18, 0.85) 100%);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.9);
+}

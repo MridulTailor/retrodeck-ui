@@ -5,6 +5,13 @@ import {
   MinimizeIcon,
   ShadeIcon,
 } from './Icons';
+import {
+  getAtomicSurfaceProps,
+  type AtomicAccentColor,
+  type AtomicPlasticFinish,
+  type AtomicShellColor,
+} from './Theme';
+import type { AtomicCircuit } from './atomicCircuits';
 
 export interface WindowProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   title?: React.ReactNode;
@@ -25,6 +32,20 @@ export interface WindowProps extends Omit<React.HTMLAttributes<HTMLElement>, 'ti
   onResizeHeight?: (height: number) => void;
   draggableHandle?: boolean;
   onTitleMouseDown?: React.MouseEventHandler<HTMLDivElement>;
+  /** Override translucent shell tint for this Window when in `atomic-plastic`. */
+  shellColor?: AtomicShellColor;
+  /** Override illumination/LED accent color for this Window. */
+  accentColor?: AtomicAccentColor;
+  /** Override LCD/readout display color for this Window. */
+  displayColor?: AtomicAccentColor;
+  /** Choose internal circuit artwork visible behind translucent plastic. */
+  circuit?: AtomicCircuit;
+  /** Override circuit visibility multiplier (`0`..`1`) for this Window. */
+  circuitOpacity?: number;
+  /** Override resin plastic opacity (`0`..`1`) for this Window. */
+  plasticOpacity?: number;
+  /** Override molded plastic finish (`'crystal' | 'frosted' | 'solid-abs'`) for this Window. */
+  plasticFinish?: AtomicPlasticFinish;
   className?: string;
   bodyClassName?: string;
   children: React.ReactNode;
@@ -49,6 +70,13 @@ export const Window: React.FC<WindowProps> = ({
   onResizeHeight,
   draggableHandle = false,
   onTitleMouseDown,
+  shellColor,
+  accentColor,
+  displayColor,
+  circuit,
+  circuitOpacity,
+  plasticOpacity,
+  plasticFinish,
   className = '',
   bodyClassName = '',
   style: styleProp,
@@ -80,9 +108,19 @@ export const Window: React.FC<WindowProps> = ({
     window.addEventListener('pointerup', handleUp);
   };
 
+  const atomicProps = getAtomicSurfaceProps({
+    shellColor,
+    accentColor,
+    displayColor,
+    circuit,
+    circuitOpacity,
+    plasticOpacity,
+    plasticFinish,
+  });
   const style: React.CSSProperties = {
     ...(width !== undefined ? { width } : {}),
     ...(height !== undefined && !shaded ? { height } : {}),
+    ...atomicProps.style,
     ...styleProp,
   };
   const labelText = typeof title === 'string' ? title : 'Window';
@@ -133,6 +171,15 @@ export const Window: React.FC<WindowProps> = ({
     <section
       ref={windowRef}
       className={`wc-window ${variant === 'tabbed' ? 'wc-window--tabbed' : ''} ${className}`.trim()}
+      {...(atomicProps['data-atomic-shell']
+        ? { 'data-atomic-shell': atomicProps['data-atomic-shell'] }
+        : {})}
+      {...(atomicProps['data-atomic-circuit']
+        ? { 'data-atomic-circuit': atomicProps['data-atomic-circuit'] }
+        : {})}
+      {...(atomicProps['data-atomic-finish']
+        ? { 'data-atomic-finish': atomicProps['data-atomic-finish'] }
+        : {})}
       style={style}
       aria-label={labelText}
       {...rest}

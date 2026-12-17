@@ -20,6 +20,7 @@ import {
 } from '../primitives';
 import { LiquidMintPod } from './LiquidMintPod';
 import { StudioHiFiDeck } from './StudioHiFiDeck';
+import { AtomicHandheld } from './AtomicHandheld';
 import { formatShortTime, formatTime, type PlayerStatus } from './types';
 
 export interface AudioPlayerProps {
@@ -55,6 +56,9 @@ export interface AudioPlayerProps {
   onMinimize?: () => void;
   onClose?: () => void;
   onBadgeClick?: () => void;
+  /** Default mode for `AtomicHandheld` (`'audio' | 'game'`). */
+  handheldMode?: 'audio' | 'game';
+  onHandheldModeChange?: (mode: 'audio' | 'game') => void;
   className?: string;
 }
 
@@ -81,6 +85,13 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = (props) => {
     return (
       <div ref={hostRef} style={{ display: 'contents' }}>
         <StudioHiFiDeck {...props} />
+      </div>
+    );
+  }
+  if (activeTheme === 'atomic-plastic') {
+    return (
+      <div ref={hostRef} style={{ display: 'contents' }}>
+        <AtomicHandheld {...props} />
       </div>
     );
   }
@@ -137,6 +148,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = (props) => {
       <Window
         title={title}
         variant="navy"
+        width={275}
         shaded={shaded}
         onToggleShade={onToggleShade}
         onMinimize={onMinimize}

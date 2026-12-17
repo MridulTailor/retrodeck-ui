@@ -1,6 +1,12 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { resolveElementTheme, useRetroDeckTheme } from './Theme';
+import {
+  getAtomicSurfaceProps,
+  resolveElementAtomicOptions,
+  resolveElementTheme,
+  useAtomicThemeConfig,
+  useRetroDeckTheme,
+} from './Theme';
 
 export interface FloatingPortalProps {
   open: boolean;
@@ -77,7 +83,11 @@ export const FloatingPortal: React.FC<FloatingPortalProps> = ({
   }, [open, align, side, offset]);
 
   const contextTheme = useRetroDeckTheme();
+  const contextConfig = useAtomicThemeConfig();
   const activeTheme = resolveElementTheme(anchorRef.current, contextTheme);
+  const resolvedAtomic = resolveElementAtomicOptions(anchorRef.current, contextConfig);
+  const atomicProps =
+    activeTheme === 'atomic-plastic' ? getAtomicSurfaceProps(resolvedAtomic) : null;
 
   if (!open || typeof document === 'undefined') return null;
 
@@ -85,6 +95,15 @@ export const FloatingPortal: React.FC<FloatingPortalProps> = ({
     <div
       ref={panelRef}
       data-retrodeck-theme={activeTheme}
+      {...(atomicProps?.['data-atomic-shell']
+        ? { 'data-atomic-shell': atomicProps['data-atomic-shell'] }
+        : {})}
+      {...(atomicProps?.['data-atomic-circuit']
+        ? { 'data-atomic-circuit': atomicProps['data-atomic-circuit'] }
+        : {})}
+      {...(atomicProps?.['data-atomic-finish']
+        ? { 'data-atomic-finish': atomicProps['data-atomic-finish'] }
+        : {})}
       className={`wc-theme wc-theme--${activeTheme}`}
       style={{
         position: 'fixed',
@@ -92,6 +111,7 @@ export const FloatingPortal: React.FC<FloatingPortalProps> = ({
         left: coords.left,
         zIndex,
         visibility: coords.ready ? 'visible' : 'hidden',
+        ...(atomicProps ? atomicProps.style : {}),
       }}
     >
       {children}

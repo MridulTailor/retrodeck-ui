@@ -1,4 +1,6 @@
 export * from './Theme';
+export * from './atomicCircuits';
+export * from './plasticSound';
 export * from './Icons';
 export * from './Window';
 export * from './LcdDisplay';
