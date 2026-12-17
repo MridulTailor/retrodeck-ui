@@ -5,8 +5,10 @@ All notable changes to `retrodeck-ui` will be documented in this file.
 ## [1.2.0] - 2026-12-16
 
 ### Added
-- **`Studio Hi-Fi` Theme (`studio-hifi`)**: Matte anodized brushed aluminum rackmount faceplates with 4-corner rack screw details, jet-black VFD OLED displays, ice-white & electric violet-indigo indicators (`#7c8eff`), conical shadow wells framing spun-aluminum buttons, engraved slider tick rulers, and `StudioHiFiDeck` player (`retrodeck-ui/themes/studio-hifi.css`).
+- **`Studio Hi-Fi` Theme (`studio-hifi`)**: Matte anodized brushed aluminum rackmount faceplates with curved outer rack rails, corner screw cutouts, top alignment pinholes, lifted smoked-glass OLED displays, engraved slider tick rulers, EQ divider studs, shiny stationary mercury collars around conical-well buttons and knobs, backlit underlit glyphs, and `StudioHiFiDeck` player (`retrodeck-ui/themes/studio-hifi.css`).
 - **`JogDial` Primitive**: Rotary jog/scrub wheel supporting continuous angular drag, fine center vertical drag, mouse-wheel scrolling, and keyboard arrows/`PageUp`/`PageDown`/`Home`/`End`, themed across `classified`, `liquid-mint`, and `studio-hifi`.
+- **Standard Layout, Surface & Feedback Primitives**: Added `Card` (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`), `Button`, `Badge`, `Alert` (`AlertTitle`, `AlertDescription`), `Toggle`, `Stack`, `Grid`, `Heading`, `Text`, and `Modal` alias alongside existing modular primitives.
+- **Improved Ergonomics & Type Definitions**: Added compound `AccordionTrigger`/`AccordionContent`, uncontrolled `defaultValue`/`defaultChecked` support across interactive primitives, richer `ListBox` item metadata/badges/actions, automatic theme inheritance in `ToastProvider` portals, raised convex `.wc-lcd` styling, and TypeScript declarations (`dist/styles.d.ts`) for CSS entrypoints.
 
 ## [1.1.0] - 2026-12-16
 
