@@ -2,7 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { createPortal } from 'react-dom';
 import { ChromeButton } from './ChromeButton';
 import { LcdDisplay } from './LcdDisplay';
-import { useRetroDeckTheme } from './Theme';
+import { useRetroDeckTheme, type RetroDeckThemeName } from './Theme';
 import { Window } from './Window';
 
 export interface ToastOptions {
@@ -12,6 +12,7 @@ export interface ToastOptions {
   durationMs?: number;
   actionLabel?: string;
   onAction?: () => void;
+  theme?: RetroDeckThemeName;
 }
 
 interface ToastEntry extends Required<Pick<ToastOptions, 'id' | 'title'>> {
@@ -19,6 +20,7 @@ interface ToastEntry extends Required<Pick<ToastOptions, 'id' | 'title'>> {
   durationMs: number;
   actionLabel?: string;
   onAction?: () => void;
+  theme?: RetroDeckThemeName;
 }
 
 interface ToastContextValue {
@@ -29,7 +31,10 @@ interface ToastContextValue {
 
 const ToastContext = createContext<ToastContextValue | null>(null);
 
-export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const ToastProvider: React.FC<{ theme?: RetroDeckThemeName; children: React.ReactNode }> = ({
+  theme: providerTheme,
+  children,
+}) => {
   const [toasts, setToasts] = useState<ToastEntry[]>([]);
 
   const dismiss = useCallback((id: string) => {
@@ -45,6 +50,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       durationMs: options.durationMs ?? 3800,
       actionLabel: options.actionLabel,
       onAction: options.onAction,
+      theme: options.theme,
     };
     setToasts((prev) => [...prev, entry]);
     return id;
@@ -53,17 +59,23 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   return (
     <ToastContext.Provider value={{ toasts, toast, dismiss }}>
       {children}
-      <ToastViewport toasts={toasts} onDismiss={dismiss} />
+      <ToastViewport toasts={toasts} providerTheme={providerTheme} onDismiss={dismiss} />
     </ToastContext.Provider>
   );
 };
 
 export function useToast() {
   const ctx = useContext(ToastContext);
+  const callerTheme = useRetroDeckTheme();
   if (!ctx) {
     throw new Error('useToast must be used within a ToastProvider');
   }
-  return ctx;
+  const toastWithTheme = useCallback(
+    (options: ToastOptions) =>
+      ctx.toast({ ...options, theme: options.theme ?? callerTheme }),
+    [ctx, callerTheme]
+  );
+  return { ...ctx, toast: toastWithTheme };
 }
 
 export interface ToastProps {
@@ -126,28 +138,38 @@ export const Toast: React.FC<ToastProps> = ({
 
 export const ToastViewport: React.FC<{
   toasts: ToastEntry[];
+  providerTheme?: RetroDeckThemeName;
   onDismiss: (id: string) => void;
-}> = ({ toasts, onDismiss }) => {
-  const theme = useRetroDeckTheme();
+}> = ({ toasts, providerTheme, onDismiss }) => {
+  const contextTheme = useRetroDeckTheme();
+  const baseTheme = providerTheme ?? contextTheme;
   if (toasts.length === 0 || typeof document === 'undefined') return null;
 
   return createPortal(
     <div
-      data-retrodeck-theme={theme}
-      className={`wc-theme wc-theme--${theme} wc-toast-viewport`}
+      data-retrodeck-theme={baseTheme}
+      className={`wc-theme wc-theme--${baseTheme} wc-toast-viewport`}
       aria-label="Notifications"
     >
-      {toasts.map((t) => (
-        <Toast
-          key={t.id}
-          title={t.title}
-          description={t.description}
-          durationMs={t.durationMs}
-          actionLabel={t.actionLabel}
-          onAction={t.onAction}
-          onDismiss={() => onDismiss(t.id)}
-        />
-      ))}
+      {toasts.map((t) => {
+        const entryTheme = providerTheme ?? t.theme ?? baseTheme;
+        return (
+          <div
+            key={t.id}
+            data-retrodeck-theme={entryTheme}
+            className={`wc-theme wc-theme--${entryTheme}`}
+          >
+            <Toast
+              title={t.title}
+              description={t.description}
+              durationMs={t.durationMs}
+              actionLabel={t.actionLabel}
+              onAction={t.onAction}
+              onDismiss={() => onDismiss(t.id)}
+            />
+          </div>
+        );
+      })}
     </div>,
     document.body
   );

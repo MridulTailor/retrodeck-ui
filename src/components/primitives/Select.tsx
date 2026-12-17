@@ -9,29 +9,40 @@ export interface SelectOption {
 }
 
 export interface SelectProps {
-  value: string;
-  onValueChange: (value: string) => void;
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
   options: SelectOption[];
   placeholder?: string;
   disabled?: boolean;
   'aria-label'?: string;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 export const Select: React.FC<SelectProps> = ({
-  value,
+  value: controlledValue,
+  defaultValue = '',
   onValueChange,
   options,
   placeholder = 'Select...',
   disabled = false,
   'aria-label': ariaLabel = 'Select option',
   className = '',
+  style,
 }) => {
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const value = controlledValue !== undefined ? controlledValue : internalValue;
   const [open, setOpen] = useState(false);
   const anchorRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
   const selected = options.find((o) => o.value === value);
+
+  const handleSelect = (nextVal: string) => {
+    if (controlledValue === undefined) setInternalValue(nextVal);
+    onValueChange?.(nextVal);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -57,7 +68,7 @@ export const Select: React.FC<SelectProps> = ({
   }, [open]);
 
   return (
-    <div ref={anchorRef} className={`wc-menu-anchor ${className}`.trim()}>
+    <div ref={anchorRef} className={`wc-menu-anchor ${className}`.trim()} style={style}>
       <button
         type="button"
         role="combobox"
@@ -93,7 +104,7 @@ export const Select: React.FC<SelectProps> = ({
                 disabled={opt.disabled}
                 className={`wc-menu-item ${isSelected ? 'wc-menu-item--selected' : ''}`}
                 onClick={() => {
-                  onValueChange(opt.value);
+                  handleSelect(opt.value);
                   setOpen(false);
                 }}
               >

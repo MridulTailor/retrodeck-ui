@@ -6,8 +6,8 @@ import {
   ShadeIcon,
 } from './Icons';
 
-export interface WindowProps {
-  title: string;
+export interface WindowProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
+  title?: React.ReactNode;
   variant?: 'navy' | 'tabbed';
   shaded?: boolean;
   onToggleShade?: () => void;
@@ -51,7 +51,9 @@ export const Window: React.FC<WindowProps> = ({
   onTitleMouseDown,
   className = '',
   bodyClassName = '',
+  style: styleProp,
   children,
+  ...rest
 }) => {
   const windowRef = useRef<HTMLElement | null>(null);
 
@@ -81,7 +83,9 @@ export const Window: React.FC<WindowProps> = ({
   const style: React.CSSProperties = {
     ...(width !== undefined ? { width } : {}),
     ...(height !== undefined && !shaded ? { height } : {}),
+    ...styleProp,
   };
+  const labelText = typeof title === 'string' ? title : 'Window';
 
   const controls = (
     <div className="wc-titlebar__controls">
@@ -89,7 +93,7 @@ export const Window: React.FC<WindowProps> = ({
         <button
           type="button"
           className="wc-titlebar__btn"
-          aria-label={`Minimize ${title}`}
+          aria-label={`Minimize ${labelText}`}
           onClick={onMinimize}
         >
           <span className="wc-titlebar__btn-cap">
@@ -101,7 +105,7 @@ export const Window: React.FC<WindowProps> = ({
         <button
           type="button"
           className="wc-titlebar__btn"
-          aria-label={shaded ? `Expand ${title}` : `Shade ${title}`}
+          aria-label={shaded ? `Expand ${labelText}` : `Shade ${labelText}`}
           aria-pressed={shaded}
           onClick={onToggleShade}
         >
@@ -114,7 +118,7 @@ export const Window: React.FC<WindowProps> = ({
         <button
           type="button"
           className="wc-titlebar__btn"
-          aria-label={`Close ${title}`}
+          aria-label={`Close ${labelText}`}
           onClick={onClose}
         >
           <span className="wc-titlebar__btn-cap">
@@ -130,8 +134,15 @@ export const Window: React.FC<WindowProps> = ({
       ref={windowRef}
       className={`wc-window ${variant === 'tabbed' ? 'wc-window--tabbed' : ''} ${className}`.trim()}
       style={style}
-      aria-label={title}
+      aria-label={labelText}
+      {...rest}
     >
+      <div className="wc-window__screws" aria-hidden="true">
+        <span className="wc-window__screw wc-window__screw--tl" />
+        <span className="wc-window__screw wc-window__screw--tr" />
+        <span className="wc-window__screw wc-window__screw--bl" />
+        <span className="wc-window__screw wc-window__screw--br" />
+      </div>
       {variant === 'tabbed' ? (
         <div
           className={`wc-tabbar ${draggableHandle ? 'wc-titlebar--draggable' : ''}`}

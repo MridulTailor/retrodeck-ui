@@ -87,11 +87,8 @@ export const PixelDigits: React.FC<PixelDigitsProps> = ({
   );
 };
 
-export interface LcdDisplayProps {
+export interface LcdDisplayProps extends React.HTMLAttributes<HTMLDivElement> {
   scanlines?: boolean;
-  className?: string;
-  style?: React.CSSProperties;
-  children: React.ReactNode;
 }
 
 export const LcdDisplay: React.FC<LcdDisplayProps> = ({
@@ -99,20 +96,21 @@ export const LcdDisplay: React.FC<LcdDisplayProps> = ({
   className = '',
   style,
   children,
+  ...rest
 }) => (
   <div
     className={`wc-lcd ${scanlines ? 'wc-lcd--scanlines' : ''} ${className}`.trim()}
     style={style}
+    {...rest}
   >
     <div className="wc-lcd__content">{children}</div>
   </div>
 );
 
-export interface LcdMarqueeProps {
+export interface LcdMarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
   text: string;
   animate?: boolean;
   durationSeconds?: number;
-  className?: string;
 }
 
 export const LcdMarquee: React.FC<LcdMarqueeProps> = ({
@@ -120,14 +118,17 @@ export const LcdMarquee: React.FC<LcdMarqueeProps> = ({
   animate = true,
   durationSeconds = 11,
   className = '',
+  style,
+  ...rest
 }) => {
   const shouldScroll = animate && text.length > 22;
 
   return (
     <div
       className={`wc-marquee ${shouldScroll ? 'wc-marquee--scrolling' : ''} ${className}`.trim()}
-      style={{ '--wc-marquee-duration': `${durationSeconds}s` } as React.CSSProperties}
+      style={{ '--wc-marquee-duration': `${durationSeconds}s`, ...style } as React.CSSProperties}
       title={text}
+      {...rest}
     >
       {shouldScroll ? (
         <div className="wc-marquee__track">

@@ -31,12 +31,12 @@ Curved convex cobalt dot-matrix glass screen, crisp 5×7 SVG pixel clock/counter
 </LcdDisplay>
 ```
 
-### `ChromeButton` & `PillToggle`
-Deep-pressing beveled chrome buttons (`variant?: 'round' | 'round-sm' | 'pill' | 'square'`, `pressed?: boolean`) and cobalt-glow / LED-paired toggle pills (`active`, `onChange`, `round?`, `led?`).
+### `Button`, `ChromeButton`, `PillToggle` & `Toggle`
+Deep-pressing beveled chrome buttons (`Button` supports semantic `'default' | 'secondary' | 'outline' | 'destructive' | 'ghost'` and hardware `'pill' | 'round' | 'round-sm' | 'square'` variants plus `size?: 'sm' | 'md' | 'lg' | 'icon'`; `ChromeButton` remains an alias) and cobalt-glow / LED-paired toggle pills (`Toggle` supports both `pressed`/`defaultPressed`/`onPressedChange` and `active`/`onChange`).
 
 ```tsx
-<ChromeButton variant="pill" onClick={handleSave}>Save</ChromeButton>
-<PillToggle active={enabled} led onChange={setEnabled}>DSP</PillToggle>
+<Button variant="secondary" size="sm" onClick={handleSave}>Save</Button>
+<Toggle defaultPressed led>DSP</Toggle>
 ```
 
 ### `HorizontalSlider`, `RangeSlider`, `VerticalSlider`
@@ -49,15 +49,15 @@ Pointer, touch, and keyboard (`Arrow`, `Home`, `End`) accessible sliders. Double
 ```
 
 ### `ListBox` & `ChromeScrollbar`
-Cobalt list container with custom grooved chrome scrollbar and `ArrowUp` / `ArrowDown` / `Enter` keyboard support.
+Cobalt/OLED list container with custom grooved chrome scrollbar and `ArrowUp` / `ArrowDown` / `Enter` keyboard support. Each `ListBoxItem` supports `id`, `label` (`ReactNode`), `subtitle?`, `leading?`, `meta?`, and `disabled?`, plus uncontrolled `defaultValue` and `onValueChange`.
 
 ```tsx
 <ListBox
   items={[
-    { id: '1', label: '1. Intro Loop', meta: '0:05' },
-    { id: '2', label: '2. Night Driver', meta: '5:22' },
+    { id: '1', label: '1. Intro Loop', subtitle: 'Classified Synth', meta: '0:05' },
+    { id: '2', label: '2. Night Driver', subtitle: 'Cobalt Echo', meta: '5:22' },
   ]}
-  activeId={activeId}
+  defaultValue="1"
   onSelect={(id) => setActiveId(id)}
 />
 ```
@@ -69,13 +69,40 @@ Recessed transport button bar (`status?: 'playing' | 'paused' | 'stopped'`, `onP
 
 ## 2. Core & Layout
 
-### `Accordion` & `AccordionItem`
-Expandable stacked sections (`type?: 'single' | 'multiple'`, `value?`, `defaultValue?`, `onValueChange?`).
+### `Card`, `Badge`, `Alert`, `Stack`, `Grid`, `Heading` & `Text`
+Standard surface, status, and layout primitives styled with active theme tokens:
 
 ```tsx
-<Accordion type="single" defaultValue={['routing']}>
-  <AccordionItem value="routing" title="Signal Routing">
-    Input -> Preamp -> 10-Band EQ -> Output
+<Card variant="lcd" interactive>
+  <CardHeader>
+    <CardTitle>Digital Dusk</CardTitle>
+    <CardDescription>Midnight Vector · 2024</CardDescription>
+  </CardHeader>
+  <CardContent>
+    <Stack direction="row" gap={6} align="center">
+      <Badge variant="accent">Synthwave</Badge>
+      <Text variant="oled" size="xs">5 tracks</Text>
+    </Stack>
+  </CardContent>
+  <CardFooter>
+    <Button size="sm">Queue</Button>
+  </CardFooter>
+</Card>
+
+<Alert variant="info">
+  <AlertTitle>DSP Active</AlertTitle>
+  <AlertDescription>24-bit stream ready.</AlertDescription>
+</Alert>
+```
+
+### `Accordion`, `AccordionItem`, `AccordionTrigger` & `AccordionContent`
+Expandable stacked sections (`type?: 'single' | 'multiple'`, `value?: string | string[]`, `defaultValue?: string | string[]`, `collapsible?: boolean`). Supports either `title` prop or compound trigger/content children:
+
+```tsx
+<Accordion type="single" defaultValue="routing">
+  <AccordionItem value="routing">
+    <AccordionTrigger>Signal Routing</AccordionTrigger>
+    <AccordionContent>Input -> Preamp -> 10-Band EQ -> Output</AccordionContent>
   </AccordionItem>
 </Accordion>
 ```
@@ -99,16 +126,15 @@ Framed cobalt badge (`src?`, `alt`, `fallback?`, `size?: 'sm' | 'md' | 'lg'`, `s
 
 All floating menus, popovers, tooltips, and cards render via `FloatingPortal` (`document.body`) so they are never clipped by parent containers.
 
-### `Dialog` & `AlertDialog`
-Modal `Window` overlay with Escape and optional backdrop dismissal.
+### `Dialog`, `Modal` & `AlertDialog`
+Modal `Window` overlay with Escape and optional backdrop dismissal (`Modal` is exported as an alias). Supports both controlled `open` and uncontrolled `defaultOpen` + `trigger` props, plus `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogFooter`.
 
 ```tsx
 <Dialog
-  open={open}
-  onOpenChange={setOpen}
+  trigger={<Button>Preferences</Button>}
   title="PREFERENCES"
   description="Configure audio output."
-  footer={<ChromeButton variant="pill" onClick={() => setOpen(false)}>Close</ChromeButton>}
+  footer={<Button>Close</Button>}
 />
 ```
 

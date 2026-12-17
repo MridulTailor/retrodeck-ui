@@ -131,6 +131,14 @@ export const EqualizerPanel: React.FC<EqualizerPanelProps> = ({
           <span className="wc-eq__scale-mark">-12 db</span>
         </div>
 
+        <div className="wc-eq__studs" aria-hidden="true">
+          <span className="wc-eq__stud-cross wc-eq__stud-cross--top" />
+          <span className="wc-eq__stud" />
+          <span className="wc-eq__stud-cross wc-eq__stud-cross--mid" />
+          <span className="wc-eq__stud" />
+          <span className="wc-eq__stud-cross wc-eq__stud-cross--bot" />
+        </div>
+
         <div className="wc-eq__bands">
           {EQ_BAND_LABELS.map((freq, idx) => (
             <VerticalSlider

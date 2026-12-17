@@ -11,13 +11,89 @@ import {
   StopIcon,
   Window,
 } from '../primitives';
-import { PixelDigits } from '../primitives/LcdDisplay';
 import { formatShortTime, formatTime } from './types';
 import type { AudioPlayerProps } from './AudioPlayer';
 
 function clamp(v: number, min: number, max: number) {
   return Math.min(max, Math.max(min, v));
 }
+
+/* Slender 7-segment bitmask [a,b,c,d,e,f,g] matching reference Hi-Fi OLED */
+const HIFI_SEG7: Record<string, [number, number, number, number, number, number, number]> = {
+  '0': [1, 1, 1, 1, 1, 1, 0],
+  '1': [0, 1, 1, 0, 0, 0, 0],
+  '2': [1, 1, 0, 1, 1, 0, 1],
+  '3': [1, 1, 1, 1, 0, 0, 1],
+  '4': [0, 1, 1, 0, 0, 1, 1],
+  '5': [1, 0, 1, 1, 0, 1, 1],
+  '6': [1, 0, 1, 1, 1, 1, 1],
+  '7': [1, 1, 1, 0, 0, 0, 0],
+  '8': [1, 1, 1, 1, 1, 1, 1],
+  '9': [1, 1, 1, 1, 0, 1, 1],
+};
+
+const HiFiOledClock: React.FC<{ value: string }> = ({ value }) => {
+  const chars = value.split('');
+  let cx = 0;
+  const nodes: React.ReactNode[] = [];
+
+  chars.forEach((ch, idx) => {
+    if (ch === ':') {
+      nodes.push(
+        <g key={`c-${idx}`}>
+          <rect x={cx + 0.5} y={4} width={1.5} height={1.8} fill="#d7dfff" />
+          <rect x={cx + 0.5} y={9.5} width={1.5} height={1.8} fill="#d7dfff" />
+        </g>
+      );
+      cx += 4.5;
+    } else {
+      const m = HIFI_SEG7[ch] ?? HIFI_SEG7['0'];
+      const w = 7.2;
+      const h = 14;
+      const t = 1.2;
+      const segs: Array<[number, number, number, number]> = [
+        [cx + 1, 0.5, w - 2, t],
+        [cx + w - t, 1.4, t, h / 2 - 1.6],
+        [cx + w - t, h / 2 + 0.5, t, h / 2 - 1.6],
+        [cx + 1, h - t + 0.5, w - 2, t],
+        [cx, h / 2 + 0.5, t, h / 2 - 1.6],
+        [cx, 1.4, t, h / 2 - 1.6],
+        [cx + 1, h / 2 - t / 2 + 0.2, w - 2, t],
+      ];
+      nodes.push(
+        <g key={`d-${idx}`}>
+          {segs.map(([sx, sy, sw, sh], sIdx) => (
+            <rect
+              key={sIdx}
+              x={sx}
+              y={sy}
+              width={sw}
+              height={sh}
+              rx={0.3}
+              fill={m[sIdx] ? '#eef2ff' : 'rgba(116, 134, 255, 0.14)'}
+              style={m[sIdx] ? { filter: 'drop-shadow(0 0 1.4px rgba(102, 124, 255, 0.9))' } : undefined}
+            />
+          ))}
+        </g>
+      );
+      cx += 10.2;
+    }
+  });
+
+  const totalW = Math.max(1, cx - 2);
+  return (
+    <svg
+      width={totalW}
+      height={15}
+      viewBox={`0 0 ${totalW} 15`}
+      role="img"
+      aria-label={`Elapsed ${value}`}
+      style={{ display: 'block', flexShrink: 0 }}
+    >
+      {nodes}
+    </svg>
+  );
+};
 
 export const StudioHiFiDeck: React.FC<AudioPlayerProps> = ({
   title = 'RETRODECK HI-FI',
@@ -67,15 +143,6 @@ export const StudioHiFiDeck: React.FC<AudioPlayerProps> = ({
     return out;
   }, [status, currentTime]);
 
-  const statusGlyph =
-    status === 'playing' ? (
-      <PlayIcon size={8} />
-    ) : status === 'paused' ? (
-      <PauseIcon size={8} />
-    ) : (
-      <StopIcon size={7} />
-    );
-
   return (
     <Window
       title={title.includes('AUDIO') ? 'RETRODECK HI-FI' : title}
@@ -86,21 +153,45 @@ export const StudioHiFiDeck: React.FC<AudioPlayerProps> = ({
       onClose={onClose}
       className={`rd-hifi-deck ${className}`.trim()}
     >
-      {/* Row 1: Dual Jet-Black VFD OLED Displays (Clock + Track Marquee) */}
+      {/* Top chassis alignment pinholes */}
+      <div className="rd-hifi__top-dots" aria-hidden="true">
+        <span className="rd-hifi__top-dots-left">
+          <i className="rd-hifi__pinhole" />
+        </span>
+        <span className="rd-hifi__top-dots-right">
+          <i className="rd-hifi__pinhole" />
+          <i className="rd-hifi__pinhole" />
+          <i className="rd-hifi__pinhole" />
+        </span>
+      </div>
+
+      {/* Row 1: Dual Smoked-Acrylic Beveled VFD OLED Displays */}
       <div className="rd-hifi__top-screens">
-        <LcdDisplay className="rd-hifi__clock-lcd" scanlines>
-          <div className="rd-hifi__clock-inner">
-            <div className="rd-hifi__clock-top">
-              <span className="rd-hifi__state-icon" aria-label={`Status: ${status}`}>
-                {statusGlyph}
-              </span>
-              <PixelDigits
-                value={displayTime}
-                pixelSize={1.85}
-                aria-label={`Elapsed ${displayTime}`}
-              />
+        <div className="rd-hifi__side-dots" aria-hidden="true">
+          <i className="rd-hifi__pinhole" />
+          <i className="rd-hifi__pinhole" />
+          <i className="rd-hifi__pinhole" />
+          <i className="rd-hifi__pinhole" />
+          <i className="rd-hifi__pinhole" />
+        </div>
+        <LcdDisplay className="rd-hifi__clock-lcd" scanlines={false}>
+          <div className="rd-hifi__clock-upper">
+            <div className="rd-hifi__matrix-glyph" aria-label={`Status: ${status}`}>
+              {Array.from({ length: 16 }).map((_, idx) => (
+                <span
+                  key={idx}
+                  className={`rd-hifi__matrix-dot ${
+                    status === 'playing' || (status === 'paused' && idx % 2 === 0)
+                      ? 'rd-hifi__matrix-dot--lit'
+                      : ''
+                  }`}
+                />
+              ))}
             </div>
-            <div className="rd-hifi__mini-eq" aria-hidden="true">
+            <HiFiOledClock value={displayTime} />
+          </div>
+          <div className="rd-hifi__clock-lower" aria-hidden="true">
+            <div className="rd-hifi__mini-eq">
               {eqMiniBars.map((h, col) => (
                 <div key={col} className="rd-hifi__mini-eq-col">
                   {Array.from({ length: 5 }).map((_, row) => (
@@ -174,32 +265,40 @@ export const StudioHiFiDeck: React.FC<AudioPlayerProps> = ({
           </button>
         </div>
 
-        <JogDial
-          value={clamp(currentTime, 0, safeDuration)}
-          min={0}
-          max={safeDuration}
-          step={0.5}
-          unitsPerRevolution={Math.max(5, safeDuration / 2)}
-          size={44}
-          ticks={20}
-          label="JOG SCRUB"
-          aria-label="Track seek position"
-          title={`Scrub: ${formatTime(currentTime)} / ${formatTime(duration)}`}
-          onChange={(sec) => onSeek?.(sec)}
-        />
-
-        <JogDial
-          value={volume}
-          min={0}
-          max={100}
-          step={2}
-          size={32}
-          ticks={16}
-          label="VOL"
-          aria-label="Volume"
-          title={`Volume: ${Math.round(volume)}%`}
-          onChange={(vol) => onVolumeChange?.(vol)}
-        />
+        <div className="rd-hifi__dials-center">
+          <span className="rd-hifi__dial-mark rd-hifi__dial-mark--h" aria-hidden="true" />
+          <div className="rd-hifi__dial-slot">
+            <span className="rd-hifi__dial-mark rd-hifi__dial-mark--v" aria-hidden="true" />
+            <JogDial
+              value={clamp(currentTime, 0, safeDuration)}
+              min={0}
+              max={safeDuration}
+              step={0.5}
+              unitsPerRevolution={Math.max(5, safeDuration / 2)}
+              size={50}
+              ticks={0}
+              aria-label="Track seek position"
+              title={`Scrub: ${formatTime(currentTime)} / ${formatTime(duration)}`}
+              onChange={(sec) => onSeek?.(sec)}
+            />
+          </div>
+          <span className="rd-hifi__dial-mark rd-hifi__dial-mark--h" aria-hidden="true" />
+          <div className="rd-hifi__dial-slot">
+            <span className="rd-hifi__dial-mark rd-hifi__dial-mark--v" aria-hidden="true" />
+            <JogDial
+              value={volume}
+              min={0}
+              max={100}
+              step={2}
+              size={38}
+              ticks={0}
+              aria-label="Volume"
+              title={`Volume: ${Math.round(volume)}%`}
+              onChange={(vol) => onVolumeChange?.(vol)}
+            />
+          </div>
+          <span className="rd-hifi__dial-mark rd-hifi__dial-mark--h" aria-hidden="true" />
+        </div>
 
         <div className="rd-hifi__flags-col">
           <button
@@ -227,80 +326,84 @@ export const StudioHiFiDeck: React.FC<AudioPlayerProps> = ({
         </div>
       </div>
 
-      {/* Row 3: Machined Conical-Well Brushed Aluminum Transport Row */}
+      {/* Row 3: Machined Conical-Well Raised Aluminum Transport Row */}
       <div className="rd-hifi__transport-row" role="group" aria-label="Playback transport">
         <div className="rd-hifi__transport-wells">
-          <button
-            type="button"
-            className="rd-hifi__well-btn"
-            aria-label="Previous track"
-            title="Previous"
-            onClick={onPrev}
-          >
-            <span className="rd-hifi__well-cap">
-              <PrevIcon size={8} />
-            </span>
-          </button>
-          <button
-            type="button"
-            className={`rd-hifi__well-btn ${status === 'playing' ? 'rd-hifi__well-btn--on' : ''}`}
-            aria-label="Play"
-            aria-pressed={status === 'playing'}
-            title="Play"
-            onClick={onPlay}
-          >
-            <span className="rd-hifi__well-cap">
-              <PlayIcon size={9} />
-            </span>
-          </button>
-          <button
-            type="button"
-            className={`rd-hifi__well-btn ${status === 'paused' ? 'rd-hifi__well-btn--on' : ''}`}
-            aria-label="Pause"
-            aria-pressed={status === 'paused'}
-            title="Pause"
-            onClick={onPause}
-          >
-            <span className="rd-hifi__well-cap">
-              <PauseIcon size={8} />
-            </span>
-          </button>
-          <button
-            type="button"
-            className={`rd-hifi__well-btn ${status === 'stopped' ? 'rd-hifi__well-btn--on' : ''}`}
-            aria-label="Stop"
-            aria-pressed={status === 'stopped'}
-            title="Stop"
-            onClick={onStop}
-          >
-            <span className="rd-hifi__well-cap">
-              <StopIcon size={7} />
-            </span>
-          </button>
-          <button
-            type="button"
-            className="rd-hifi__well-btn"
-            aria-label="Next track"
-            title="Next"
-            onClick={onNext}
-          >
-            <span className="rd-hifi__well-cap">
-              <NextIcon size={8} />
-            </span>
-          </button>
+          {(
+            [
+              {
+                label: 'Previous track',
+                title: 'Previous',
+                active: false,
+                onClick: onPrev,
+                icon: <PrevIcon size={7} />,
+              },
+              {
+                label: 'Play',
+                title: 'Play',
+                active: status === 'playing',
+                pressedAttr: status === 'playing',
+                onClick: onPlay,
+                icon: <PlayIcon size={7} />,
+              },
+              {
+                label: 'Pause',
+                title: 'Pause',
+                active: status === 'paused',
+                pressedAttr: status === 'paused',
+                onClick: onPause,
+                icon: <PauseIcon size={7} />,
+              },
+              {
+                label: 'Stop',
+                title: 'Stop',
+                active: status === 'stopped',
+                pressedAttr: status === 'stopped',
+                onClick: onStop,
+                icon: <StopIcon size={6} />,
+              },
+              {
+                label: 'Next track',
+                title: 'Next',
+                active: false,
+                onClick: onNext,
+                icon: <NextIcon size={7} />,
+              },
+            ] as const
+          ).map((btn) => (
+            <div key={btn.label} className="rd-hifi__t-unit">
+              <span className="rd-hifi__t-pin" aria-hidden="true" />
+              <button
+                type="button"
+                className={`rd-hifi__well-btn ${btn.active ? 'rd-hifi__well-btn--on' : ''}`}
+                aria-label={btn.label}
+                aria-pressed={'pressedAttr' in btn ? btn.pressedAttr : undefined}
+                title={btn.title}
+                onClick={btn.onClick}
+              >
+                <span className="rd-hifi__well-cap" aria-hidden="true" />
+              </button>
+              <span className="rd-hifi__t-glyph" aria-hidden="true">
+                {btn.icon}
+              </span>
+            </div>
+          ))}
         </div>
 
-        <button
-          type="button"
-          className="rd-hifi__well-btn rd-hifi__well-btn--tiny"
-          aria-label="Open file"
-          title="Open audio file"
-          onClick={onEject}
-        >
-          <span className="rd-hifi__well-cap">
-            <EjectIcon size={7} />
+        <div className="rd-hifi__t-unit">
+          <button
+            type="button"
+            className="rd-hifi__well-btn rd-hifi__well-btn--tiny"
+            aria-label="Open file"
+            title="Open audio file"
+            onClick={onEject}
+          >
+            <span className="rd-hifi__well-cap" aria-hidden="true" />
+          </button>
+          <span className="rd-hifi__t-glyph" aria-hidden="true">
+            <EjectIcon size={6} />
           </span>
-        </button>
+        </div>
       </div>
     </Window>
   );

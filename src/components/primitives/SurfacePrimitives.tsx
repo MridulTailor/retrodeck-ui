@@ -1,0 +1,366 @@
+import React from 'react';
+import { PillToggle } from './PillToggle';
+
+/* ---------- Button (Standard Library Alias + Variants/Sizes) ---------- */
+export type ButtonVariant =
+  | 'default'
+  | 'secondary'
+  | 'outline'
+  | 'destructive'
+  | 'ghost'
+  | 'pill'
+  | 'round'
+  | 'round-sm'
+  | 'square';
+
+export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
+
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  pressed?: boolean;
+}
+
+export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  (
+    {
+      variant = 'default',
+      size = 'md',
+      pressed = false,
+      className = '',
+      type = 'button',
+      children,
+      ...rest
+    },
+    ref
+  ) => {
+    const baseVariant =
+      variant === 'round' || variant === 'round-sm' || variant === 'square'
+        ? variant
+        : 'pill';
+
+    const semanticClass =
+      variant === 'default' ||
+      variant === 'secondary' ||
+      variant === 'outline' ||
+      variant === 'destructive' ||
+      variant === 'ghost'
+        ? `wc-btn--${variant}`
+        : '';
+
+    const sizeClass =
+      baseVariant === 'pill' && size !== 'md' ? `wc-btn--size-${size}` : '';
+
+    return (
+      <button
+        ref={ref}
+        type={type}
+        className={`wc-btn wc-btn--${baseVariant} ${semanticClass} ${sizeClass} ${
+          pressed ? 'wc-btn--pressed' : ''
+        } ${className}`.trim()}
+        aria-pressed={pressed || undefined}
+        {...rest}
+      >
+        <span className="wc-btn__cap">{children}</span>
+      </button>
+    );
+  }
+);
+
+Button.displayName = 'Button';
+
+/* ---------- Card Compound Components ---------- */
+export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+  variant?: 'default' | 'lcd' | 'recess';
+  interactive?: boolean;
+}
+
+export const Card = React.forwardRef<HTMLDivElement, CardProps>(
+  ({ variant = 'default', interactive = false, className = '', children, ...rest }, ref) => {
+    const shellClass =
+      variant === 'lcd'
+        ? 'wc-lcd wc-card wc-card--lcd'
+        : variant === 'recess'
+          ? 'wc-recess wc-card wc-card--recess'
+          : 'wc-window wc-card';
+
+    return (
+      <div
+        ref={ref}
+        className={`${shellClass} ${interactive ? 'wc-card--interactive' : ''} ${className}`.trim()}
+        {...rest}
+      >
+        {children}
+      </div>
+    );
+  }
+);
+Card.displayName = 'Card';
+
+export const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className = '', children, ...rest }, ref) => (
+    <div ref={ref} className={`wc-card__header ${className}`.trim()} {...rest}>
+      {children}
+    </div>
+  )
+);
+CardHeader.displayName = 'CardHeader';
+
+export const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(
+  ({ className = '', children, ...rest }, ref) => (
+    <h3 ref={ref} className={`wc-card__title ${className}`.trim()} {...rest}>
+      {children}
+    </h3>
+  )
+);
+CardTitle.displayName = 'CardTitle';
+
+export const CardDescription = React.forwardRef<
+  HTMLParagraphElement,
+  React.HTMLAttributes<HTMLParagraphElement>
+>(({ className = '', children, ...rest }, ref) => (
+  <p ref={ref} className={`wc-card__description ${className}`.trim()} {...rest}>
+    {children}
+  </p>
+));
+CardDescription.displayName = 'CardDescription';
+
+export const CardContent = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className = '', children, ...rest }, ref) => (
+    <div ref={ref} className={`wc-card__content ${className}`.trim()} {...rest}>
+      {children}
+    </div>
+  )
+);
+CardContent.displayName = 'CardContent';
+
+export const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
+  ({ className = '', children, ...rest }, ref) => (
+    <div ref={ref} className={`wc-card__footer ${className}`.trim()} {...rest}>
+      {children}
+    </div>
+  )
+);
+CardFooter.displayName = 'CardFooter';
+
+/* ---------- Badge ---------- */
+export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
+  variant?: 'default' | 'secondary' | 'accent' | 'lcd' | 'outline';
+}
+
+export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
+  ({ variant = 'default', className = '', children, ...rest }, ref) => (
+    <span ref={ref} className={`wc-badge wc-badge--${variant} ${className}`.trim()} {...rest}>
+      {children}
+    </span>
+  )
+);
+Badge.displayName = 'Badge';
+
+/* ---------- Alert ---------- */
+export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+  variant?: 'default' | 'info' | 'destructive';
+  title?: React.ReactNode;
+  icon?: React.ReactNode;
+}
+
+export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
+  ({ variant = 'default', title, icon, className = '', children, ...rest }, ref) => (
+    <div
+      ref={ref}
+      role="alert"
+      className={`wc-recess wc-alert wc-alert--${variant} ${className}`.trim()}
+      {...rest}
+    >
+      {icon && <span className="wc-alert__icon" aria-hidden="true">{icon}</span>}
+      <div className="wc-alert__body">
+        {title && <div className="wc-alert__title">{title}</div>}
+        {children}
+      </div>
+    </div>
+  )
+);
+Alert.displayName = 'Alert';
+
+export const AlertTitle: React.FC<React.HTMLAttributes<HTMLHeadingElement>> = ({
+  className = '',
+  children,
+  ...rest
+}) => (
+  <h5 className={`wc-alert__title ${className}`.trim()} {...rest}>
+    {children}
+  </h5>
+);
+
+export const AlertDescription: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
+  className = '',
+  children,
+  ...rest
+}) => (
+  <div className={`wc-alert__desc ${className}`.trim()} {...rest}>
+    {children}
+  </div>
+);
+
+/* ---------- Toggle (Standalone Pressed/Active Button) ---------- */
+export interface ToggleProps {
+  pressed?: boolean;
+  defaultPressed?: boolean;
+  onPressedChange?: (pressed: boolean) => void;
+  active?: boolean;
+  onChange?: (active: boolean) => void;
+  round?: boolean;
+  led?: boolean;
+  disabled?: boolean;
+  title?: string;
+  'aria-label'?: string;
+  className?: string;
+  style?: React.CSSProperties;
+  children: React.ReactNode;
+}
+
+export const Toggle: React.FC<ToggleProps> = ({
+  pressed,
+  defaultPressed = false,
+  onPressedChange,
+  active,
+  onChange,
+  round,
+  led,
+  disabled,
+  title,
+  'aria-label': ariaLabel,
+  className,
+  style,
+  children,
+}) => {
+  const controlled = pressed !== undefined ? pressed : active;
+  return (
+    <PillToggle
+      active={controlled}
+      defaultActive={defaultPressed}
+      onChange={(next) => {
+        onPressedChange?.(next);
+        onChange?.(next);
+      }}
+      round={round}
+      led={led}
+      disabled={disabled}
+      title={title}
+      aria-label={ariaLabel}
+      className={className}
+      style={style}
+    >
+      {children}
+    </PillToggle>
+  );
+};
+
+/* ---------- Stack, Grid, Heading & Text ---------- */
+export interface StackProps extends React.HTMLAttributes<HTMLDivElement> {
+  direction?: 'row' | 'column';
+  gap?: number | string;
+  align?: React.CSSProperties['alignItems'];
+  justify?: React.CSSProperties['justifyContent'];
+  wrap?: boolean;
+}
+
+export const Stack = React.forwardRef<HTMLDivElement, StackProps>(
+  (
+    {
+      direction = 'column',
+      gap = 8,
+      align,
+      justify,
+      wrap = false,
+      style,
+      className = '',
+      children,
+      ...rest
+    },
+    ref
+  ) => (
+    <div
+      ref={ref}
+      className={`wc-stack-layout ${className}`.trim()}
+      style={{
+        display: 'flex',
+        flexDirection: direction,
+        gap,
+        ...(align ? { alignItems: align } : {}),
+        ...(justify ? { justifyContent: justify } : {}),
+        ...(wrap ? { flexWrap: 'wrap' } : {}),
+        ...style,
+      }}
+      {...rest}
+    >
+      {children}
+    </div>
+  )
+);
+Stack.displayName = 'Stack';
+
+export interface GridProps extends React.HTMLAttributes<HTMLDivElement> {
+  columns?: number | string;
+  gap?: number | string;
+  align?: React.CSSProperties['alignItems'];
+}
+
+export const Grid = React.forwardRef<HTMLDivElement, GridProps>(
+  ({ columns = 2, gap = 10, align, style, className = '', children, ...rest }, ref) => (
+    <div
+      ref={ref}
+      className={`wc-grid-layout ${className}`.trim()}
+      style={{
+        display: 'grid',
+        gridTemplateColumns:
+          typeof columns === 'number'
+            ? `repeat(${Math.max(1, columns)}, minmax(0, 1fr))`
+            : columns,
+        gap,
+        ...(align ? { alignItems: align } : {}),
+        ...style,
+      }}
+      {...rest}
+    >
+      {children}
+    </div>
+  )
+);
+Grid.displayName = 'Grid';
+
+export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
+  as?: 'h1' | 'h2' | 'h3' | 'h4';
+  variant?: 'default' | 'oled' | 'pixel';
+}
+
+export const Heading: React.FC<HeadingProps> = ({
+  as: Tag = 'h3',
+  variant = 'default',
+  className = '',
+  children,
+  ...rest
+}) => (
+  <Tag className={`wc-heading wc-heading--${variant} ${className}`.trim()} {...rest}>
+    {children}
+  </Tag>
+);
+
+export interface TextProps extends React.HTMLAttributes<HTMLSpanElement> {
+  as?: 'span' | 'p' | 'div';
+  variant?: 'default' | 'muted' | 'oled' | 'pixel';
+  size?: 'xs' | 'sm' | 'md';
+}
+
+export const Text: React.FC<TextProps> = ({
+  as: Tag = 'span',
+  variant = 'default',
+  size = 'sm',
+  className = '',
+  children,
+  ...rest
+}) => (
+  <Tag className={`wc-text wc-text--${variant} wc-text--${size} ${className}`.trim()} {...rest}>
+    {children}
+  </Tag>
+);

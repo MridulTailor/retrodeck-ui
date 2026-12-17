@@ -1,34 +1,48 @@
-import React, { createContext, useContext, useId, useRef } from 'react';
+import React, { createContext, useContext, useId, useRef, useState } from 'react';
 
 /* ---------- Checkbox ---------- */
 export interface CheckboxProps {
-  checked: boolean | 'indeterminate';
-  onCheckedChange: (checked: boolean) => void;
+  checked?: boolean | 'indeterminate';
+  defaultChecked?: boolean | 'indeterminate';
+  onCheckedChange?: (checked: boolean) => void;
   label?: React.ReactNode;
   disabled?: boolean;
   id?: string;
   'aria-label'?: string;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 export const Checkbox: React.FC<CheckboxProps> = ({
-  checked,
+  checked: controlledChecked,
+  defaultChecked = false,
   onCheckedChange,
   label,
   disabled = false,
   id,
   'aria-label': ariaLabel,
   className = '',
+  style,
 }) => {
+  const [internalChecked, setInternalChecked] = useState<boolean | 'indeterminate'>(defaultChecked);
+  const checked = controlledChecked !== undefined ? controlledChecked : internalChecked;
   const autoId = useId();
   const inputId = id ?? autoId;
   const isChecked = checked === true;
   const isIndeterminate = checked === 'indeterminate';
 
+  const handleToggle = () => {
+    if (disabled) return;
+    const next = !isChecked;
+    if (controlledChecked === undefined) setInternalChecked(next);
+    onCheckedChange?.(next);
+  };
+
   return (
     <label
       htmlFor={inputId}
       className={`wc-checkbox-wrap ${disabled ? 'wc-checkbox-wrap--disabled' : ''} ${className}`.trim()}
+      style={style}
     >
       <button
         id={inputId}
@@ -38,7 +52,7 @@ export const Checkbox: React.FC<CheckboxProps> = ({
         aria-label={ariaLabel}
         disabled={disabled}
         className={`wc-checkbox ${isChecked || isIndeterminate ? 'wc-checkbox--checked' : ''}`}
-        onClick={() => !disabled && onCheckedChange(!isChecked)}
+        onClick={handleToggle}
       >
         {isChecked && (
           <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -58,31 +72,45 @@ export const Checkbox: React.FC<CheckboxProps> = ({
 
 /* ---------- Switch ---------- */
 export interface SwitchProps {
-  checked: boolean;
-  onCheckedChange: (checked: boolean) => void;
+  checked?: boolean;
+  defaultChecked?: boolean;
+  onCheckedChange?: (checked: boolean) => void;
   label?: React.ReactNode;
   disabled?: boolean;
   id?: string;
   'aria-label'?: string;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 export const Switch: React.FC<SwitchProps> = ({
-  checked,
+  checked: controlledChecked,
+  defaultChecked = false,
   onCheckedChange,
   label,
   disabled = false,
   id,
   'aria-label': ariaLabel,
   className = '',
+  style,
 }) => {
+  const [internalChecked, setInternalChecked] = useState(defaultChecked);
+  const checked = controlledChecked !== undefined ? controlledChecked : internalChecked;
   const autoId = useId();
   const switchId = id ?? autoId;
+
+  const handleToggle = () => {
+    if (disabled) return;
+    const next = !checked;
+    if (controlledChecked === undefined) setInternalChecked(next);
+    onCheckedChange?.(next);
+  };
 
   return (
     <label
       htmlFor={switchId}
       className={`wc-switch-wrap ${disabled ? 'wc-switch-wrap--disabled' : ''} ${className}`.trim()}
+      style={style}
     >
       <button
         id={switchId}
@@ -92,7 +120,7 @@ export const Switch: React.FC<SwitchProps> = ({
         aria-label={ariaLabel}
         disabled={disabled}
         className={`wc-switch ${checked ? 'wc-switch--checked' : ''}`}
-        onClick={() => !disabled && onCheckedChange(!checked)}
+        onClick={handleToggle}
       >
         <span className="wc-switch__thumb" aria-hidden="true" />
       </button>
@@ -111,25 +139,36 @@ interface RadioGroupCtxValue {
 const RadioGroupContext = createContext<RadioGroupCtxValue | null>(null);
 
 export interface RadioGroupProps {
-  value: string;
-  onValueChange: (value: string) => void;
+  value?: string;
+  defaultValue?: string;
+  onValueChange?: (value: string) => void;
   orientation?: 'vertical' | 'horizontal';
   disabled?: boolean;
   'aria-label'?: string;
   className?: string;
+  style?: React.CSSProperties;
   children: React.ReactNode;
 }
 
 export const RadioGroup: React.FC<RadioGroupProps> = ({
-  value,
+  value: controlledValue,
+  defaultValue = '',
   onValueChange,
   orientation = 'vertical',
   disabled = false,
   'aria-label': ariaLabel,
   className = '',
+  style,
   children,
 }) => {
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const value = controlledValue !== undefined ? controlledValue : internalValue;
   const groupRef = useRef<HTMLDivElement | null>(null);
+
+  const handleSelect = (nextVal: string) => {
+    if (controlledValue === undefined) setInternalValue(nextVal);
+    onValueChange?.(nextVal);
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (disabled || !groupRef.current) return;
@@ -154,18 +193,19 @@ export const RadioGroup: React.FC<RadioGroupProps> = ({
     const nextValue = target.getAttribute('data-value');
     target.focus();
     if (nextValue !== null) {
-      onValueChange(nextValue);
+      handleSelect(nextValue);
     }
   };
 
   return (
-    <RadioGroupContext.Provider value={{ value, onValueChange, disabled }}>
+    <RadioGroupContext.Provider value={{ value, onValueChange: handleSelect, disabled }}>
       <div
         ref={groupRef}
         role="radiogroup"
         aria-label={ariaLabel}
         aria-orientation={orientation}
         className={`wc-radiogroup ${orientation === 'horizontal' ? 'wc-radiogroup--horizontal' : ''} ${className}`.trim()}
+        style={style}
         onKeyDown={handleKeyDown}
       >
         {children}

@@ -8,12 +8,10 @@ interface TabsCtxValue {
 
 const TabsContext = createContext<TabsCtxValue | null>(null);
 
-export interface TabsProps {
+export interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  className?: string;
-  children: React.ReactNode;
 }
 
 export const Tabs: React.FC<TabsProps> = ({
@@ -22,6 +20,7 @@ export const Tabs: React.FC<TabsProps> = ({
   onValueChange,
   className = '',
   children,
+  ...rest
 }) => {
   const [internalValue, setInternalValue] = useState(defaultValue);
   const baseId = useId();
@@ -36,23 +35,22 @@ export const Tabs: React.FC<TabsProps> = ({
 
   return (
     <TabsContext.Provider value={{ value: activeValue, onValueChange: handleChange, baseId }}>
-      <div className={`wc-tabs ${className}`.trim()}>{children}</div>
+      <div className={`wc-tabs ${className}`.trim()} {...rest}>
+        {children}
+      </div>
     </TabsContext.Provider>
   );
 };
 
-export interface TabsListProps {
-  'aria-label'?: string;
-  className?: string;
-  children: React.ReactNode;
-}
+export interface TabsListProps extends React.HTMLAttributes<HTMLDivElement> {}
 
 export const TabsList: React.FC<TabsListProps> = ({
   'aria-label': ariaLabel,
   className = '',
   children,
+  ...rest
 }) => (
-  <div role="tablist" aria-label={ariaLabel} className={`wc-tabs__list ${className}`.trim()}>
+  <div role="tablist" aria-label={ariaLabel} className={`wc-tabs__list ${className}`.trim()} {...rest}>
     {children}
   </div>
 );
@@ -92,16 +90,15 @@ export const TabsTrigger: React.FC<TabsTriggerProps> = ({
   );
 };
 
-export interface TabsContentProps {
+export interface TabsContentProps extends React.HTMLAttributes<HTMLDivElement> {
   value: string;
-  className?: string;
-  children: React.ReactNode;
 }
 
 export const TabsContent: React.FC<TabsContentProps> = ({
   value,
   className = '',
   children,
+  ...rest
 }) => {
   const ctx = useContext(TabsContext);
   if (ctx?.value !== value) return null;
@@ -115,6 +112,7 @@ export const TabsContent: React.FC<TabsContentProps> = ({
       role="tabpanel"
       aria-labelledby={tabId}
       className={`wc-tabs__content ${className}`.trim()}
+      {...rest}
     >
       {children}
     </div>

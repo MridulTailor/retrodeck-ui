@@ -1,17 +1,19 @@
 import React, { useCallback, useRef, useState } from 'react';
 
 export interface HorizontalSliderProps {
-  value: number;
+  value?: number;
+  defaultValue?: number;
   min?: number;
   max?: number;
   step?: number;
-  onChange: (value: number) => void;
+  onChange?: (value: number) => void;
   showFill?: boolean;
   disabled?: boolean;
   thumbWidth?: number;
-  'aria-label': string;
+  'aria-label'?: string;
   title?: string;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 const clamp = (val: number, min: number, max: number) => Math.min(max, Math.max(min, val));
@@ -22,7 +24,8 @@ const snapStep = (raw: number, min: number, max: number, step: number) => {
 };
 
 export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
-  value,
+  value: controlledValue,
+  defaultValue = 50,
   min = 0,
   max = 100,
   step = 1,
@@ -30,12 +33,23 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
   showFill = true,
   disabled = false,
   thumbWidth = 16,
-  'aria-label': ariaLabel,
+  'aria-label': ariaLabel = 'Slider',
   title,
   className = '',
+  style,
 }) => {
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const value = controlledValue !== undefined ? controlledValue : internalValue;
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [dragging, setDragging] = useState(false);
+
+  const commit = useCallback(
+    (nextVal: number) => {
+      if (controlledValue === undefined) setInternalValue(nextVal);
+      onChange?.(nextVal);
+    },
+    [controlledValue, onChange]
+  );
 
   const ratio = max === min ? 0 : clamp((value - min) / (max - min), 0, 1);
 
@@ -44,9 +58,9 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
       if (!trackRef.current || disabled) return;
       const rect = trackRef.current.getBoundingClientRect();
       const rawRatio = clamp((clientX - rect.left) / Math.max(1, rect.width), 0, 1);
-      onChange(snapStep(min + rawRatio * (max - min), min, max, step));
+      commit(snapStep(min + rawRatio * (max - min), min, max, step));
     },
-    [disabled, max, min, onChange, step]
+    [commit, disabled, max, min, step]
   );
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -76,7 +90,7 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
     else return;
 
     e.preventDefault();
-    onChange(Number(clamp(next, min, max).toFixed(4)));
+    commit(Number(clamp(next, min, max).toFixed(4)));
   };
 
   return (
@@ -91,6 +105,7 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
       aria-disabled={disabled || undefined}
       title={title}
       className={`wc-hslider ${dragging ? 'wc-hslider--dragging' : ''} ${disabled ? 'wc-hslider--disabled' : ''} ${className}`.trim()}
+      style={style}
       onPointerDown={handlePointerDown}
       onKeyDown={handleKeyDown}
     >

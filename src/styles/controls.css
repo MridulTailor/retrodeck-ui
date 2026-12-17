@@ -785,8 +785,10 @@
 
 .wc-avatar__status {
   position: absolute;
-  right: -2px;
-  bottom: -2px;
+  right: 1px;
+  bottom: 1px;
+  width: 6px;
+  height: 6px;
 }
 
 /* ---------- Collapsible ---------- */
@@ -1042,4 +1044,249 @@
 .wc-otp__slot:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* ---------- Card, Badge, Alert, Typography & Button Sizes ---------- */
+.wc-card {
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.wc-card--interactive {
+  cursor: pointer;
+  transition: transform 80ms ease, filter 80ms ease;
+}
+
+.wc-card--interactive:hover {
+  filter: brightness(1.03);
+}
+
+.wc-card--interactive:active {
+  transform: translateY(1px);
+}
+
+.wc-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wc-card__title {
+  margin: 0;
+  font-family: var(--wc-font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--wc-ink-dark);
+}
+
+.wc-card--lcd .wc-card__title {
+  color: #ffffff;
+}
+
+.wc-card__description {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--wc-ink-muted);
+}
+
+.wc-card--lcd .wc-card__description {
+  color: var(--wc-lcd-text);
+  opacity: 0.82;
+}
+
+.wc-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wc-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.wc-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--wc-radius-pill);
+  border: 1px solid #353b45;
+  background: linear-gradient(180deg, #f4f6f8 0%, #d4d9df 58%, #adb4be 100%);
+  color: var(--wc-ink-dark);
+  font-family: var(--wc-font-pixel);
+  font-size: 7.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  -webkit-font-smoothing: none;
+  box-sizing: border-box;
+}
+
+.wc-badge--accent {
+  border-color: var(--wc-cobalt-border);
+  background: linear-gradient(180deg, var(--wc-cobalt-top) 0%, var(--wc-cobalt-mid) 56%, var(--wc-cobalt-bot) 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(4, 10, 28, 0.7);
+}
+
+.wc-badge--lcd {
+  background: #040812;
+  border-color: #1c283c;
+  color: var(--wc-lcd-text);
+}
+
+.wc-badge--outline {
+  background: transparent;
+  border-color: currentColor;
+  color: var(--wc-ink-dark);
+}
+
+.wc-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: 10.5px;
+  color: var(--wc-ink-dark);
+  box-sizing: border-box;
+}
+
+.wc-alert--info {
+  border-color: var(--wc-cobalt-border);
+}
+
+.wc-alert--destructive {
+  border-color: #8f2424;
+  color: #5c1010;
+}
+
+.wc-alert__icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.wc-alert__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wc-alert__title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.wc-alert__desc {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.wc-btn--size-sm {
+  height: 15px;
+  padding: 0 6px;
+  font-size: 7px;
+}
+
+.wc-btn--size-lg {
+  height: 22px;
+  padding: 0 12px;
+  font-size: 8.5px;
+}
+
+.wc-btn--size-icon {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+}
+
+.wc-btn--destructive {
+  border-color: #691414;
+  color: #8c1616;
+}
+
+.wc-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.wc-heading {
+  margin: 0;
+  font-family: var(--wc-font-sans);
+  font-weight: 800;
+  color: var(--wc-ink-dark);
+}
+
+.wc-heading--oled {
+  color: var(--wc-lcd-text);
+}
+
+.wc-heading--pixel {
+  font-family: var(--wc-font-pixel);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  -webkit-font-smoothing: none;
+}
+
+.wc-text {
+  font-family: var(--wc-font-sans);
+  color: var(--wc-ink-dark);
+}
+
+.wc-text--muted {
+  color: var(--wc-ink-muted);
+}
+
+.wc-text--oled {
+  color: var(--wc-lcd-text);
+}
+
+.wc-text--pixel {
+  font-family: var(--wc-font-pixel);
+  -webkit-font-smoothing: none;
+}
+
+.wc-text--xs {
+  font-size: 9px;
+}
+
+.wc-text--sm {
+  font-size: 10.5px;
+}
+
+.wc-text--md {
+  font-size: 12px;
+}
+
+.wc-dialog__header {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wc-dialog__title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--wc-ink-dark);
+}
+
+.wc-dialog-trigger {
+  display: inline-flex;
 }

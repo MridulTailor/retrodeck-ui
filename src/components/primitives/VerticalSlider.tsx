@@ -1,22 +1,25 @@
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 
 export interface VerticalSliderProps {
-  value: number;
+  value?: number;
+  defaultValue?: number;
   min?: number;
   max?: number;
   step?: number;
-  onChange: (value: number) => void;
+  onChange?: (value: number) => void;
   label?: string;
   height?: number;
   disabled?: boolean;
-  'aria-label': string;
+  'aria-label'?: string;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 const clamp = (val: number, min: number, max: number) => Math.min(max, Math.max(min, val));
 
 export const VerticalSlider: React.FC<VerticalSliderProps> = ({
-  value,
+  value: controlledValue,
+  defaultValue = 0,
   min = -12,
   max = 12,
   step = 0.5,
@@ -24,11 +27,22 @@ export const VerticalSlider: React.FC<VerticalSliderProps> = ({
   label,
   height = 66,
   disabled = false,
-  'aria-label': ariaLabel,
+  'aria-label': ariaLabel = 'Slider',
   className = '',
+  style,
 }) => {
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const value = controlledValue !== undefined ? controlledValue : internalValue;
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const ratio = max === min ? 0.5 : clamp((value - min) / (max - min), 0, 1);
+
+  const commit = useCallback(
+    (nextVal: number) => {
+      if (controlledValue === undefined) setInternalValue(nextVal);
+      onChange?.(nextVal);
+    },
+    [controlledValue, onChange]
+  );
 
   const updateFromClientY = useCallback(
     (clientY: number) => {
@@ -39,9 +53,9 @@ export const VerticalSlider: React.FC<VerticalSliderProps> = ({
       const rawRatio = clamp(1 - (clientY - (rect.top + pad)) / usable, 0, 1);
       const rawValue = min + rawRatio * (max - min);
       const stepped = Math.round((rawValue - min) / step) * step + min;
-      onChange(Number(clamp(stepped, min, max).toFixed(4)));
+      commit(Number(clamp(stepped, min, max).toFixed(4)));
     },
-    [disabled, max, min, onChange, step]
+    [commit, disabled, max, min, step]
   );
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -61,7 +75,7 @@ export const VerticalSlider: React.FC<VerticalSliderProps> = ({
   const handleDoubleClick = () => {
     if (disabled) return;
     const midpoint = Number(((min + max) / 2).toFixed(4));
-    onChange(midpoint);
+    commit(midpoint);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -73,13 +87,13 @@ export const VerticalSlider: React.FC<VerticalSliderProps> = ({
     else if (e.key === 'End') next = max;
     else return;
     e.preventDefault();
-    onChange(Number(clamp(next, min, max).toFixed(4)));
+    commit(Number(clamp(next, min, max).toFixed(4)));
   };
 
   const usablePercent = ratio * 82 + 9;
 
   return (
-    <div className={`wc-vslider ${className}`.trim()}>
+    <div className={`wc-vslider ${className}`.trim()} style={style}>
       <div
         ref={bodyRef}
         role="slider"

@@ -1,12 +1,13 @@
 import React, { useMemo, useRef, useState } from 'react';
 
 export interface JogDialProps {
-  value: number;
+  value?: number;
+  defaultValue?: number;
   min?: number;
   max?: number;
   step?: number;
   unitsPerRevolution?: number;
-  onChange: (value: number) => void;
+  onChange?: (value: number) => void;
   size?: number;
   ticks?: number;
   label?: React.ReactNode;
@@ -14,6 +15,7 @@ export interface JogDialProps {
   'aria-label'?: string;
   title?: string;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 function clamp(val: number, min: number, max: number) {
@@ -33,7 +35,8 @@ function quantize(val: number, min: number, max: number, step: number) {
  * or timeline scrubbing.
  */
 export const JogDial: React.FC<JogDialProps> = ({
-  value,
+  value: controlledValue,
+  defaultValue = 0,
   min = 0,
   max = 100,
   step = 1,
@@ -46,9 +49,17 @@ export const JogDial: React.FC<JogDialProps> = ({
   'aria-label': ariaLabel = 'Jog dial',
   title,
   className = '',
+  style,
 }) => {
+  const [internalValue, setInternalValue] = useState(defaultValue);
+  const value = controlledValue !== undefined ? controlledValue : internalValue;
   const wellRef = useRef<HTMLDivElement | null>(null);
   const [dragging, setDragging] = useState(false);
+
+  const commit = (nextVal: number) => {
+    if (controlledValue === undefined) setInternalValue(nextVal);
+    onChange?.(nextVal);
+  };
 
   const safeSpan = Math.max(1e-6, max - min);
   const unitsPerTurn = unitsPerRevolution ?? Math.max(10, safeSpan / 1.5);
@@ -82,7 +93,7 @@ export const JogDial: React.FC<JogDialProps> = ({
     const onMove = (ev: PointerEvent) => {
       if (useVerticalDrag) {
         const delta = ((startY - ev.clientY) / 140) * unitsPerTurn;
-        onChange(quantize(startValue + delta, min, max, step));
+        commit(quantize(startValue + delta, min, max, step));
         return;
       }
 
@@ -93,7 +104,7 @@ export const JogDial: React.FC<JogDialProps> = ({
       prevAngle = nextAngle;
 
       accumulatedUnits += (deltaRad / (Math.PI * 2)) * unitsPerTurn;
-      onChange(quantize(startValue + accumulatedUnits, min, max, step));
+      commit(quantize(startValue + accumulatedUnits, min, max, step));
     };
 
     const onUp = () => {
@@ -111,7 +122,7 @@ export const JogDial: React.FC<JogDialProps> = ({
     const dir = e.deltaY > 0 ? -1 : e.deltaY < 0 ? 1 : 0;
     if (!dir) return;
     e.preventDefault();
-    onChange(quantize(clampedValue + dir * step, min, max, step));
+    commit(quantize(clampedValue + dir * step, min, max, step));
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -121,28 +132,28 @@ export const JogDial: React.FC<JogDialProps> = ({
       case 'ArrowRight':
       case 'ArrowUp':
         e.preventDefault();
-        onChange(quantize(clampedValue + step, min, max, step));
+        commit(quantize(clampedValue + step, min, max, step));
         break;
       case 'ArrowLeft':
       case 'ArrowDown':
         e.preventDefault();
-        onChange(quantize(clampedValue - step, min, max, step));
+        commit(quantize(clampedValue - step, min, max, step));
         break;
       case 'PageUp':
         e.preventDefault();
-        onChange(quantize(clampedValue + pageStep, min, max, step));
+        commit(quantize(clampedValue + pageStep, min, max, step));
         break;
       case 'PageDown':
         e.preventDefault();
-        onChange(quantize(clampedValue - pageStep, min, max, step));
+        commit(quantize(clampedValue - pageStep, min, max, step));
         break;
       case 'Home':
         e.preventDefault();
-        onChange(min);
+        commit(min);
         break;
       case 'End':
         e.preventDefault();
-        onChange(max);
+        commit(max);
         break;
       default:
         break;
@@ -154,6 +165,7 @@ export const JogDial: React.FC<JogDialProps> = ({
       className={`wc-jog ${dragging ? 'wc-jog--dragging' : ''} ${
         disabled ? 'wc-jog--disabled' : ''
       } ${className}`.trim()}
+      style={style}
     >
       <div
         ref={wellRef}

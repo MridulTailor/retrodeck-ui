@@ -26,3 +26,4 @@ export * from './Toolbar';
 export * from './Toast';
 export * from './FormPrimitives';
 export * from './InputPrimitives';
+export * from './SurfacePrimitives';

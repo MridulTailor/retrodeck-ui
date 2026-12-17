@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import dts from 'vite-plugin-dts';
+import { writeFileSync } from 'fs';
 import { resolve } from 'path';
 
 export default defineConfig({
@@ -11,6 +12,15 @@ export default defineConfig({
       insertTypesEntry: true,
       outDir: 'dist',
     }),
+    {
+      name: 'emit-css-dts',
+      closeBundle() {
+        writeFileSync(
+          resolve(import.meta.dirname, 'dist/styles.d.ts'),
+          'export {};\n'
+        );
+      },
+    },
   ],
   build: {
     outDir: 'dist',

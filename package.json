@@ -32,11 +32,26 @@
       "import": "./dist/player.mjs",
       "require": "./dist/player.cjs"
     },
-    "./styles.css": "./dist/styles.css",
-    "./tokens.css": "./src/styles/tokens.css",
-    "./themes/classified.css": "./src/styles/tokens.css",
-    "./themes/liquid-mint.css": "./src/styles/themes/liquid-mint.css",
-    "./themes/studio-hifi.css": "./src/styles/themes/studio-hifi.css"
+    "./styles.css": {
+      "types": "./dist/styles.d.ts",
+      "default": "./dist/styles.css"
+    },
+    "./tokens.css": {
+      "types": "./dist/styles.d.ts",
+      "default": "./src/styles/tokens.css"
+    },
+    "./themes/classified.css": {
+      "types": "./dist/styles.d.ts",
+      "default": "./src/styles/tokens.css"
+    },
+    "./themes/liquid-mint.css": {
+      "types": "./dist/styles.d.ts",
+      "default": "./src/styles/themes/liquid-mint.css"
+    },
+    "./themes/studio-hifi.css": {
+      "types": "./dist/styles.d.ts",
+      "default": "./src/styles/themes/studio-hifi.css"
+    }
   },
   "scripts": {
     "dev": "vite",

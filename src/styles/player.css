@@ -230,6 +230,7 @@
   display: flex;
   align-items: center;
   gap: 3px;
+  flex-shrink: 0;
 }
 
 .wc-eq__curve-wrap {
@@ -239,6 +240,7 @@
 
 .wc-eq__presets-wrap {
   position: relative;
+  flex-shrink: 0;
 }
 
 .wc-eq__preset-menu {
@@ -328,6 +330,10 @@
   height: 1px;
   background: #233142;
   box-shadow: 0 1px 0 #ffffff;
+}
+
+.wc-eq__studs {
+  display: none;
 }
 
 .wc-eq__bands {

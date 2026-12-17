@@ -2,26 +2,49 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import {
   Accordion,
+  AccordionContent,
   AccordionItem,
+  AccordionTrigger,
+  Alert,
+  AlertDescription,
   AlertDialog,
+  AlertTitle,
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
   Checkbox,
   Dialog,
   DropdownMenu,
   DropdownMenuItem,
+  Grid,
+  Heading,
+  ListBox,
+  Modal,
   Popover,
   Progress,
   RadioGroup,
   RadioGroupItem,
+  RetroDeckTheme,
   ScrollArea,
   Select,
   Separator,
+  Stack,
   Switch,
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
+  Text,
+  ToastProvider,
+  Toggle,
   ToggleGroup,
   Tooltip,
+  useToast,
 } from '../src';
 
 describe('Classified UI Interactive & Overlay Primitives', () => {
@@ -242,10 +265,8 @@ import {
   OneTimePasswordField,
   PasswordToggleField,
   RangeSlider,
-  ToastProvider,
   Toolbar,
   ToolbarButton,
-  useToast,
 } from '../src';
 import { act } from '@testing-library/react';
 
@@ -402,5 +423,84 @@ describe('Extended Classified UI Primitives', () => {
     const slot3 = screen.getByLabelText('Pin character 3');
     fireEvent.change(slot3, { target: { value: '9' } });
     expect(onOtpChange).toHaveBeenCalledWith('129');
+  });
+
+  it('renders Card, Badge, Alert, Button, Toggle, and compound AccordionTrigger/Modal ergonomics', () => {
+    render(
+      <Card interactive>
+        <CardHeader>
+          <CardTitle>Album Card</CardTitle>
+          <CardDescription>Digital Dusk</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Stack direction="row" gap={6} align="center">
+            <Badge variant="accent">Synthwave</Badge>
+            <Toggle defaultPressed>Favorite</Toggle>
+            <Button variant="secondary" size="sm">Play</Button>
+          </Stack>
+          <Grid columns={2} gap={4}>
+            <Heading as="h4">Side A</Heading>
+            <Text variant="muted">5 tracks</Text>
+          </Grid>
+          <Alert variant="info">
+            <AlertTitle>Ready</AlertTitle>
+            <AlertDescription>24-bit stream active</AlertDescription>
+          </Alert>
+          <Accordion type="single" defaultValue="routing">
+            <AccordionItem value="routing">
+              <AccordionTrigger>Compound Section</AccordionTrigger>
+              <AccordionContent>Compound Body</AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </CardContent>
+        <CardFooter>
+          <Modal trigger={<Button>Open Modal</Button>} title="INFO" description="Uncontrolled dialog" />
+        </CardFooter>
+      </Card>
+    );
+
+    expect(screen.getByText('Album Card')).toBeInTheDocument();
+    expect(screen.getByText('Synthwave')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('Ready');
+    expect(screen.getByText('Compound Body')).toBeInTheDocument();
+
+    const fav = screen.getByRole('button', { name: 'Favorite' });
+    expect(fav).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(fav);
+    expect(fav).toHaveAttribute('aria-pressed', 'false');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open Modal' }));
+    expect(screen.getByRole('dialog', { name: 'INFO' })).toBeInTheDocument();
+  });
+
+  it('inherits caller RetroDeckTheme inside ToastProvider and supports rich ListBox items', () => {
+    const ThemedCaller = () => {
+      const { toast } = useToast();
+      return (
+        <Button onClick={() => toast({ title: 'HI-FI TOAST', description: 'Track queued' })}>
+          Notify
+        </Button>
+      );
+    };
+
+    render(
+      <ToastProvider>
+        <RetroDeckTheme theme="studio-hifi">
+          <ThemedCaller />
+        </RetroDeckTheme>
+        <ListBox
+          items={[{ id: 'alb', label: 'Digital Dusk', subtitle: 'Midnight Vector', meta: '2024' }]}
+          defaultValue="alb"
+          aria-label="Albums"
+        />
+      </ToastProvider>
+    );
+
+    expect(screen.getByText('Midnight Vector')).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: /Digital Dusk/ })).toHaveAttribute('aria-selected', 'true');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Notify' }));
+    const status = screen.getByRole('status');
+    expect(status.closest('[data-retrodeck-theme]')).toHaveAttribute('data-retrodeck-theme', 'studio-hifi');
   });
 });

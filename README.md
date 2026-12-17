@@ -26,9 +26,9 @@ A lightweight, zero-runtime-dependency, skinnable React UI library featuring ret
 - **Skinnable Design Tokens**: Powered by CSS custom properties (`--wc-*`) in `tokens.css` so additional retro skins can be swapped cleanly.
 - **Two-Tier Modularity**:
   - **Primitives (`retrodeck-ui/primitives`)**:
-    - Theming & Chrome: `RetroDeckTheme`, `useRetroDeckTheme`, `RETRODECK_THEMES`, `Window`, `LcdDisplay`, `PixelDigits`, `LcdMarquee`, `ChromeButton`, `PillToggle`, `HorizontalSlider`, `RangeSlider`, `VerticalSlider`, `JogDial`, `EqCurveDisplay`, `ChromeScrollbar`, `ListBox`, `TransportCluster`, and SVG pixel icons.
-    - Core & Layout: `Accordion`, `AspectRatio`, `Avatar`, `Collapsible`, `ScrollArea`, `Separator`.
-    - Overlays & Menus: `AlertDialog`, `ContextMenu`, `Dialog`, `DropdownMenu`, `HoverCard`, `Menubar`, `NavigationMenu`, `Popover`, `ToastProvider` / `useToast` / `Toast`, `Tooltip`.
+    - Theming & Chrome: `RetroDeckTheme`, `useRetroDeckTheme`, `RETRODECK_THEMES`, `Window`, `LcdDisplay`, `PixelDigits`, `LcdMarquee`, `Button` / `ChromeButton`, `Badge`, `PillToggle`, `Toggle`, `HorizontalSlider`, `RangeSlider`, `VerticalSlider`, `JogDial`, `EqCurveDisplay`, `ChromeScrollbar`, `ListBox`, `TransportCluster`, and SVG pixel icons.
+    - Core & Layout: `Card` (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`), `Accordion` (`AccordionItem`, `AccordionTrigger`, `AccordionContent`), `Alert` (`AlertTitle`, `AlertDescription`), `AspectRatio`, `Avatar`, `Collapsible`, `Grid`, `Heading`, `ScrollArea`, `Separator`, `Stack`, `Text`.
+    - Overlays & Menus: `AlertDialog`, `ContextMenu`, `Dialog` / `Modal` (`DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogFooter`), `DropdownMenu`, `HoverCard`, `Menubar`, `NavigationMenu`, `Popover`, `ToastProvider` / `useToast` / `Toast`, `Tooltip`.
     - Forms, Navigation & Status: `Checkbox`, `Form` / `FormField` / `FormMessage` / `FormSubmit`, `Input`, `Label`, `OneTimePasswordField`, `PasswordToggleField`, `Progress`, `RadioGroup` / `RadioGroupItem`, `Select`, `Switch`, `Tabs`, `ToggleGroup`, `Toolbar`.
   - **Composed Player Modules (`retrodeck-ui/player`)**: `AudioPlayer`, `LiquidMintPod`, `StudioHiFiDeck`, `EqualizerPanel`, `PlaylistPanel`, `PlayerStack`, and `DEFAULT_EQ_PRESETS`.
 - **Accessible**: Keyboard navigation (`Arrow` / `Home` / `End` / `Escape`) across sliders, lists, radio groups, toolbars, menubars, menus, and dialogs.
