@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ChromeButton } from './ChromeButton';
 import { Window } from './Window';
 
+/** Modal `Window` overlay supporting controlled `open` or uncontrolled `trigger` + `defaultOpen`. */
 export interface DialogProps {
   open?: boolean;
   defaultOpen?: boolean;
@@ -131,6 +132,7 @@ export const DialogFooter: React.FC<React.HTMLAttributes<HTMLDivElement>> = ({
   </div>
 );
 
+/** Blocking confirmation `Dialog` requiring explicit Cancel or Confirm action. */
 export interface AlertDialogProps {
   open?: boolean;
   defaultOpen?: boolean;

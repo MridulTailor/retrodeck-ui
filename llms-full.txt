@@ -1,0 +1,159 @@
+# RetroDeck UI v1.3.0 — Complete Agent & LLM Reference
+
+`retrodeck-ui` is a zero-runtime-dependency React UI library (`react >= 18`, `react-dom >= 18`). Every primitive and player stack adapts cleanly across 4 built-in themes using scoped CSS variables without writing custom chrome CSS.
+
+## 1. Installation & Imports
+
+```bash
+npm install retrodeck-ui
+```
+
+Import CSS **once** at your app entry point:
+
+```tsx
+import 'retrodeck-ui/styles.css';
+```
+
+### Package Exports
+
+- `retrodeck-ui` — All primitives, theme provider, and player stacks
+- `retrodeck-ui/primitives` — Primitives & theming only
+- `retrodeck-ui/player` — Audio decks & handheld pods (`AudioPlayer`, `EqualizerPanel`, `PlaylistPanel`, `PlayerStack`, `LiquidMintPod`, `StudioHiFiDeck`, `AtomicHandheld`)
+- `retrodeck-ui/styles.css` — Core CSS + all 4 themes
+- `retrodeck-ui/tokens.css` — CSS custom properties only (`--wc-*`)
+- `retrodeck-ui/themes/liquid-mint.css`, `retrodeck-ui/themes/studio-hifi.css`, `retrodeck-ui/themes/atomic-plastic.css`
+
+## 2. Agent Coding Rules (Prevent Mistakes)
+
+1. Always import `'retrodeck-ui/styles.css'` before rendering components.
+2. Wrap the app or section in `<RetroDeckTheme theme="..." />`. Valid themes: `'classified' | 'liquid-mint' | 'studio-hifi' | 'atomic-plastic'`.
+3. Do NOT invent non-existent props or write custom bevel/plastic CSS — use component `variant`, `size`, and `<Card circuit="..." plasticFinish="..." />` / `<RetroDeckTheme>` props.
+4. `Form` has built-in validation via `FormField rules={{ required, minLength, maxLength, pattern, validate }}` — no Zod/react-hook-form needed.
+5. Wrap root apps in `<ToastProvider>` before calling `useToast()`.
+
+## 3. Minimal App Starter
+
+```tsx
+import 'retrodeck-ui/styles.css';
+import {
+  RetroDeckTheme,
+  ToastProvider,
+  Window,
+  Card,
+  CardHeader,
+  CardTitle,
+  CardContent,
+  Button,
+  LcdDisplay,
+  PixelDigits,
+  Badge,
+} from 'retrodeck-ui';
+
+export function App() {
+  return (
+    <RetroDeckTheme theme="atomic-plastic" shellColor="glacier-blue" accentColor="amber" plasticFinish="crystal">
+      <ToastProvider>
+        <Window title="DECK MONITOR" width={380}>
+          <Card variant="lcd" circuit="audio-dsp">
+            <CardHeader>
+              <CardTitle>Signal Locked</CardTitle>
+              <Badge variant="accent">DAC-96K</Badge>
+            </CardHeader>
+            <CardContent>
+              <LcdDisplay style={{ padding: '8px 12px' }}>
+                <PixelDigits value="04:20" pixelSize={2} />
+              </LcdDisplay>
+              <div style={{ marginTop: 10 }}>
+                <Button variant="default" size="sm">Engage DSP</Button>
+              </div>
+            </CardContent>
+          </Card>
+        </Window>
+      </ToastProvider>
+    </RetroDeckTheme>
+  );
+}
+```
+
+## 4. Complete Primitive Inventory & Key Props
+
+### Theming (`RetroDeckTheme`)
+- `theme`: `'classified' | 'liquid-mint' | 'studio-hifi' | 'atomic-plastic'` (default `'classified'`)
+- Atomic Plastic props (also supported directly on `Window`, `Card`, `AtomicHandheld`):
+  - `shellColor`: `'atomic-emerald' | 'atomic-grape' | 'glacier-blue' | 'lime-reactor' | 'tangerine' | 'smoke' | string` (CSS color)
+  - `accentColor`: `'amber' | 'mint' | 'crimson' | 'ice-blue' | 'warm-white' | string` (LED/rim color)
+  - `displayColor`: `'amber' | 'mint' | 'crimson' | 'ice-blue' | 'warm-white' | string` (LCD readout color)
+  - `circuit`: `'handheld-pcb' | 'audio-dsp' | 'motherboard' | 'none' | string` (custom image URL)
+  - `circuitOpacity`: `0..1` (default `0.85`)
+  - `plasticOpacity`: `0..1` (default `0.45`)
+  - `plasticFinish`: `'crystal' | 'frosted' | 'solid-abs'` (default `'crystal'`)
+  - `soundEffects`: `boolean` (default `false`)
+  - `powerOnAnimation`: `boolean` (default `true`)
+- Hooks: `useRetroDeckTheme()`, `useAtomicShellColor()`, `useSetAtomicShellColor()`, `useAtomicCircuit()`, `useAtomicThemeConfig()`.
+
+### Chrome & Displays
+- `Window`: `title?: ReactNode`, `variant?: 'navy' | 'tabbed'`, `shaded?: boolean`, `resizable?: boolean`, `width?: number | string`, `onToggleShade`, `onMinimize`, `onClose`, `shellColor`, `circuit`, `plasticFinish`
+- `LcdDisplay`: convex glass container (`HTMLDivElement` props)
+- `PixelDigits`: `value: string`, `pixelSize?: number` (5x7 crisp SVG digits)
+- `LcdMarquee`: `text: string`, `animate?: boolean`
+- `EqCurveDisplay`: `bands: number[]`, `preamp?: number`, `enabled?: boolean`
+- `ListBox`: `items: { id: string; label: ReactNode; subtitle?: ReactNode; leading?: ReactNode; meta?: ReactNode; disabled?: boolean }[]`, `value?: string`, `defaultValue?: string`, `activeId?: string`, `height?: number`, `onSelect`, `onValueChange`
+- `ChromeScrollbar`: `scrollTop`, `scrollHeight`, `clientHeight`, `onScrollTo`
+- `TransportCluster`: `status?: 'playing' | 'paused' | 'stopped'`, `onPrev`, `onPlay`, `onPause`, `onStop`, `onNext`, `onEject`
+
+### Controls & Inputs
+- `Button` (alias `ChromeButton`): `variant?: 'default' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'pill' | 'round' | 'round-sm' | 'square'`, `size?: 'sm' | 'md' | 'lg' | 'icon'`, `pressed?: boolean`
+- `Toggle` / `PillToggle`: `pressed?: boolean`, `defaultPressed?: boolean`, `onPressedChange?: (v: boolean) => void`, `led?: boolean`, `round?: boolean`
+- `HorizontalSlider`: `value`, `defaultValue`, `min`, `max`, `step`, `showFill`, `onChange`
+- `RangeSlider`: `value: [number, number]`, `min`, `max`, `step`, `onChange`
+- `VerticalSlider`: `value`, `min` (`-12`), `max` (`12`), `step`, `label`, `height`, `onChange` (double-click resets to midpoint)
+- `JogDial`: `value`, `min`, `max`, `step`, `unitsPerRevolution`, `size`, `ticks`, `onChange`
+- `Checkbox`: `checked?: boolean | 'indeterminate'`, `onCheckedChange`, `label`
+- `Switch`: `checked`, `onCheckedChange`, `label`
+- `RadioGroup` / `RadioGroupItem`: `value`, `onValueChange`, `orientation?: 'horizontal' | 'vertical'`
+- `ToggleGroup`: `type?: 'single' | 'multiple'`, `value`, `onValueChange`, `options: { value: string; label: ReactNode; disabled?: boolean }[]`
+- `Select`: `value`, `defaultValue`, `onValueChange`, `options: { value: string; label: string; disabled?: boolean }[]`
+- `Form`, `FormField`, `FormSubmit`, `FormMessage`, `Label`, `Input`, `PasswordToggleField`, `OneTimePasswordField` (`value`, `onChange`, `length?: number`, `masked?: boolean`)
+
+### Core Surfaces, Navigation & Overlays
+- `Card` (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`): `variant?: 'default' | 'lcd' | 'recess'`, `interactive?: boolean`, plus Atomic Plastic props (`shellColor`, `accentColor`, `displayColor`, `circuit`, `circuitOpacity`, `plasticOpacity`, `plasticFinish`)
+- `Badge`: `variant?: 'default' | 'secondary' | 'accent' | 'lcd' | 'outline'`
+- `Alert` (`AlertTitle`, `AlertDescription`): `variant?: 'default' | 'info' | 'destructive'`
+- `Heading` (`as?: 'h1' | 'h2' | 'h3' | 'h4'`, `size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'`, `variant?: 'default' | 'oled' | 'pixel' | 'inverted'`)
+- `Text` (`size?: 'xs' | 'sm' | 'md'`, `variant?: 'default' | 'muted' | 'oled' | 'pixel' | 'inverted'`)
+- `Stack` (`direction`, `gap`, `align`, `justify`, `wrap`), `Grid` (`columns`, `gap`)
+- `Avatar` (`src`, `alt`, `fallback`, `size?: 'sm' | 'md' | 'lg'`, `status?: 'online' | 'offline'`)
+- `AspectRatio` (`ratio?: number`, `framed?: boolean`)
+- `Progress` (`value`, `max`, `segmented?: boolean`), `Separator` (`orientation`)
+- `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent` (`type?: 'single' | 'multiple'`, `defaultValue`, `collapsible`)
+- `Collapsible` (`title`, `open`, `defaultOpen`, `onOpenChange`)
+- `ScrollArea` (`height?: number`)
+- `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`
+- `Toolbar`, `ToolbarButton`, `ToolbarSeparator`, `ToolbarLink`
+- `Dialog` / `Modal` (`open`, `trigger`, `title`, `description`, `footer`, `width`), `AlertDialog` (`trigger`, `title`, `description`, `confirmLabel`, `cancelLabel`, `onConfirm`)
+- `DropdownMenu`, `DropdownMenuItem`, `DropdownMenuLabel`, `DropdownMenuSeparator`
+- `ContextMenu`, `ContextMenuItem`, `ContextMenuLabel`, `ContextMenuSeparator`
+- `Menubar`, `MenubarMenu`, `MenubarItem`, `MenubarSeparator`
+- `NavigationMenu`, `NavigationMenuItem`, `NavigationMenuLink`
+- `Popover`, `HoverCard`, `Tooltip`
+- `ToastProvider` + `useToast()`
+
+### Composed Audio & Handheld Decks (`retrodeck-ui/player`)
+- `PlayerStack`: `{ player, equalizer?, playlist?, showEqualizer?, showPlaylist? }`
+- `AudioPlayer`: automatically switches between Classic Chrome, `LiquidMintPod`, `StudioHiFiDeck`, and `AtomicHandheld` based on active `RetroDeckTheme`
+- `AtomicHandheld`: adds `defaultMode?: 'audio' | 'game'`, `defaultCartridge?: 'viper' | 'brick' | 'meteor'`, plus Atomic Plastic shell/circuit/finish overrides.
+
+## 5. Custom Skin CSS Tokens (`--wc-*`)
+
+Override variables on `:root` or a wrapper class:
+
+```css
+.amber-rack {
+  --wc-lcd-bg-top: #261404;
+  --wc-lcd-bg-mid: #592f08;
+  --wc-lcd-bg-bot: #2b1603;
+  --wc-cobalt-top: #eb8a2f;
+  --wc-cobalt-mid: #b85c0b;
+  --wc-cobalt-bot: #733603;
+}
+```

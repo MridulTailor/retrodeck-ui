@@ -1,0 +1,33 @@
+# RetroDeck UI (`retrodeck-ui`)
+
+> Lightweight, zero-runtime-dependency React UI component library featuring brushed metal chrome, dot-matrix LCD/VFD screens, anodized Hi-Fi racks, translucent 1990s injection-molded plastic, accessible primitives, and adaptive audio/handheld decks.
+
+- Version: 1.3.0 (MIT)
+- Website & Interactive Docs: https://mridultailor.github.io/retrodeck-ui/
+- Component Docs: https://mridultailor.github.io/retrodeck-ui/#/docs
+- Full Single-File API Reference: https://mridultailor.github.io/retrodeck-ui/llms-full.txt
+- npm: https://www.npmjs.com/package/retrodeck-ui
+- GitHub: https://github.com/MridulTailor/retrodeck-ui
+
+## Install & Entry Rules for AI Coding Agents
+
+```bash
+npm install retrodeck-ui
+```
+
+1. **Always import `'retrodeck-ui/styles.css'` once** at your app entry file (`main.tsx` / `_app.tsx` / `layout.tsx`).
+2. **Never write manual bevel/gradient CSS** to imitate hardware styling. Wrap your tree in `<RetroDeckTheme theme="..." />` and compose built-in primitives (`Window`, `Card`, `Button`, `Tabs`, `ListBox`, etc.).
+3. Use `retrodeck-ui` or `retrodeck-ui/primitives` for UI primitives, and `retrodeck-ui/player` for `AudioPlayer`, `EqualizerPanel`, `PlaylistPanel`, `PlayerStack`, `AtomicHandheld`, `LiquidMintPod`, and `StudioHiFiDeck`.
+4. Floating portals (`Select`, `DropdownMenu`, `Dialog`, `AlertDialog`, `Popover`, `HoverCard`, `Tooltip`, `ContextMenu`, `Toast`) automatically inherit active `<RetroDeckTheme>` and `atomic-plastic` tokens.
+
+## Built-In Themes
+
+- `classified` (default): Brushed steel chrome, navy titlebars, curved cobalt dot-matrix LCD.
+- `liquid-mint`: Sculpted mercury chrome, cursor-reactive specular lighting, obsidian piano caps, glowing mint VFD (`LiquidMintPod`).
+- `studio-hifi`: Anodized aluminum rackmount panels, corner screw heads, jet-black OLED, indigo-white VFD numerals (`StudioHiFiDeck`).
+- `atomic-plastic`: Translucent injection-molded 1990s shells with internal PCB artwork & playable 2D Game Pak handheld (`AtomicHandheld`).
+
+## Documentation Sections
+
+- Full Reference (Props, Exports, Tokens, Atomic Plastic): https://mridultailor.github.io/retrodeck-ui/llms-full.txt
+- Markdown API Docs: https://github.com/MridulTailor/retrodeck-ui/blob/main/docs/PRIMITIVES.md

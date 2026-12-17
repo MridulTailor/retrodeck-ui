@@ -1,0 +1,18 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "RetroDeck UI",
+  "description": "Lightweight, zero-runtime-dependency, skinnable React UI library featuring retro hardware chrome, dot-matrix LCDs, anodized Hi-Fi racks, and translucent 1990s plastic skins.",
+  "folders": ["docs"],
+  "excludeFolders": ["demo", "dist", "tests", "node_modules"],
+  "excludeFiles": ["THIRD_PARTY_NOTICES.md", "CHANGELOG.md"],
+  "includeExtensions": [".txt"],
+  "rules": [
+    "Always import 'retrodeck-ui/styles.css' once in the application entry file before rendering components.",
+    "Wrap any subtree in <RetroDeckTheme theme='classified' | 'liquid-mint' | 'studio-hifi' | 'atomic-plastic'> instead of manually writing bevel or plastic CSS.",
+    "Import primitives from 'retrodeck-ui' or 'retrodeck-ui/primitives' and player decks from 'retrodeck-ui/player'.",
+    "Wrap the app with <ToastProvider> when calling useToast()."
+  ],
+  "previousVersions": [
+    { "tag": "v1.3.0" }
+  ]
+}

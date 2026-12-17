@@ -11,7 +11,11 @@ A lightweight, zero-runtime-dependency, skinnable React UI library featuring ret
 <p align="center">
   <a href="https://mridultailor.github.io/retrodeck-ui/"><strong>Launch Live Interactive Playground &rarr;</strong></a>
   &nbsp;&middot;&nbsp;
+  <a href="https://mridultailor.github.io/retrodeck-ui/#/docs"><strong>Component Docs</strong></a>
+  &nbsp;&middot;&nbsp;
   <a href="https://github.com/MridulTailor/retrodeck-ui/blob/main/docs/PRIMITIVES.md"><strong>Primitives API Docs</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://mridultailor.github.io/retrodeck-ui/llms.txt"><strong>llms.txt</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="https://www.npmjs.com/package/retrodeck-ui"><strong>npm Package</strong></a>
 </p>

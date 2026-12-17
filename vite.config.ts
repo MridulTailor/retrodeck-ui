@@ -1,10 +1,43 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { copyFileSync, existsSync, readFileSync } from 'fs';
 import { resolve } from 'path';
+
+function llmsTxtPlugin(): Plugin {
+  const files = ['llms.txt', 'llms-full.txt'] as const;
+  return {
+    name: 'retrodeck-llms-files',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const cleanUrl = (req.url ?? '').split('?')[0].replace(/^\/+/, '');
+        if ((files as readonly string[]).includes(cleanUrl)) {
+          const filePath = resolve(import.meta.dirname, cleanUrl);
+          if (existsSync(filePath)) {
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+            res.end(readFileSync(filePath, 'utf-8'));
+            return;
+          }
+        }
+        next();
+      });
+    },
+    writeBundle(options) {
+      const outDir = options.dir
+        ? resolve(options.dir)
+        : resolve(import.meta.dirname, 'demo/demo-dist');
+      for (const name of files) {
+        const src = resolve(import.meta.dirname, name);
+        if (existsSync(src)) {
+          copyFileSync(src, resolve(outDir, name));
+        }
+      }
+    },
+  };
+}
 
 export default defineConfig({
   base: process.env.VITE_BASE || '/',
-  plugins: [react()],
+  plugins: [react(), llmsTxtPlugin()],
   root: resolve(import.meta.dirname, 'demo'),
   resolve: {
     alias: {

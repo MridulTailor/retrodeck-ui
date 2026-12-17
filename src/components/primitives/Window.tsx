@@ -13,19 +13,28 @@ import {
 } from './Theme';
 import type { AtomicCircuit } from './atomicCircuits';
 
+/** Props for the retro hardware `Window` container. */
 export interface WindowProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
+  /** Titlebar text rendered across the top strip or folder tab. */
   title?: React.ReactNode;
+  /** Full-width bar (`'navy'`) or chamfered trapezoid tab (`'tabbed'`, default `'navy'`). */
   variant?: 'navy' | 'tabbed';
+  /** Collapse window body down to its titlebar strip. */
   shaded?: boolean;
+  /** Callback invoked when the shade/collapse button is clicked. */
   onToggleShade?: () => void;
+  /** Callback invoked when the minimize button is clicked. */
   onMinimize?: () => void;
+  /** Callback invoked when the close button is clicked. */
   onClose?: () => void;
   onMenuClick?: () => void;
   showMinimize?: boolean;
   showShade?: boolean;
   showClose?: boolean;
+  /** Container width (defaults to `100%`). */
   width?: number | string;
   height?: number | string;
+  /** Enable vertical resize handle on the bottom-right corner. */
   resizable?: boolean;
   minHeight?: number;
   maxHeight?: number;

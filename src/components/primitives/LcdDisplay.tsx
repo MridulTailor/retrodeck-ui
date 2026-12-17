@@ -19,8 +19,11 @@ const DOT_MATRIX_GLYPHS: Record<string, string[]> = {
   '%': ['11001', '11010', '00010', '00100', '01000', '01011', '10011'],
 };
 
+/** Props for crisp 5x7 SVG dot-matrix clock/counter numerals. */
 export interface PixelDigitsProps {
+  /** Numeric/colon readout string (`0-9`, `:`, `-`, `.`, `%`, space). */
   value: string;
+  /** Scale multiplier per pixel cell (default `2`). */
   pixelSize?: number;
   color?: string;
   className?: string;
@@ -87,6 +90,7 @@ export const PixelDigits: React.FC<PixelDigitsProps> = ({
   );
 };
 
+/** Convex dot-matrix LCD/VFD glass container with optional horizontal scanlines. */
 export interface LcdDisplayProps extends React.HTMLAttributes<HTMLDivElement> {
   scanlines?: boolean;
 }
@@ -107,6 +111,7 @@ export const LcdDisplay: React.FC<LcdDisplayProps> = ({
   </div>
 );
 
+/** Scrolling ticker marquee for track titles or live status lines inside `LcdDisplay`. */
 export interface LcdMarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
   text: string;
   animate?: boolean;

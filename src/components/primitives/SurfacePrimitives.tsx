@@ -22,9 +22,13 @@ export type ButtonVariant =
 
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
 
+/** Props for the primary `Button` primitive (`ChromeButton` alias also accepts hardware variants). */
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Visual variant (`'default' | 'secondary' | 'outline' | 'destructive' | 'ghost' | 'pill' | 'round' | 'round-sm' | 'square'`). */
   variant?: ButtonVariant;
+  /** Size preset (`'sm' | 'md' | 'lg' | 'icon'`, default `'md'`). */
   size?: ButtonSize;
+  /** Renders active/latched state (glow rim in Atomic Plastic, illuminated text in Studio Hi-Fi). */
   pressed?: boolean;
 }
 
@@ -202,7 +206,9 @@ export const CardFooter = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
 CardFooter.displayName = 'CardFooter';
 
 /* ---------- Badge ---------- */
+/** Compact theme-aware status pill badge. */
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
+  /** Visual style (`'default' | 'secondary' | 'accent' | 'lcd' | 'outline'`). */
   variant?: 'default' | 'secondary' | 'accent' | 'lcd' | 'outline';
 }
 
@@ -216,6 +222,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
 Badge.displayName = 'Badge';
 
 /* ---------- Alert ---------- */
+/** Recessed callout banner supporting semantic info/destructive styling. */
 export interface AlertProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   variant?: 'default' | 'info' | 'destructive';
   title?: React.ReactNode;

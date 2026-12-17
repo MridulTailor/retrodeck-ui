@@ -22,6 +22,7 @@ import {
   useToast,
 } from 'retrodeck-ui';
 import { DOC_ENTRIES } from './docsRegistry';
+import llmsFullText from '../../llms-full.txt?raw';
 
 export interface DocsViewProps {
   activeDocId: string;
@@ -36,6 +37,7 @@ export const DocsView: React.FC<DocsViewProps> = ({
 }) => {
   const [query, setQuery] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copiedAiRef, setCopiedAiRef] = useState(false);
   const { toast } = useToast();
 
   const filteredDocs = useMemo(() => {
@@ -68,6 +70,13 @@ export const DocsView: React.FC<DocsViewProps> = ({
     setCopiedId(activeDoc.id);
     toast({ title: 'SNIPPET COPIED', description: `${activeDoc.title} example copied.` });
     window.setTimeout(() => setCopiedId((cur) => (cur === activeDoc.id ? null : cur)), 1800);
+  };
+
+  const handleCopyAiRef = () => {
+    navigator.clipboard?.writeText(llmsFullText).catch(() => {});
+    setCopiedAiRef(true);
+    toast({ title: 'AI REFERENCE COPIED', description: 'llms-full.txt prompt guide copied cleanly.' });
+    window.setTimeout(() => setCopiedAiRef(false), 1800);
   };
 
   return (
@@ -111,18 +120,33 @@ export const DocsView: React.FC<DocsViewProps> = ({
 
         <Card variant="lcd">
           <CardHeader>
-            <CardTitle>Markdown Spec</CardTitle>
-            <CardDescription>Full text reference for AI tools &amp; grep</CardDescription>
+            <CardTitle>AI &amp; Markdown Spec</CardTitle>
+            <CardDescription>Agent-ready full reference (llms.txt)</CardDescription>
           </CardHeader>
           <CardContent>
-            <a
-              href="https://github.com/MridulTailor/retrodeck-ui/blob/main/docs/PRIMITIVES.md"
-              target="_blank"
-              rel="noreferrer"
-              style={{ color: 'var(--wc-lcd-text, #dbeaff)', fontSize: 11, fontWeight: 700 }}
-            >
-              Open docs/PRIMITIVES.md ↗
-            </a>
+            <Stack direction="column" gap={8}>
+              <Button size="sm" variant="secondary" onClick={handleCopyAiRef}>
+                {copiedAiRef ? '✓ Copied llms-full.txt' : 'Copy AI Reference'}
+              </Button>
+              <Stack direction="row" gap={10} wrap>
+                <a
+                  href={`${import.meta.env.BASE_URL}llms.txt`}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ color: 'var(--wc-lcd-text, #dbeaff)', fontSize: 11, fontWeight: 700 }}
+                >
+                  llms.txt ↗
+                </a>
+                <a
+                  href="https://github.com/MridulTailor/retrodeck-ui/blob/main/docs/PRIMITIVES.md"
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ color: 'var(--wc-lcd-text, #dbeaff)', fontSize: 11, fontWeight: 700 }}
+                >
+                  PRIMITIVES.md ↗
+                </a>
+              </Stack>
+            </Stack>
           </CardContent>
         </Card>
       </aside>

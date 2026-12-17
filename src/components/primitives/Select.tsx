@@ -8,6 +8,7 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
+/** Theme-aware custom dropdown picker rendered inside `FloatingPortal`. */
 export interface SelectProps {
   value?: string;
   defaultValue?: string;

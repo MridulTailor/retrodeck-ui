@@ -10,6 +10,9 @@
     "dist",
     "src/styles/tokens.css",
     "src/styles/themes",
+    "docs/PRIMITIVES.md",
+    "llms.txt",
+    "llms-full.txt",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -74,10 +77,15 @@
     "chrome-ui",
     "skeuomorphic",
     "brushed-metal",
+    "translucent-plastic",
+    "retro-handheld",
+    "winamp",
     "dot-matrix",
     "lcd",
+    "vfd",
     "themes",
-    "modular"
+    "modular",
+    "llms-txt"
   ],
   "license": "MIT",
   "repository": {

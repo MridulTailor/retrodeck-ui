@@ -10,6 +10,7 @@ export interface ListBoxItem {
   disabled?: boolean;
 }
 
+/** Keyboard-navigable scrollable list panel paired with `ChromeScrollbar`. */
 export interface ListBoxProps {
   items: ListBoxItem[];
   activeId?: string;
@@ -19,6 +20,7 @@ export interface ListBoxProps {
   onValueChange?: (id: string) => void;
   onDoubleClickItem?: (id: string, index: number) => void;
   emptyMessage?: React.ReactNode;
+  /** Scroll viewport pixel height (default `84`). */
   height?: number;
   'aria-label'?: string;
   className?: string;
